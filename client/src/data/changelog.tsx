@@ -1368,4 +1368,221 @@ export const changelogEntries: ChangelogEntry[] = [
     ],
     cta: { label: "Go to Dashboard", href: "https://dashboard.georankers.co/login" },
   },
+  {
+    slug: "december-2026-product-update",
+    date: "2026-12-04",
+    title: "December 2026 Product Update",
+    cardHeadline: "Smarter Recommendations, AI Credits & Conversation Simulation",
+    tags: ["Feature", "Improvement"],
+    summary:
+      "Smarter recommendations come with a Start, Hold and Complete workflow, AI credits now cover your whole team in one shared balance, and conversation simulation lets you test any prompt across a multi-turn chat. We also improved All Sources and the GEO Agent.",
+    metaDescription:
+      "GeoRankers December 2026 release: smarter recommendations with a Start, Hold and Complete workflow, team AI credits, and multi-turn conversation simulation.",
+    image: "/changelog/december-2026/recommendations.png",
+    imageAlt: "Strategic Recommendations page with Not Started, In Progress, On Hold and Completed counters and a recommendation card with Mark as Completed and Put on hold actions",
+    intro: (
+      <>
+        Here is what we shipped last month. Recommendations are rebuilt to be more specific and
+        easier to act on, with a clear Start, Hold and Complete workflow. AI credits give your whole
+        team one shared balance, and conversation simulation shows whether your brand keeps coming
+        up as a chat continues. We also made improvements to All Sources and the GEO Agent.
+      </>
+    ),
+    sections: [
+      {
+        heading: "Smarter Recommendations with a Start, Hold and Complete Workflow",
+        body: (
+          <>
+            <p className="mb-4">
+              <span className="font-semibold text-slate-900">What it is:</span> Recommendations are
+              now more specific and easier to act on. Every card names the exact page it is about,
+              and every card follows a simple workflow so you always know what to do next.
+            </p>
+            <div className="mb-6">
+              <SectionImage
+                src="/changelog/december-2026/recommendations.png"
+                alt="Strategic Recommendations page with Not Started, In Progress, On Hold and Completed counters and a recommendation card with Mark as Completed and Put on hold actions"
+                width={1633}
+                height={840}
+              />
+            </div>
+            <p className="mb-2">
+              <span className="font-semibold text-slate-900">How it works:</span>
+            </p>
+            <ul className="mb-4 list-disc space-y-2 pl-6">
+              <li>
+                <span className="font-semibold text-slate-900">More specific cards.</span> New-page
+                ideas are planned the way an SEO would plan them: what stage your site is at, which
+                page types AI answers actually cite, and what already exists on your site. Cards
+                that ask for the same work are merged, and cards that apply to one market show a
+                country flag.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Coverage cards.</span> These show the
+                questions you are missing answers for, along with the related pages where those
+                answers could live.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Five active cards per category.</span>{" "}
+                The rest wait in a queue. When you start, complete or archive a card, the next
+                waiting idea moves in automatically, and a counter shows how many ideas are waiting.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">A workflow on every card.</span>{" "}
+                Choose Start working, Put on hold (with a reason) or Mark as Completed. Counters for
+                Not Started, In Progress, On Hold and Completed sit above the list, and a new
+                Completed tab keeps your finished work in one place. Tracking a URL from a card moves
+                it to Completed.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Easy to spot.</span> Cards from your
+                latest run carry a &quot;New&quot; pill, and your earlier recommendations stay
+                visible below the new ones.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Content Hub where it fits.</span>{" "}
+                Content Hub opens from new-page recommendations, where a brief makes sense, and it
+                receives the context of the recommendation.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">In your inbox and reports.</span> The
+                &quot;analytics ready&quot; email and the PDF action plan now list your current top
+                recommendations.
+              </li>
+            </ul>
+            <p>
+              <span className="font-semibold text-slate-900">How to use it:</span> Open
+              Recommendations, start with a card in your first category, and choose Start working.
+              Mark it as Completed when you finish, and the next idea moves in.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "AI Credits: One Shared Balance for Your Whole Team",
+        body: (
+          <>
+            <p className="mb-4">
+              <span className="font-semibold text-slate-900">What it is:</span> One credit balance
+              for your whole team, in place of separate limits for each feature. You decide where
+              your credits go.
+            </p>            <div className="mb-6">
+              <SectionImage
+                src="/changelog/december-2026/ai-credits.png"
+                alt="Team credits menu showing the available balance and monthly credits, above the Buy more credits panel and the credit history with Export CSV"
+                width={1174}
+                height={831}
+              />
+            </div>
+            <p className="mb-2">
+              <span className="font-semibold text-slate-900">How it works:</span>
+            </p>
+            <ul className="mb-4 list-disc space-y-2 pl-6">
+              <li>
+                <span className="font-semibold text-slate-900">Clear costs.</span> Here is what your
+                credits get you:
+                <ul className="mt-2 list-disc space-y-1 pl-6">
+                  <li>
+                    1 credit = 4 page deep checks
+                  </li>
+                  <li>
+                    1 credit = 4 GEO Agent messages
+                  </li>
+                  <li>
+                    A content outline costs 2.5 credits, and so does a content analysis
+                  </li>
+                  <li>
+                    An on-demand run costs 10, 25 or 35 credits depending on your plan size (Launch,
+                    Grow, or Enterprise and Agency)
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Included by default.</span>{" "}
+                Scheduled weekly runs are included by default and use no credits, and so is
+                re-checking a page that already has a deep check. Failed runs are refunded
+                automatically.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">No surprises.</span> The cost is shown
+                before you act. A banner appears when you have used 80% of your credits, and at zero
+                you can choose a credit pack or an upgrade.
+              </li>
+              <li>
+                <span className="font-semibold text-slate-900">Billing, Credits.</span> See your
+                balance and your full credit history, export it to CSV, and buy more credits when
+                you need them. Buying 200 or more credits at once earns a 10% discount. Pack credits
+                last 12 months, and plan credits reset every month.
+              </li>
+            </ul>
+            <p>
+              <span className="font-semibold text-slate-900">How to use it:</span> Open Billing and
+              choose Credits to see your balance and history. The cost appears next to each action
+              before you confirm it.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "Conversation Simulation: Test Any Prompt Across a Multi-Turn Chat",
+        body: (
+          <>
+            <p className="mb-4">
+              <span className="font-semibold text-slate-900">What it is:</span> See whether your
+              brand keeps coming up as a conversation continues, not just in a single answer.
+            </p>            <div className="mb-6">
+              <SectionImage
+                src="/changelog/december-2026/conversation-simulation.png"
+                alt="New Simulation dialog with the original prompt, two editable follow-up prompts, a target engine selector and a Simulate Conversation button"
+                width={1012}
+                height={627}
+              />
+            </div>
+            <p className="mb-4">
+              <span className="font-semibold text-slate-900">How it works:</span> Every prompt in
+              the Prompts tab now has a Simulate button. Pick a model and you get two suggested
+              follow-up questions, aimed at brand discovery and comparison, which you can edit.
+              GeoRankers then runs a three-turn conversation and shows whether your brand appears
+              along the way. Each turn has its own logs and evidence, and a clear message appears
+              when a turn cannot be verified. You can save simulations, filter to the saved ones,
+              and see a count of simulations for each prompt.
+            </p>
+            <p>
+              <span className="font-semibold text-slate-900">How to use it:</span> Open the Prompts
+              tab, choose Simulate on any prompt, select a model, adjust the follow-up questions if
+              you like, and run the conversation.
+            </p>
+          </>
+        ),
+      },
+      {
+        heading: "More Improvements",
+        body: (
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">All Sources</h3>
+              <p>
+                Filter the list by AI model, and use Copy all to copy the unique source URLs for the
+                selected model in one click.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">GEO Agent</h3>
+              <p>
+                Start a new chat whenever you like. Messages draw from your shared credit balance.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Chatbot and Citations</h3>
+              <p>
+                The chatbot now draws its sources from your recent snapshots, not just the latest
+                one, and owned-page citations keep their prompt text.
+              </p>
+            </div>
+          </div>
+        ),
+      },
+    ],
+    cta: { label: "Go to Dashboard", href: "https://dashboard.georankers.co/login" },
+  },
 ];
