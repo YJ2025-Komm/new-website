@@ -23,6 +23,7 @@ import { SiOpenai, SiGooglegemini, SiPerplexity, SiClaude, SiGithubcopilot } fro
 import Navbar from "@/components/Navbar";
 import ChangelogAnnouncementBar from "@/components/ChangelogAnnouncementBar";
 import Footer from "@/components/Footer";
+import ReviewsSlider from "@/components/ReviewsSlider";
 import { ORGANIZATION_SCHEMA } from "@/data/organization";
 import geminiLogo from "@assets/Gemini_1753958628531.png";
 import grokLogo from "@assets/Grok_1753958628535.png";
@@ -1134,6 +1135,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Reviews slider (mock placeholders until real G2 and Product Hunt reviews are added in data/reviews.ts) */}
+      <ReviewsSlider />
 
       {/* FAQ Section */}
       <section id="faq" className="py-12 sm:py-14 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50/50 to-white">
