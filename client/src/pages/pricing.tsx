@@ -112,16 +112,24 @@ export default function Pricing() {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "What are Keyword Recommendations?", "acceptedAnswer": { "@type": "Answer", "text": "Keyword Recommendations are the core buying queries and category keywords GeoRankers identifies for your business, each paired with search volume so you can prioritize by demand. GeoRankers runs structured variations of these keywords across AI models to measure your visibility where it matters most." } },
+        { "@type": "Question", "name": "What are Topic Recommendations?", "acceptedAnswer": { "@type": "Answer", "text": "Topic Recommendations are the core buying topics and category keywords GeoRankers identifies for your business, each paired with search volume so you can prioritize by demand. GeoRankers runs structured variations of these topics across AI models to measure your visibility where it matters most." } },
         { "@type": "Question", "name": "What does \"AI Answers Analyzed\" mean?", "acceptedAnswer": { "@type": "Answer", "text": "This refers to the total number of individual AI-generated answers we capture and analyze across models and prompt variations for your seed topics, including comparison, best-tool, use-case, and category queries." } },
-        { "@type": "Question", "name": "How often are visibility runs executed?", "acceptedAnswer": { "@type": "Answer", "text": "All plans run on a weekly schedule by default. You can also trigger on-demand runs whenever you want fresh data outside the weekly cycle: 1 per month on Launch, 3 per month on Grow, and a custom allowance on Enterprise. Each run captures fresh AI responses and updates your visibility signals." } },
+        { "@type": "Question", "name": "How often are visibility runs executed?", "acceptedAnswer": { "@type": "Answer", "text": "All plans run on a weekly schedule by default, and weekly runs are included by default and use no credits. You can also trigger on-demand runs whenever you want fresh data outside the weekly cycle: 10 credits per run on Launch, 25 on Grow, and 35 on Enterprise. Each run captures fresh AI responses and updates your visibility signals." } },
         { "@type": "Question", "name": "What AI models are supported?", "acceptedAnswer": { "@type": "Answer", "text": "All plans track ChatGPT, Google AI Search, and Perplexity. We continuously expand model coverage as AI search evolves." } },
-        { "@type": "Question", "name": "What is GEO Agent (AI Assistant)?", "acceptedAnswer": { "@type": "Answer", "text": "GEO Agent is your conversational visibility assistant. It allows you to ask visibility questions, compare competitors, understand citation sources, and explore narrative gaps. Each conversation includes one user message and one system response. Additional usage is billed at $0.01 per conversation." } },
+        { "@type": "Question", "name": "What is GEO Agent (AI Assistant)?", "acceptedAnswer": { "@type": "Answer", "text": "GEO Agent is your conversational visibility assistant. It allows you to ask visibility questions, compare competitors, understand citation sources, and explore narrative gaps. Each message uses 0.25 credits, so 1 credit = 4 messages. The reply is included." } },
+        { "@type": "Question", "name": "What are AI credits?", "acceptedAnswer": { "@type": "Answer", "text": "AI credits are one shared balance for your whole team that pays for AI-powered actions in GeoRankers. Launch includes 40 credits per month, Grow includes 120, and Enterprise is custom. Plan credits reset every month, and credits you buy in packs last 12 months." } },
+        { "@type": "Question", "name": "What uses credits, and how many?", "acceptedAnswer": { "@type": "Answer", "text": "An on-demand run uses 10 credits on Launch, 25 on Grow, and 35 on Enterprise. A Content Hub outline or content analysis uses 2.5 credits each. A page deep check uses 0.25 credits, so 1 credit = 4 deep checks. A GEO Agent message uses 0.25 credits, so 1 credit = 4 messages. The cost is always shown before you confirm." } },
+        { "@type": "Question", "name": "What does not use credits?", "acceptedAnswer": { "@type": "Answer", "text": "Weekly scheduled runs and the automatic weekly sitemap scan are included by default and use no credits. Re-checking a page that already has a deep check also uses no credits." } },
+        { "@type": "Question", "name": "What is the difference between the sitemap scan and a deep check?", "acceptedAnswer": { "@type": "Answer", "text": "The Sitemap Health Check is an automatic weekly scan of up to 100 pages on Launch and 500 on Grow, with a custom limit on Enterprise, and it is included by default. A page deep check is a detailed check of a single page that you run on demand, and it uses 0.25 credits, so 1 credit = 4 deep checks." } },
+        { "@type": "Question", "name": "What happens if an action fails?", "acceptedAnswer": { "@type": "Answer", "text": "If an action fails, the credits it used are refunded to your balance automatically." } },
+        { "@type": "Question", "name": "What if I run out of credits?", "acceptedAnswer": { "@type": "Answer", "text": "The cost of each action is shown before you confirm it, and a banner warns you when you have used 80% of your credits. At zero, you can buy a credit pack or upgrade your plan. Weekly scheduled runs are not affected." } },
+        { "@type": "Question", "name": "Can I buy more credits?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Credit packs are available in Billing. Launch plans buy credits in multiples of 25, and Grow and Enterprise plans buy in multiples of 50. Buying 200 or more credits at once earns a 10% discount, and pack credits last 12 months. The price is shown before you buy." } },
+        { "@type": "Question", "name": "What is Conversation Simulation?", "acceptedAnswer": { "@type": "Answer", "text": "Conversation Simulation shows whether your brand keeps coming up as a chat continues, not just in a single answer. Every prompt has a Simulate button. You pick a model, review and edit two suggested follow-up questions, and GeoRankers runs a three-turn conversation and shows whether your brand appears along the way. Each turn has its own logs and evidence, and you can save simulations to review later." } },
+        { "@type": "Question", "name": "What happens after I get a recommendation?", "acceptedAnswer": { "@type": "Answer", "text": "Every recommendation names the specific page it is about. You can start working on it, put it on hold with a reason, or mark it as completed, and a Completed tab keeps your finished work in one place. Five recommendations per category are active at a time, and when you start, complete or archive one, the next waiting idea moves in automatically." } },
         { "@type": "Question", "name": "How is this different from traditional SEO tools?", "acceptedAnswer": { "@type": "Answer", "text": "Traditional tools measure rankings and traffic. GeoRankers measures how AI models interpret, select, and cite your brand inside generated answers. We focus on visibility signals, citation patterns, and prescriptive actions tied to AI behavior. See the full feature breakdown for details." } },
         { "@type": "Question", "name": "What does \"Competitors Tracked\" include?", "acceptedAnswer": { "@type": "Answer", "text": "You can define key competitors per plan. GeoRankers monitors how often they are mentioned, how they are positioned, and which sources strengthen their visibility across AI models." } },
         { "@type": "Question", "name": "Do mentions under a product name or other brand names count?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. AI answers often use a product name instead of the company name. You can add other names for your brand and for each competitor, and GeoRankers counts a mention under any of them." } },
         { "@type": "Question", "name": "Can I export reports?", "acceptedAnswer": { "@type": "Answer", "text": "Report export is available in Grow and Enterprise plans. Enterprise plans can customize reporting formats." } },
-        { "@type": "Question", "name": "What happens if I exceed my GEO Agent conversation limit?", "acceptedAnswer": { "@type": "Answer", "text": "Additional conversations are billed at $0.01 per conversation. You can upgrade anytime if usage consistently exceeds your plan limit." } },
         { "@type": "Question", "name": "Is Enterprise required for larger teams?", "acceptedAnswer": { "@type": "Answer", "text": "Enterprise is recommended if you need custom prompt volume, higher run frequency, dedicated support, extended analytics history, or custom integrations." } },
         { "@type": "Question", "name": "Can I upgrade or downgrade my plan?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can change plans at any time. Billing adjustments are prorated based on your subscription cycle." } },
         { "@type": "Question", "name": "Do you offer pilots or custom onboarding?", "acceptedAnswer": { "@type": "Answer", "text": "Enterprise customers receive dedicated onboarding and a GEO specialist. If you are evaluating at scale, contact us for a structured visibility pilot." } },
@@ -157,16 +165,13 @@ export default function Pricing() {
             "450+ AI Answers Analyzed",
             "ChatGPT, Google AI Search, Perplexity",
             "5 Competitors Tracked",
-            "Keyword Recommendations",
+            "Conversation Simulation",
             "Country-Specific AI Tracking",
-            "Sitemap Health Check (up to 100 pages)",
+            "Sitemap Health Check: automatic weekly scan of up to 100 pages, included",
             "1 Seat",
-            "Weekly Scheduled Runs + 1 On-Demand Run/month",
+            "Weekly Scheduled Runs (included by default) + On-Demand Runs (10 credits each)",
+            "40 AI Credits / month (Page Deep Check, Content Hub, GEO Agent)",
           ],
-        },
-        {
-          title: "GEO Agent (AI Assistant)",
-          items: ["10 conversations/user/day"],
         },
         {
           title: "Historical Run Access",
@@ -200,16 +205,13 @@ export default function Pricing() {
             "1,100+ AI Answers Analyzed",
             "ChatGPT, Google AI Search, Perplexity",
             "10 Competitors Tracked",
-            "Keyword Recommendations",
+            "Conversation Simulation",
             "Country-Specific AI Tracking",
-            "Sitemap Health Check (up to 500 pages)",
+            "Sitemap Health Check: automatic weekly scan of up to 500 pages, included",
             "3 Seats",
-            "Weekly Scheduled Runs + 3 On-Demand Runs/month",
+            "Weekly Scheduled Runs (included by default) + On-Demand Runs (25 credits each)",
+            "120 AI Credits / month (Page Deep Check, Content Hub, GEO Agent)",
           ],
-        },
-        {
-          title: "GEO Agent (AI Assistant)",
-          items: ["20 conversations/user/day"],
         },
         {
           title: "Historical Run Access",
@@ -247,16 +249,13 @@ export default function Pricing() {
             "Custom AI Answers Analyzed",
             "ChatGPT, Google AI Search, Perplexity",
             "Custom Competitor Tracking",
-            "Keyword Recommendations",
+            "Conversation Simulation",
             "Country-Specific AI Tracking",
-            "Custom Sitemap Health Check",
+            "Custom Sitemap Health Check: automatic weekly scan, included",
             "Custom Seats",
-            "Custom Scheduled + On-Demand Runs",
+            "Custom Scheduled Runs (included by default) + On-Demand Runs (35 credits each)",
+            "Custom AI Credits (Page Deep Check, Content Hub, GEO Agent)",
           ],
-        },
-        {
-          title: "GEO Agent (AI Assistant)",
-          items: ["Custom Volume"],
         },
         {
           title: "Historical Run Access",
@@ -294,11 +293,10 @@ export default function Pricing() {
         { label: "AI Answers Analyzed", launch: "450+", grow: "1,100+", enterprise: "Custom" },
         { label: "Competitors Tracked", launch: "5", grow: "10", enterprise: "Custom" },
         { label: "Scheduled Runs", launch: "Weekly", grow: "Weekly", enterprise: "Custom" },
-        { label: "On-Demand Runs", launch: "1/month", grow: "3/month", enterprise: "Custom" },
-        { label: "GEO Agent (AI Assistant)", launch: "10 conversations/user/day", grow: "20 conversations/user/day", enterprise: "Custom" },
+        { label: "GEO Agent (AI Assistant)", launch: "yes", grow: "yes", enterprise: "yes" },
         { label: "Historical Run Access", launch: "Last 5 Runs", grow: "Last 10 Runs", enterprise: "Custom" },
         { label: "Visibility Trend Chart", launch: "30 Days", grow: "60 Days", enterprise: "Custom" },
-        { label: "Sitemap Health Check", description: "Automatic AI readiness scan of your sitemap on every run", launch: "Up to 100 pages", grow: "Up to 500 pages", enterprise: "Custom" },
+        { label: "Sitemap Health Check", description: "Automatic weekly AI readiness scan of your sitemap, included", launch: "Up to 100 pages", grow: "Up to 500 pages", enterprise: "Custom" },
         { label: "Alerts & Notifications", launch: "Email", grow: "Email, Slack (Roadmap)", enterprise: "Email, Slack (Roadmap)" },
         { label: "Report Export", launch: "no", grow: "yes", enterprise: "yes" },
         { label: "Google Analytics (Roadmap)", launch: "no", grow: "yes", enterprise: "yes" },
@@ -310,11 +308,20 @@ export default function Pricing() {
       ],
     },
     {
+      title: "AI Credits",
+      rows: [
+        { label: "AI Credits / month", description: "One shared balance for your whole team", launch: "40", grow: "120", enterprise: "Custom" },
+        { label: "On-Demand Run Cost", description: "Weekly scheduled runs are included by default", launch: "10 credits", grow: "25 credits", enterprise: "35 credits" },
+        { label: "Extra Credit Packs", description: "Buy more credits any time in Billing", launch: "Packs of 25", grow: "Packs of 50", enterprise: "Packs of 50" },
+      ],
+    },
+    {
       title: "Included in Every Plan",
       rows: [
         { label: "Brand Mention Monitoring", launch: "yes", grow: "yes", enterprise: "yes" },
         { label: "Keyword Search Volume", launch: "yes", grow: "yes", enterprise: "yes" },
-        { label: "AI Recommendations", description: "Prioritized actions across content, community, review platforms, backlinks and YouTube, sent straight to Content Hub", launch: "yes", grow: "yes", enterprise: "yes" },
+        { label: "AI Recommendations", description: "Specific, page-level actions across content, community, review platforms, backlinks and YouTube, with a Start, Hold and Complete workflow. New-page ideas open in Content Hub", launch: "yes", grow: "yes", enterprise: "yes" },
+        { label: "Conversation Simulation", description: "Test any prompt across a three-turn chat to see whether your brand keeps coming up", launch: "yes", grow: "yes", enterprise: "yes" },
         { label: "Visibility Dashboard", launch: "yes", grow: "yes", enterprise: "yes" },
         { label: "Competitor Tracking", launch: "yes", grow: "yes", enterprise: "yes" },
         { label: "Sources Tracking", launch: "yes", grow: "yes", enterprise: "yes" },
@@ -330,10 +337,10 @@ export default function Pricing() {
 
   const faqs = [
     {
-      question: "What are Keyword Recommendations?",
+      question: "What are Topic Recommendations?",
       answer: (
         <span>
-          Keyword Recommendations are the core buying queries and category keywords GeoRankers identifies for your business, each paired with search volume so you can prioritize by demand. GeoRankers runs structured variations of these keywords across AI models to measure your visibility where it matters most. Learn more about{" "}
+          Topic Recommendations are the core buying topics and category keywords GeoRankers identifies for your business, each paired with search volume so you can prioritize by demand. GeoRankers runs structured variations of these topics across AI models to measure your visibility where it matters most. Learn more about{" "}
           <Link href="/geo-guide" className="text-blue-600 hover:underline font-medium">how buyer queries shape AI visibility in the GEO Playbook</Link>.
         </span>
       ),
@@ -344,7 +351,7 @@ export default function Pricing() {
     },
     {
       question: "How often are visibility runs executed?",
-      answer: "All plans run on a weekly schedule by default. You can also trigger on-demand runs whenever you want fresh data outside the weekly cycle: 1 per month on Launch, 3 per month on Grow, and a custom allowance on Enterprise. Each run captures fresh AI responses and updates your visibility signals.",
+      answer: "All plans run on a weekly schedule by default, and weekly runs are included by default and use no credits. You can also trigger on-demand runs whenever you want fresh data outside the weekly cycle: 10 credits per run on Launch, 25 on Grow, and 35 on Enterprise. Each run captures fresh AI responses and updates your visibility signals.",
     },
     {
       question: "What AI models are supported?",
@@ -352,7 +359,43 @@ export default function Pricing() {
     },
     {
       question: "What is GEO Agent (AI Assistant)?",
-      answer: "GEO Agent is your conversational visibility assistant. It allows you to ask visibility questions, compare competitors, understand citation sources, and explore narrative gaps. Each conversation includes one user message and one system response. Additional usage is billed at $0.01 per conversation.",
+      answer: "GEO Agent is your conversational visibility assistant. It allows you to ask visibility questions, compare competitors, understand citation sources, and explore narrative gaps. Each message uses 0.25 credits, so 1 credit = 4 messages. The reply is included.",
+    },
+    {
+      question: "What are AI credits?",
+      answer: "AI credits are one shared balance for your whole team that pays for AI-powered actions in GeoRankers. Launch includes 40 credits per month, Grow includes 120, and Enterprise is custom. Plan credits reset every month, and credits you buy in packs last 12 months.",
+    },
+    {
+      question: "What uses credits, and how many?",
+      answer: "An on-demand run uses 10 credits on Launch, 25 on Grow, and 35 on Enterprise. A Content Hub outline or content analysis uses 2.5 credits each. A page deep check uses 0.25 credits, so 1 credit = 4 deep checks. A GEO Agent message uses 0.25 credits, so 1 credit = 4 messages. The cost is always shown before you confirm.",
+    },
+    {
+      question: "What does not use credits?",
+      answer: "Weekly scheduled runs and the automatic weekly sitemap scan are included by default and use no credits. Re-checking a page that already has a deep check also uses no credits.",
+    },
+    {
+      question: "What is the difference between the sitemap scan and a deep check?",
+      answer: "The Sitemap Health Check is an automatic weekly scan of up to 100 pages on Launch and 500 on Grow, with a custom limit on Enterprise, and it is included by default. A page deep check is a detailed check of a single page that you run on demand, and it uses 0.25 credits, so 1 credit = 4 deep checks.",
+    },
+    {
+      question: "What happens if an action fails?",
+      answer: "If an action fails, the credits it used are refunded to your balance automatically.",
+    },
+    {
+      question: "What if I run out of credits?",
+      answer: "The cost of each action is shown before you confirm it, and a banner warns you when you have used 80% of your credits. At zero, you can buy a credit pack or upgrade your plan. Weekly scheduled runs are not affected.",
+    },
+    {
+      question: "Can I buy more credits?",
+      answer: "Yes. Credit packs are available in Billing. Launch plans buy credits in multiples of 25, and Grow and Enterprise plans buy in multiples of 50. Buying 200 or more credits at once earns a 10% discount, and pack credits last 12 months. The price is shown before you buy.",
+    },
+    {
+      question: "What is Conversation Simulation?",
+      answer: "Conversation Simulation shows whether your brand keeps coming up as a chat continues, not just in a single answer. Every prompt has a Simulate button. You pick a model, review and edit two suggested follow-up questions, and GeoRankers runs a three-turn conversation and shows whether your brand appears along the way. Each turn has its own logs and evidence, and you can save simulations to review later.",
+    },
+    {
+      question: "What happens after I get a recommendation?",
+      answer: "Every recommendation names the specific page it is about. You can start working on it, put it on hold with a reason, or mark it as completed, and a Completed tab keeps your finished work in one place. Five recommendations per category are active at a time, and when you start, complete or archive one, the next waiting idea moves in automatically.",
     },
     {
       question: "How is this different from traditional SEO tools?",
@@ -374,10 +417,6 @@ export default function Pricing() {
     {
       question: "Can I export reports?",
       answer: "Report export is available in Grow and Enterprise plans. Enterprise plans can customize reporting formats.",
-    },
-    {
-      question: "What happens if I exceed my GEO Agent conversation limit?",
-      answer: "Additional conversations are billed at $0.01 per conversation. You can upgrade anytime if usage consistently exceeds your plan limit.",
     },
     {
       question: "Is Enterprise required for larger teams?",

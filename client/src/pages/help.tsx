@@ -198,7 +198,7 @@ const sections: { id: string; icon: typeof BookOpen; color: string; title: strin
       },
       {
         q: "Is the chatbot available on all plans?",
-        a: "Yes, the AI chatbot is available on all plans including the free trial. The number of daily conversations varies by plan — Launch gets 10, Grow gets 20, and Enterprise/Agency gets 50 conversations per user per day. If your free trial has expired and you haven't upgraded yet, the chatbot will be temporarily disabled until you select a plan.",
+        a: "Yes, the AI chatbot is available on all plans including the free trial. Chatbot messages use your team's shared AI credits: each message uses 0.25 credits, so 1 credit = 4 messages. If your free trial has expired and you have not upgraded yet, the chatbot will be temporarily disabled until you select a plan.",
       },
       {
         q: "When do my daily chatbot conversations reset?",
