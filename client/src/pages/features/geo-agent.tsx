@@ -151,12 +151,12 @@ const FAQS: FAQ[] = [
   {
     question: "Is there a limit on how many questions I can ask?",
     answer:
-      "Each plan includes a daily allowance of GEO Agent conversations per user: 10 per day on Launch, 20 per day on Grow, and a custom allowance on Enterprise. Extra conversations beyond your plan's allowance are billed at $0.01 per conversation.",
+      "GEO Agent messages use your team's shared AI credits. Each message uses 0.25 credits, so 1 credit = 4 messages, and the reply is included. When your credits run out, you can buy a credit pack or upgrade your plan.",
   },
   {
     question: "Does GEO Agent work the same on every plan?",
     answer:
-      "The agent itself works the same way across plans. What differs is the daily conversation allowance and the amount of underlying tracked data available to draw on, since that scales with your plan's tracked prompts and competitors.",
+      "The agent itself works the same way across plans. What differs is the amount of AI credits your plan includes and the amount of underlying tracked data available to draw on, since that scales with your plan's tracked prompts and competitors. You can also start a new chat at any time.",
   },
   {
     question: "Can I ask about a competitor instead of my own brand?",
@@ -311,7 +311,7 @@ export default function GeoAgent() {
                   <div className="glass-strong rounded-2xl p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <Bot className="w-5 h-5 text-cyan-500" />
-                      <h4 className="font-bold text-slate-900">GeoRankers AI</h4>
+                      <h3 className="font-bold text-slate-900">GeoRankers AI</h3>
                       <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 rounded-full">Online</span>
                     </div>
                     <div className="space-y-3 mb-4">
@@ -345,7 +345,7 @@ export default function GeoAgent() {
                     <div className="glass-strong rounded-2xl p-6">
                       <div className="flex items-center gap-2 mb-4">
                         <Target className="w-4 h-4 text-blue-600" />
-                        <h4 className="font-bold text-slate-900">GeoRankers AI</h4>
+                        <h3 className="font-bold text-slate-900">GeoRankers AI</h3>
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-end">
@@ -456,7 +456,7 @@ export default function GeoAgent() {
         {/* CTA band */}
         <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
-            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #06B6D4, #2994FF, #7575FF)' }}>
+            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)' }}>
               <p className="text-xs font-black uppercase tracking-widest text-white/70 mb-4">
                 Your Data, In Plain Language
               </p>

@@ -22,7 +22,7 @@ const sections = [
 
 export default function Terms() {
   useSEO({
-    title: "GeoRankers Terms of Service — Subscription & Usage",
+    title: "GeoRankers Terms of Service: Subscription & Usage",
     description:
       "Review the GeoRankers Terms of Service governing your use of the AI search visibility platform, including subscriptions, data usage, and acceptable use policy.",
     canonical: "https://georankers.ai/terms",
@@ -69,14 +69,14 @@ export default function Terms() {
           <main id="main-content" className="min-w-0">
             <div className="mb-10">
               <h1 className="text-3xl sm:text-4xl font-bold leading-[1.15] text-slate-900 mb-3">Terms of Service</h1>
-              <p className="text-sm text-slate-400">Effective Date: March 2026 &nbsp;·&nbsp; Last Updated: March 2026</p>
+              <p className="text-sm text-slate-400">Effective Date: March 2026 &nbsp;·&nbsp; Last Updated: December 2026</p>
               <p className="text-sm text-slate-400 mt-1">Apex Intelligence Private Limited</p>
             </div>
 
             <div className="prose prose-slate max-w-none prose-headings:font-semibold prose-headings:text-slate-900 prose-p:text-slate-600 prose-p:leading-relaxed prose-li:text-slate-600 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline">
 
               <p>
-                These Terms of Service ("Terms") govern your access to and use of GeoRankers, a product of Apex Intelligence Private Limited ("Company," "we," "us," or "our"). By creating an account or using our platform, you agree to be bound by these Terms. If you are accessing GeoRankers on behalf of an organisation, you represent that you have authority to bind that organisation.
+                These Terms of Service ("Terms") govern your access to and use of GeoRankers, a product of Apex Intelligence Private Limited ("Company," "we," "us," or "our"). By creating an account or using our platform, you agree to be bound by these Terms. If you are accessing GeoRankers on behalf of an organization, you represent that you have authority to bind that organization.
               </p>
 
               <hr className="my-8 border-slate-100" />
@@ -85,13 +85,13 @@ export default function Terms() {
                 <h2>1. The Platform</h2>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">1.1 What GeoRankers Does</h3>
                 <p>
-                  GeoRankers is an AI search visibility intelligence platform that helps B2B brands track, measure, and analyse how their brand, products, and content appear within AI-powered search engines including ChatGPT, Google Gemini, Perplexity, Grok, and similar platforms ("AI Platforms").
+                  GeoRankers is an AI search visibility intelligence platform that helps B2B brands track, measure, and analyze how their brand, products, and content appear within AI-powered search engines including ChatGPT, Google Gemini, Perplexity, Grok, and similar platforms ("AI Platforms").
                 </p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">1.2 Access Grant</h3>
                 <p>
                   Subject to your compliance with these Terms and timely payment of applicable fees, we grant you a limited, non-exclusive, non-transferable right to access and use GeoRankers during your subscription term, solely for your internal business purposes.
                 </p>
-                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">1.3 Authorised Users</h3>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">1.3 Authorized Users</h3>
                 <p>
                   You may permit your employees and contractors to access the platform under your account. You are responsible for their compliance with these Terms and all actions taken under your account credentials.
                 </p>
@@ -106,9 +106,9 @@ export default function Terms() {
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.2 No Guarantee of AI Platform Coverage</h3>
                 <p>We make commercially reasonable efforts to monitor a broad set of AI Platforms. Platform availability within GeoRankers may change without notice due to third-party restrictions or API changes.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.3 Your Data</h3>
-                <p>You retain all ownership rights in your Customer Data. You grant us a limited, non-exclusive licence to use your Customer Data solely to provide and improve the services. We do not sell your Customer Data to third parties.</p>
+                <p>You retain all ownership rights in your Customer Data. You grant us a limited, non-exclusive license to use your Customer Data solely to provide and improve the services. We do not sell your Customer Data to third parties.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.4 Aggregate Data</h3>
-                <p>We may generate anonymised, aggregated insights from platform-wide data that does not identify you or your organisation. Aggregate Data is owned by us.</p>
+                <p>We may generate anonymized, aggregated insights from platform-wide data that does not identify you or your organization. Aggregate Data is owned by us.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -132,7 +132,7 @@ export default function Terms() {
               <section id="subscriptions">
                 <h2>4. Subscriptions and Payments</h2>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.1 Subscription Plans</h3>
-                <p>GeoRankers is offered on a subscription basis. Plan details and pricing are described on our <Link href="/pricing">pricing page</Link>.</p>
+                <p>GeoRankers is offered on a subscription basis. Plan details and pricing are described on our <Link href="/pricing">pricing page</Link>. AI credits are described in Sections 4.6 to 4.14.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.2 Payment</h3>
                 <p>Fees are due and payable in advance for each subscription period. Late payments may result in suspension of access.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.3 Taxes</h3>
@@ -141,6 +141,32 @@ export default function Terms() {
                 <p>Subscriptions automatically renew unless you cancel at least 7 days before the renewal date. Manage renewal from your account settings or contact us at <a href="mailto:hello@georankers.co">hello@georankers.co</a>.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.5 Refunds</h3>
                 <p>Fees paid are non-refundable except as required by law. If GeoRankers materially fails to perform and we are unable to remedy this within 30 days, we will refund a pro-rated portion of pre-paid, unused fees.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.6 AI Credits</h3>
+                <p>Certain AI-powered features operate on a credit system. Credits may be included with a subscription, granted during a free trial, or purchased separately. Credits have no monetary value and cannot be exchanged for cash, transferred to another account, or refunded, except as stated in Section 4.5 or required by law.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.7 Subscription Credits</h3>
+                <p>Each paid plan includes a monthly allocation of AI credits, as described on our <Link href="/pricing">pricing page</Link>. Credits are allocated at the start of each monthly credit period, including for quarterly plans, which do not receive the full three-month allocation upfront. Unused subscription credits do not roll over and expire at the end of the monthly credit period in which they were allocated.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.8 Add-on Credits</h3>
+                <p>Users with an active paid subscription may purchase additional credits as one-time purchases. Add-on credits cannot be purchased during a free trial or after a paid subscription has expired.</p>
+                <ul>
+                  <li>Add-on credits are valid for 365 days from the date of purchase.</li>
+                  <li>Each purchase has its own validity period. A new purchase does not extend the validity of earlier purchases.</li>
+                  <li>Add-on credits roll over between monthly credit periods and billing cycles until used or expired.</li>
+                  <li>Expired credits cannot be reinstated, exchanged, or refunded, except where required by law.</li>
+                  <li>Add-on credits are non-transferable and may only be used in the account that purchased them.</li>
+                </ul>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.9 Credit Consumption and Usage Order</h3>
+                <p>Credits are deducted when you use eligible AI-powered features. The number of credits used may vary by feature or operation. If an action fails because of a verified platform or processing error, the credits deducted are automatically restored. If they are not, contact <a href="mailto:hello@georankers.co">hello@georankers.co</a> and we will investigate. Credits used for successfully completed actions are not refundable, except where required by law.</p>
+                <p>Where several types of credits are available, subscription credits for the current monthly period are used first. Other credits (add-on, trial, or granted credits) are then used, earliest-expiring first.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.10 Free Trial Credits</h3>
+                <p>A free trial may include a one-time allocation of credits, with the quantity shown at activation. Trial credits are valid only during the trial, expire when it ends, and do not roll over. Add-on credits cannot be purchased during a free trial.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.11 Upgrades</h3>
+                <p>If you upgrade during a monthly credit period, we may allocate additional subscription credits equal to the difference between the new and previous plan's monthly allowance. These credits are valid for the rest of that monthly period and do not roll over. Plan changes do not extend the validity of previously purchased add-on credits.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.12 Credits After Cancellation, Termination or Deletion</h3>
+                <p>Add-on credits keep their original 365-day validity if your subscription is canceled or expires, and that period continues to run while the subscription is inactive. Reactivating a subscription does not extend or reset it. Features that require an active subscription, including on-demand runs, content outlines and analyses, page deep checks, and GEO Agent messages, may be unavailable until you reactivate. Unused subscription credits expire at the end of their monthly credit period. If you delete your account, or we suspend or terminate it for breach of these Terms, remaining credits may be forfeited, subject to applicable law.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.13 Changes to Credits</h3>
+                <p>We may change credit allocations, consumption rates, and credit pricing. Material changes are notified under Section 13.2. Changes do not retroactively alter the quantity or stated expiration date of add-on credits already purchased.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.14 Fair Use and Misuse of Credits</h3>
+                <p>You must use credits and credit-based features in good faith. You must not create multiple accounts or free trials to obtain additional credits, share or resell credits or account access, use automated means to consume credits or to bypass credit limits or deduction, or obtain credits through fraud, payment disputes made in bad faith, or the abuse of refunds or restorations. If we reasonably believe credits have been obtained or used in breach of this Section, we may adjust or cancel the affected credits, restrict credit-based features, and suspend or terminate your account under Section 10, in each case without refund.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -148,7 +174,7 @@ export default function Terms() {
               <section id="intellectual-property">
                 <h2>5. Intellectual Property</h2>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.1 Our IP</h3>
-                <p>All rights in and to the GeoRankers platform — including software, algorithms, design, data models, and documentation — are owned by Apex Intelligence Private Limited. These Terms do not transfer any ownership rights to you.</p>
+                <p>All rights in and to the GeoRankers platform, including software, algorithms, design, data models, and documentation, are owned by Apex Intelligence Private Limited. These Terms do not transfer any ownership rights to you.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.2 Feedback</h3>
                 <p>If you share suggestions or feedback about the platform, you grant us an irrevocable, royalty-free right to use that feedback without restriction.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.3 Trademarks</h3>
@@ -205,7 +231,7 @@ export default function Terms() {
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">10.3 Termination for Convenience</h3>
                 <p>We may terminate your access with 30 days' written notice. You may cancel your subscription at any time through your account settings, effective at the end of your current billing period.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">10.4 Effect of Termination</h3>
-                <p>On termination, your right to access GeoRankers ceases. We will retain Customer Data for up to 30 days after termination, after which we may delete it.</p>
+                <p>On termination, your right to access GeoRankers ceases. We will retain Customer Data for up to 30 days after termination, after which we may delete it. Treatment of unused AI credits on termination is described in Section 4.12.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />

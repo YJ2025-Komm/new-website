@@ -26,11 +26,11 @@ AI competitor tracking and analysis. Every brand named in a captured answer is s
 
 ### 3. Prompt Intelligence
 Details: https://georankers.ai/features/prompt-intelligence
-Tracks AI prompts built around buying intent and monitors whether your brand is named. Prompt sets require coverage across five buying intents: Discovery, Trust, Pricing, Use Case, and Comparison. Every prompt runs on every tracked model, and each result is recorded as named first, named later, or not named at all. Free and Launch track 30 prompts, Grow tracks 60, Enterprise tracks 100.
+Tracks AI prompts built around buying intent and monitors whether your brand is named. Prompt sets require coverage across five buying intents: Discovery, Trust, Pricing, Use Case, and Comparison. Every prompt runs on every tracked model, and each result is recorded as named first, named later, or not named at all. Free and Launch track 30 prompts, Grow tracks 60, Enterprise tracks 100. Conversation Simulation runs a three-turn chat from any tracked prompt, with two editable follow-up questions, to show whether your brand keeps coming up as the conversation continues; simulations can be saved.
 
 ### 4. Prioritized Recommendations & Signal Tracking
 Details: https://georankers.ai/features/ai-recommendations
-Converts AI visibility gaps into one combined, scored action plan built from your tracked runs over the last 30 days, across all three tracked models. Each recommendation carries an impact score, a confidence score, and an effort level, and is tagged High Impact, Quick Win, or Medium Impact. The finding, score, and action are determined by rules applied to tracked data; AI is only used to phrase the recommendation text. Recommended actions include creating or improving content and contributing to relevant discussions cited in tracked AI answers, with disclosure required for the latter. Use Signal Tracker to monitor a recommendation's defined success metric by adding the published URL; whether and when it gets cited depends on the AI model's own recrawl timing. Recommendations have no fixed count; GeoRankers generates one whenever it identifies a real opportunity, and archived recommendations are replaced as new opportunities are found.
+Converts AI visibility gaps into one combined, scored action plan built from your tracked runs over the last 30 days, across all three tracked models. Each recommendation carries an impact score, a confidence score, and an effort level, and is tagged High Impact, Quick Win, or Medium Impact. The finding, score, and action are determined by rules applied to tracked data; AI is only used to phrase the recommendation text. Recommended actions include creating or improving content and contributing to relevant discussions cited in tracked AI answers, with disclosure required for the latter. Use Signal Tracker to monitor a recommendation's defined success metric by adding the published URL; whether and when it gets cited depends on the AI model's own recrawl timing. Every recommendation names the specific page it is about. Five recommendations per category are active at a time, and the rest wait in a queue; when a card is started, completed, or archived, the next waiting idea moves in automatically. Each card has a workflow: Start working, Put on hold (with a reason), or Mark as Completed, with counters for Not Started, In Progress, On Hold, and Completed and a Completed tab. Content Hub opens only for new-page recommendations.
 
 ### 5. Content Hub
 Details: https://georankers.ai/features/content-hub
@@ -38,7 +38,7 @@ Turns AI visibility gaps into ready-to-write content. Identifies content opportu
 
 ### 6. GEO Agent (AI Assistant)
 Details: https://georankers.ai/features/geo-agent
-An always-on AI strategist inside the GeoRankers dashboard. Answers natural language questions about your visibility data, surfaces competitive gaps on demand, and helps prioritize content strategy. Grounded in the account's own tracked data; it does not publish content or take actions on its own. Launch includes 10 GEO Agent conversations/user/day, Grow 20, Enterprise custom; extra conversations billed at $0.01 each.
+An always-on AI strategist inside the GeoRankers dashboard. Answers natural language questions about your visibility data, surfaces competitive gaps on demand, and helps prioritize content strategy. Grounded in the account's own tracked data; it does not publish content or take actions on its own. Each message uses 0.25 AI credits (1 credit = 4 messages), and the reply is included.
 
 ### 7. Country-Specific AI Tracking
 Details: https://georankers.ai/features/country-specific-ai-tracking
@@ -59,26 +59,28 @@ Coming soon:
 
 **Launch — $49/month** (or $41/month billed quarterly)
 For early teams starting to measure AI visibility.
-- 450+ AI Answers Analyzed, Keyword Recommendations
+- 450+ AI Answers Analyzed, Topic Recommendations
 - Tracks ChatGPT, Google AI Search, Perplexity
 - Country-Specific AI Tracking
-- Sitemap Health Check for up to 100 pages
+- Sitemap Health Check: automatic weekly scan of up to 100 pages, included
 - 5 Competitors Tracked, 1 Seat
-- Weekly scheduled runs + 1 on-demand run/month
-- 10 GEO Agent conversations/user/day
+- Weekly scheduled runs (included by default) + on-demand runs at 10 credits each
+- 40 AI credits/month; page deep check: 1 credit = 4 deep checks; Content Hub: 2.5 credits per outline or content analysis
+- GEO Agent: 1 credit = 4 messages
 - Last 5 runs, 30-day visibility trend
 - Email alerts
 - 24-hour support response
 
 **Grow — $159/month** (or $129/month billed quarterly) — Recommended
 For growth teams optimizing AI category position.
-- 1,100+ AI Answers Analyzed, Keyword Recommendations
+- 1,100+ AI Answers Analyzed, Topic Recommendations
 - Tracks ChatGPT, Google AI Search, Perplexity
 - Country-Specific AI Tracking
-- Sitemap Health Check for up to 500 pages
+- Sitemap Health Check: automatic weekly scan of up to 500 pages, included
 - 10 Competitors Tracked, 3 Seats
-- Weekly scheduled runs + 3 on-demand runs/month
-- 20 GEO Agent conversations/user/day
+- Weekly scheduled runs (included by default) + on-demand runs at 25 credits each
+- 120 AI credits/month; page deep check: 1 credit = 4 deep checks; Content Hub: 2.5 credits per outline or content analysis
+- GEO Agent: 1 credit = 4 messages
 - Last 10 runs, 60-day visibility trend
 - Email + Slack alerts (Slack on roadmap)
 - Report export; Google Analytics & Search Console integrations (roadmap)
@@ -86,9 +88,10 @@ For growth teams optimizing AI category position.
 
 **Enterprise — Custom pricing**
 For teams making AI visibility a strategic KPI.
-- Custom AI answers analyzed, competitors, seats, scheduled/on-demand runs, and history; Keyword Recommendations
+- Custom AI answers analyzed, competitors, seats, scheduled runs, AI credits, and history; Topic Recommendations
 - Country-Specific AI Tracking
-- Custom Sitemap Health Check page limit
+- On-demand runs at 35 credits each; page deep check: 1 credit = 4 deep checks; Content Hub: 2.5 credits per outline or content analysis; GEO Agent: 1 credit = 4 messages
+- Custom Sitemap Health Check page limit, with an automatic weekly scan included
 - Report export; Google Analytics & Search Console integrations (roadmap)
 - MCP Connector: read-only, token-based access to your GeoRankers analytics inside Claude or ChatGPT
 - Dedicated account manager
@@ -97,7 +100,7 @@ For teams making AI visibility a strategic KPI.
 All plans include: brand mention monitoring, keyword search volume, AI recommendations, visibility
 dashboard, competitor tracking, sources tracking, AI sentiment tracking, Content Hub,
 Model-Wise Visibility, Signal Tracker, Raw Evidence Modal, and Custom Prompt Tracking. No
-credit card required. Cancel anytime. Extra GEO Agent conversations billed at $0.01/conversation.
+credit card required. Cancel anytime. Extra AI credit packs are available in Billing (multiples of 25 on Launch, multiples of 50 on Grow and Enterprise; 10% off at 200 or more credits; pack credits last 12 months).
 
 ## Team
 
@@ -142,4 +145,4 @@ credit card required. Cancel anytime. Extra GEO Agent conversations billed at $0
 - [Robots](https://georankers.ai/robots.txt)
 - [Changelog Feed (JSON)](https://georankers.ai/changelog.json)
 
-Last updated: September 22, 2026
+Last updated: December 5, 2026

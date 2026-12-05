@@ -161,12 +161,22 @@ const FAQS: FAQ[] = [
   {
     question: "How many recommendations do I get at once?",
     answer:
-      "There is no fixed limit. GeoRankers generates a recommendation whenever it identifies a real opportunity in your tracked results, so the number you see reflects how many opportunities currently exist, not a plan cap.",
+      "Five active recommendations per category, so your list stays focused. Other ideas wait in a queue, and a counter shows how many are waiting. When you start, complete, or archive a card, the next waiting idea moves in automatically.",
   },
   {
     question: "Can I archive a recommendation I do not want to act on?",
     answer:
-      "Yes. Archiving removes it from your active list, and GeoRankers fills that slot with a fresh recommendation once it identifies a new opportunity, so your list stays current rather than static.",
+      "Yes. Archiving removes it from your active list, and the next waiting idea moves into that slot automatically, so your list stays current rather than static.",
+  },
+  {
+    question: "How do I track progress on a recommendation?",
+    answer:
+      "Every recommendation names the specific page it is about and follows a simple workflow. Choose Start working when you begin, Put on hold with a reason if it has to wait, and Mark as Completed when you finish. Counters for Not Started, In Progress, On Hold, and Completed sit above the list, and a Completed tab keeps your finished work in one place. Recommendations from your latest run carry a New pill.",
+  },
+  {
+    question: "Does every recommendation open in Content Hub?",
+    answer:
+      "Only recommendations for new pages, where a content brief makes sense. Content Hub opens with the context of the recommendation, so you start from the gap instead of a blank page.",
   },
   {
     question: "How long does it take for a change to show up in AI answers?",

@@ -383,7 +383,7 @@ export default function BrandVisibilityPage() {
               )}
 
               {/* CTA */}
-              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)" }}>
+              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)" }}>
                 <p className="font-semibold mb-1">Get your complete AI Brand Report.</p>
                 <p className="text-white/80 text-sm mb-4">Track presence across 20+ prompts, monitor sentiment shifts, and benchmark against real competitors.</p>
                 <a href="https://dashboard.georankers.co/register" target="_blank" rel="noopener noreferrer"
