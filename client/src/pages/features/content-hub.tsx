@@ -510,7 +510,7 @@ export default function ContentHub() {
         {/* CTA band */}
         <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
-            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #F97316, #EF4444, #7575FF)' }}>
+            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)' }}>
               <p className="text-xs font-black uppercase tracking-widest text-white/70 mb-4">
                 From Gap to Published Page
               </p>

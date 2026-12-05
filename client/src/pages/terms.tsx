@@ -22,7 +22,7 @@ const sections = [
 
 export default function Terms() {
   useSEO({
-    title: "GeoRankers Terms of Service — Subscription & Usage",
+    title: "GeoRankers Terms of Service: Subscription & Usage",
     description:
       "Review the GeoRankers Terms of Service governing your use of the AI search visibility platform, including subscriptions, data usage, and acceptable use policy.",
     canonical: "https://georankers.ai/terms",
@@ -174,7 +174,7 @@ export default function Terms() {
               <section id="intellectual-property">
                 <h2>5. Intellectual Property</h2>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.1 Our IP</h3>
-                <p>All rights in and to the GeoRankers platform — including software, algorithms, design, data models, and documentation — are owned by Apex Intelligence Private Limited. These Terms do not transfer any ownership rights to you.</p>
+                <p>All rights in and to the GeoRankers platform, including software, algorithms, design, data models, and documentation, are owned by Apex Intelligence Private Limited. These Terms do not transfer any ownership rights to you.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.2 Feedback</h3>
                 <p>If you share suggestions or feedback about the platform, you grant us an irrevocable, royalty-free right to use that feedback without restriction.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.3 Trademarks</h3>

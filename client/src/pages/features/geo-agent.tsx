@@ -311,7 +311,7 @@ export default function GeoAgent() {
                   <div className="glass-strong rounded-2xl p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <Bot className="w-5 h-5 text-cyan-500" />
-                      <h4 className="font-bold text-slate-900">GeoRankers AI</h4>
+                      <h3 className="font-bold text-slate-900">GeoRankers AI</h3>
                       <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 rounded-full">Online</span>
                     </div>
                     <div className="space-y-3 mb-4">
@@ -345,7 +345,7 @@ export default function GeoAgent() {
                     <div className="glass-strong rounded-2xl p-6">
                       <div className="flex items-center gap-2 mb-4">
                         <Target className="w-4 h-4 text-blue-600" />
-                        <h4 className="font-bold text-slate-900">GeoRankers AI</h4>
+                        <h3 className="font-bold text-slate-900">GeoRankers AI</h3>
                       </div>
                       <div className="space-y-3">
                         <div className="flex justify-end">
@@ -456,7 +456,7 @@ export default function GeoAgent() {
         {/* CTA band */}
         <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
-            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #06B6D4, #2994FF, #7575FF)' }}>
+            <div className="rounded-[2.5rem] p-10 sm:p-14 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)' }}>
               <p className="text-xs font-black uppercase tracking-widest text-white/70 mb-4">
                 Your Data, In Plain Language
               </p>

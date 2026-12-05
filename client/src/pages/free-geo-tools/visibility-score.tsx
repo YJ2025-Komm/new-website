@@ -288,7 +288,7 @@ export default function QueryOpportunityPage() {
               )}
 
               {/* CTA */}
-              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)" }}>
+              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)" }}>
                 <p className="font-semibold mb-1">Track all AI queries for {result.brand}.</p>
                 <p className="text-white/80 text-sm mb-4">
                   GeoRankers monitors 100+ queries weekly, tracks your share of AI answers, and alerts you when competitors gain ground.

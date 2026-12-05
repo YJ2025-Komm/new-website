@@ -145,4 +145,4 @@ credit card required. Cancel anytime. Extra AI credit packs are available in Bil
 - [Robots](https://georankers.ai/robots.txt)
 - [Changelog Feed (JSON)](https://georankers.ai/changelog.json)
 
-Last updated: September 22, 2026
+Last updated: December 5, 2026

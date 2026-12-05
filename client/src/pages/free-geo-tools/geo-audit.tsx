@@ -379,7 +379,7 @@ The sum of the 8 checks below. Each check is worth a fixed number of points (10 
               )}
 
               {/* CTA */}
-              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)" }}>
+              <div className="rounded-2xl p-6 text-center text-white" style={{ background: "linear-gradient(135deg, #2994FF, #5C92FF, #7575FF)" }}>
                 <p className="font-semibold mb-1">This is just the surface.</p>
                 <p className="text-white/80 text-sm mb-4">GeoRankers runs a full 9-category GEO audit across your entire site — with a prioritized fix roadmap and continuous monitoring.</p>
                 <a href="https://dashboard.georankers.co/register" target="_blank" rel="noopener noreferrer"
