@@ -127,6 +127,11 @@ const FAQS: FAQ[] = [
       "Yes. You can add or edit prompts yourself, and the intent is classified automatically when you do. This is useful when you already know the specific question a buyer asks that a generated prompt set would not think to include.",
   },
   {
+    question: "What is Conversation Simulation?",
+    answer:
+      "Conversation Simulation shows whether your brand keeps coming up as a chat continues, not just in a single answer. Every prompt has a Simulate button. You pick a model, review and edit two suggested follow-up questions aimed at brand discovery and comparison, and GeoRankers runs a three-turn conversation. Each turn has its own logs and evidence, and you can save simulations to review later.",
+  },
+  {
     question: "How many prompts does each plan track?",
     answer:
       "Free and Launch track 30 prompts, Grow tracks 60, and Enterprise tracks 100. Every prompt runs across all three models, so the number is a limit on how many distinct buyer questions you cover, not on how many models answer each one.",
@@ -471,6 +476,10 @@ export default function PromptIntelligence() {
                       <li className="flex items-start">
                         <Check className="w-5 h-5 text-red-500 mr-3 mt-0.5 flex-shrink-0" />
                         <span className="text-slate-700">Add or edit prompts yourself, with intent classified automatically</span>
+                      </li>
+                      <li className="flex items-start">
+                        <Check className="w-5 h-5 text-red-500 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-slate-700">Simulate a three-turn conversation on any prompt to see whether your brand keeps coming up</span>
                       </li>
                     </ul>
                   </div>

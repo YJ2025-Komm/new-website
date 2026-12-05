@@ -151,12 +151,12 @@ const FAQS: FAQ[] = [
   {
     question: "Is there a limit on how many questions I can ask?",
     answer:
-      "Each plan includes a daily allowance of GEO Agent conversations per user: 10 per day on Launch, 20 per day on Grow, and a custom allowance on Enterprise. Extra conversations beyond your plan's allowance are billed at $0.01 per conversation.",
+      "GEO Agent messages use your team's shared AI credits. Each message uses 0.25 credits, so 1 credit = 4 messages, and the reply is included. When your credits run out, you can buy a credit pack or upgrade your plan.",
   },
   {
     question: "Does GEO Agent work the same on every plan?",
     answer:
-      "The agent itself works the same way across plans. What differs is the daily conversation allowance and the amount of underlying tracked data available to draw on, since that scales with your plan's tracked prompts and competitors.",
+      "The agent itself works the same way across plans. What differs is the amount of AI credits your plan includes and the amount of underlying tracked data available to draw on, since that scales with your plan's tracked prompts and competitors. You can also start a new chat at any time.",
   },
   {
     question: "Can I ask about a competitor instead of my own brand?",
