@@ -5,7 +5,8 @@ import { useSEO } from "@/hooks/useSEO";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, XCircle, ExternalLink, Zap, TrendingUp, AlertTriangle, Info } from "lucide-react";
-import { withMinDelay } from "@/lib/utils";
+import { withMinDelay, normalizeUrl, isValidSiteUrl, shouldRetryToolError, honeypotValue, INVALID_SITE_URL_MESSAGE } from "@/lib/utils";
+import HoneypotField from "@/components/HoneypotField";
 import { trackEvent } from "@/lib/analytics";
 
 const TOOL = "visibility_score";
@@ -98,27 +99,42 @@ export default function QueryOpportunityPage() {
     const res = await fetch("/api/tools/query-opportunities", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: url.trim() }),
+      body: JSON.stringify({ url: normalizeUrl(url), company_website: honeypotValue() }),
     });
     const text = await res.text();
     let data: any;
     try { data = JSON.parse(text); } catch { throw new Error("Could not generate opportunities. Please try again."); }
-    if (!res.ok) throw new Error(data.message || "Could not generate opportunities. Please try again.");
+    if (!res.ok) {
+      const err: Error & { status?: number } = new Error(data.message || "Could not generate opportunities. Please try again.");
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!isValidSiteUrl(url)) {
+      setResult(null);
+      setError(INVALID_SITE_URL_MESSAGE);
+      return;
+    }
     trackEvent("tool_run", { tool: TOOL });
     setLoading(true);
     setRetrying(false);
     setResult(null);
     setError(null);
     try {
-      const data = await withMinDelay(runFetch(), 2500);
+      const data = await withMinDelay(runFetch(), 5000);
       setResult(data);
       trackEvent("tool_result", { tool: TOOL, status: "success", retried: 0 });
-    } catch {
+    } catch (firstErr: any) {
+      // Input rejected by the server (bad or unreachable URL): retrying cannot help.
+      if (!shouldRetryToolError(firstErr)) {
+        trackEvent("tool_result", { tool: TOOL, status: "error", retried: 0 });
+        setError(firstErr.message);
+        return;
+      }
       setRetrying(true);
       await new Promise(r => setTimeout(r, 5000));
       try {
@@ -157,10 +173,11 @@ export default function QueryOpportunityPage() {
         <section className="pb-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mx-auto">
             <form onSubmit={handleSubmit} className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8 space-y-4">
+              <HoneypotField />
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">Your Website URL</label>
-                <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://yourwebsite.com" required
+                <Input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={253} value={url} onChange={(e) => setUrl(e.target.value)}
+                  placeholder="yourwebsite.com" required
                   className="border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-500" />
                 <p className="text-slate-400 text-xs mt-1.5">We'll auto-detect your brand and category, then map the AI query landscape.</p>
               </div>

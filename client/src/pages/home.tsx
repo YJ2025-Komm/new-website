@@ -1,12 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Fragment } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { DesignPartnersRow } from "@/components/DesignPartners";
 import {
-  Brain,
   Eye,
-  Search,
   BarChart3,
   Globe,
   Zap,
@@ -18,21 +16,21 @@ import {
   ClipboardCheck,
   HelpCircle,
   ChevronRight,
+  Loader2,
+  MessageSquare,
+  FileText,
+  Bot,
 } from "lucide-react";
-import { SiOpenai, SiGooglegemini, SiPerplexity, SiClaude, SiGithubcopilot } from "react-icons/si";
 import Navbar from "@/components/Navbar";
 import ChangelogAnnouncementBar from "@/components/ChangelogAnnouncementBar";
 import Footer from "@/components/Footer";
 import ReviewsSlider from "@/components/ReviewsSlider";
+import VideoFacade from "@/components/VideoFacade";
+import { BrandVisibilityError } from "@/components/BrandVisibilityResults";
+import BrandVisibilityModal from "@/components/BrandVisibilityModal";
+import { useBrandVisibility } from "@/hooks/useBrandVisibility";
+import HoneypotField from "@/components/HoneypotField";
 import { ORGANIZATION_SCHEMA } from "@/data/organization";
-import geminiLogo from "@assets/Gemini_1753958628531.png";
-import grokLogo from "@assets/Grok_1753958628535.png";
-import openaiLogo from "@assets/Open Ai_1753958628536.png";
-import perplexityLogo from "@assets/Perplexity_1753958628538.png";
-import screenshotInsights from "@assets/image_1775465238496.png";
-import screenshotPrompts from "@assets/image_1775465155621.png";
-import screenshotRecommendations from "@assets/recommendations-section.png";
-import screenshotModelPerformance from "@assets/model-performance.png";
 
 // Featured blog images
 import strategicImage from '@assets/generated_images/Strategic_AI_search_leadership_2959319a.webp';
@@ -177,7 +175,7 @@ function VisibilityGapSection() {
           <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] mb-5 bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
             Is Already Costing You
           </p>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Your SEO may look strong, yet AI systems can still exclude your brand, favor competitors, or misrepresent your positioning. That gap is invisible in traditional analytics, but it directly impacts pipeline.
           </p>
         </div>
@@ -291,107 +289,6 @@ function HeroDashboard() {
           <path d="M40 6l-10 1M40 6l0 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
         </svg>
       </div>
-    </div>
-  );
-}
-
-const screenshotSlides = [
-  {
-    src: screenshotInsights,
-    w: 1400, h: 544,
-    label: "Overall Insights",
-    alt: "GeoRankers Overall Insights dashboard showing AI visibility score, brand mentions, sentiment, and competitive landscape",
-    caption: "AI visibility score, brand mentions, sentiment, competitive landscape, and mention distribution, all at a glance.",
-  },
-  {
-    src: screenshotPrompts,
-    w: 1400, h: 490,
-    label: "AI Prompts & Query Analysis",
-    alt: "GeoRankers AI Prompts and Query Analysis view listing tracked buyer prompts and brand mention scores",
-    caption: "See the exact prompts AI is answering about your industry and where your brand appears, or does not.",
-  },
-  {
-    src: screenshotRecommendations,
-    w: 1400, h: 568,
-    label: "Strategic Recommendations",
-    alt: "GeoRankers Strategic Recommendations list with impact, confidence, and effort scores on each suggested action",
-    caption: "Data-driven actions prioritized by impact to boost your AI presence, with clear steps to execute each one.",
-  },
-  {
-    src: screenshotModelPerformance,
-    w: 1249, h: 460,
-    label: "Model-Wise Performance",
-    alt: "GeoRankers Model Performance Trend chart plotting visibility over time for ChatGPT, Google AI Search, and Perplexity",
-    caption: "Track performance per AI model over time to see which model your visibility is rising or falling on.",
-  },
-];
-
-function ScreenshotCarousel() {
-  const [active, setActive] = useState(0);
-  const [visible, setVisible] = useState(true);
-
-  const switchTo = (i: number) => {
-    if (i === active) return;
-    setVisible(false);
-    setTimeout(() => {
-      setActive(i);
-      setVisible(true);
-    }, 200);
-  };
-
-  const slide = screenshotSlides[active];
-
-  return (
-    <div className="max-w-4xl mx-auto">
-      {/* Tab pills */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {screenshotSlides.map((s, i) => (
-          <button
-            key={i}
-            onClick={() => switchTo(i)}
-            data-testid={`screenshot-tab-${i}`}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
-              i === active
-                ? "bg-blue-500 text-white border-blue-500 shadow-md shadow-blue-200"
-                : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600"
-            }`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Screenshot card */}
-      <div
-        className="rounded-2xl overflow-hidden border border-slate-200 shadow-2xl bg-white"
-        style={{ opacity: visible ? 1 : 0, transition: "opacity 0.2s ease" }}
-      >
-        {/* Browser bar */}
-        <div className="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-3">
-          <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-red-400" />
-            <div className="w-3 h-3 rounded-full bg-yellow-400" />
-            <div className="w-3 h-3 rounded-full bg-green-400" />
-          </div>
-          <div className="bg-white border border-slate-200 rounded-md px-3 py-1 text-xs text-slate-400 font-medium flex-1">
-            dashboard.georankers.co
-          </div>
-        </div>
-
-        {/* Image — natural width, no cropping */}
-        <img
-          src={slide.src}
-          alt={slide.alt}
-          width={slide.w}
-          height={slide.h}
-          className="w-full block"
-        />
-      </div>
-
-      {/* Caption */}
-      <p className="text-center text-sm text-slate-500 mt-4 max-w-lg mx-auto leading-relaxed">
-        {slide.caption}
-      </p>
     </div>
   );
 }
@@ -511,6 +408,9 @@ export default function Home() {
     },
     {
       question: "How is AI search different from Google SEO?",
+      // Plain-text version of the answer below, used for the FAQPage structured data.
+      answerText:
+        "Traditional SEO optimizes for search engine algorithms and keyword rankings. AI search optimization focuses on how language models understand context, authority, and relevance when generating responses. AI models consider factors like content quality, brand mentions across the web, and topical expertise rather than just keywords and backlinks. The strategies and metrics are fundamentally different. For a full breakdown, read our complete GEO Playbook.",
       answer: (
         <span>
           Traditional SEO optimizes for search engine algorithms and keyword rankings. AI search optimization focuses on how language models understand context, authority, and relevance when generating responses. AI models consider factors like content quality, brand mentions across the web, and topical expertise rather than just keywords and backlinks. The strategies and metrics are fundamentally different. For a full breakdown, read our{" "}
@@ -531,7 +431,7 @@ export default function Home() {
     {
       question: "What makes GeoRankers different from other marketing tools?",
       answer:
-        "GeoRankers is specifically built for the new AI search paradigm. While traditional marketing tools focus on Google rankings and social media metrics, we provide intelligence on AI model behavior, predictive trend analysis, and optimization strategies that work with language models. We're the first platform designed specifically for AI search visibility.",
+        "GeoRankers is specifically built for the new AI search paradigm. While traditional marketing tools focus on Google rankings and social media metrics, we provide intelligence on AI model behavior, predictive trend analysis, and optimization strategies that work with language models. We are the first platform designed specifically for AI search visibility.",
     },
     {
       question: "Can small companies compete with enterprise brands in AI search?",
@@ -609,8 +509,18 @@ export default function Home() {
     }
   };
 
-  const scrollToFAQ = () => {
-    document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
+  const brandCheck = useBrandVisibility("home_hero");
+  const [brandModalOpen, setBrandModalOpen] = useState(false);
+  useEffect(() => {
+    if (brandCheck.result) setBrandModalOpen(true);
+  }, [brandCheck.result]);
+
+  // Banner CTA: bring the visitor back up to the hero check and focus the input.
+  const scrollToBrandCheck = () => {
+    const input = document.getElementById("hero-brand-url");
+    if (!input) return;
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    (input as HTMLInputElement).focus({ preventScroll: true });
   };
 
   // Handle hash navigation on page load
@@ -686,56 +596,14 @@ export default function Home() {
     faqSchema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is GeoRankers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "GeoRankers is an AI search optimization platform specifically designed for B2B and SaaS companies. We help brands track, analyze, and improve their visibility in AI-generated search results across platforms like ChatGPT, Google AI Search, and Perplexity. Unlike traditional SEO tools, we focus on how AI models understand and recommend your brand."
-          }
+      "mainEntity": homeFaqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": typeof faq.answer === "string" ? faq.answer : (faq.answerText ?? ""),
         },
-        {
-          "@type": "Question",
-          "name": "How is AI search optimization different from traditional SEO?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Traditional SEO optimizes for search engine algorithms and keyword rankings. AI search optimization focuses on how language models understand context, authority, and relevance when generating responses. AI models consider factors like content quality, brand mentions across the web, and topical expertise rather than just keywords and backlinks. The strategies and metrics are fundamentally different."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which AI platforms does GeoRankers monitor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "GeoRankers tracks brand visibility across major AI platforms including ChatGPT, Google AI Search, and Perplexity. We monitor how often your brand appears in AI-generated responses, the context of mentions, and your competitive positioning across these platforms."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need technical expertise to use GeoRankers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No technical expertise required. GeoRankers is designed for marketing teams, content managers, and business leaders. Our platform provides clear, actionable insights and recommendations that your team can implement using existing content and marketing workflows. We translate complex AI behavior into practical marketing strategies."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does GeoRankers track AI visibility?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "GeoRankers simulates buyer-intent prompts across multiple AI models, analyzes brand mentions and citations, and benchmarks competitor presence."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why is my competitor showing up in ChatGPT but not my brand?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AI models often recommend brands that are more frequently cited, well-structured, and contextually relevant across trusted web sources."
-          }
-        }
-      ]
+      })),
     });
 
     // SiteNavigationElement Schema - reflects current navigation structure
@@ -796,12 +664,32 @@ export default function Home() {
       ]
     });
 
+    // VideoObject Schema (walkthrough video; the iframe is not in the HTML until a visitor clicks play)
+    let videoSchema = document.querySelector('script[type="application/ld+json"]#video-schema');
+    if (!videoSchema) {
+      videoSchema = document.createElement('script');
+      videoSchema.setAttribute('type', 'application/ld+json');
+      videoSchema.setAttribute('id', 'video-schema');
+      document.head.appendChild(videoSchema);
+    }
+    videoSchema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "GeoRankers AI: Track & Improve Your Brand Visibility in AI Search",
+      "description": "A walkthrough of GeoRankers showing where AI recommends your competitors, which sources it cites, and what you can do about it.",
+      "thumbnailUrl": ["https://i.ytimg.com/vi/gC8Da71WDJc/maxresdefault.jpg"],
+      "uploadDate": "2026-10-25T22:56:22-07:00",
+      "duration": "PT1M8S",
+      "embedUrl": "https://www.youtube.com/embed/gC8Da71WDJc",
+    });
+
     return () => {
       // Cleanup schemas on unmount
       orgSchema?.remove();
       websiteSchema?.remove();
       faqSchema?.remove();
       navSchema?.remove();
+      videoSchema?.remove();
     };
   }, []);
 
@@ -842,19 +730,56 @@ export default function Home() {
             <div>
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-6">
-                Is Your Brand
-                <br />
-                Invisible in
-                <br />
+                See what to fix when AI search recommends{" "}
                 <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
-                  AI Search?
+                  your competitors.
                 </span>
               </h1>
 
               {/* Sub-headline */}
-              <p className="text-base sm:text-lg font-normal text-slate-600 mb-7 leading-relaxed">
-                GeoRankers is the AI search visibility platform that fixes that - tracking your brand across ChatGPT, Google AI Search, and Perplexity so you know exactly where you stand and what to do.
+              <p className="text-base sm:text-lg font-normal text-slate-600 mb-5 leading-relaxed">
+                GeoRankers finds the buyer questions where competitors show up across ChatGPT, Google AI Search, and Perplexity, then gives you a prioritized list of pages to update, content to create, and third-party sources to target.
               </p>
+
+              {/* Free AI brand visibility check (same logic as /free-geo-tools/brand-visibility) */}
+              <form
+                onSubmit={brandCheck.submit}
+                className="flex flex-col sm:flex-row gap-2 bg-white border border-slate-200 shadow-sm rounded-2xl p-2 mb-5"
+                data-testid="hero-brand-check-form"
+              >
+                <HoneypotField />
+                <label htmlFor="hero-brand-url" className="sr-only">Your company website</label>
+                <input
+                  id="hero-brand-url"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  maxLength={253}
+                  value={brandCheck.url}
+                  onChange={(e) => brandCheck.setUrl(e.target.value)}
+                  placeholder="yourcompany.com"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={brandCheck.loading}
+                  className="gradient-cta text-white px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap hover:opacity-90 transition-all disabled:opacity-70 inline-flex items-center justify-center gap-2"
+                  data-testid="cta-find-gaps-hero"
+                >
+                  {brandCheck.loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {brandCheck.retrying ? "Warming up..." : "Analyzing..."}
+                    </>
+                  ) : "Run Free AI Check"}
+                </button>
+              </form>
+              <div aria-live="polite">
+                {brandCheck.error && <BrandVisibilityError message={brandCheck.error} />}
+              </div>
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-start gap-3 mb-2">
@@ -930,96 +855,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Dark Banner CTA 1 (after Hero, before Why This Matters) ── */}
-      <section className="py-6 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-slate-900 rounded-[2rem] px-8 sm:px-10 py-7 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div>
-              <p className="text-white font-bold text-lg sm:text-xl leading-snug">
-                Your buyers are asking AI: <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">is your brand in the answer?</span>
-              </p>
-              <p className="text-slate-400 text-sm mt-1">Track AI visibility across ChatGPT, Google AI Search, and Perplexity in one dashboard.</p>
-            </div>
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <a href="https://dashboard.georankers.co/register" className="gradient-cta text-white px-5 py-2.5 rounded-xl font-black text-sm hover:opacity-90 transition-all whitespace-nowrap">Try for Free</a>
-              <a href="https://calendly.com/hello-georankers/30min" target="_blank" rel="noopener noreferrer" className="border border-white/30 text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition-all whitespace-nowrap">Book a Demo</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why This Matters Section */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-            {/* Left: copy */}
-            <div>
-              <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">Why This Matters</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-6">
-                AI Search Is Replacing the First Click
-              </h2>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed mb-4">
-                Buyers no longer browse multiple links to evaluate software. They ask AI tools for recommendations, comparisons, and shortlists.
-              </p>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed mb-4">
-                These answers decide which vendors get considered and how they are positioned before a buyer ever visits your website.
-              </p>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
-                If your brand is not part of these answers, you are not part of the decision.
-              </p>
-            </div>
-
-            {/* Right: 3 icon cards with vertical connector */}
-            <div className="relative">
-              {/* Vertical connector line */}
-              <div className="absolute left-6 top-14 bottom-14 w-0.5 bg-gradient-to-b from-blue-200 via-violet-200 to-violet-100 hidden sm:block"></div>
-
-              <div className="space-y-5">
-                {[
-                  { icon: Eye, label: "AI answers summarize entire categories", desc: "AI tools generate single answers covering entire software categories. One mention defines the shortlist." },
-                  { icon: BarChart3, label: "Multiple vendors are compared instantly", desc: "Buyers get ranked comparisons in seconds. If you are not in that list, you are not in the conversation." },
-                  { icon: Brain, label: "Visibility depends on how AI interprets your brand", desc: "The signals AI uses to understand your brand (citations, content, authority) are invisible in standard analytics." },
-                ].map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={i} className="flex items-start gap-4">
-                      <div
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md relative z-10"
-                        style={{ background: 'linear-gradient(135deg, #2994FF, #7575FF)' }}
-                      >
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div className="glass rounded-[1.5rem] p-5 flex-1">
-                        <p className="font-bold text-slate-900 text-base mb-1">{item.label}</p>
-                        <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero brand check result: full report in a blurred modal over the page */}
+      <BrandVisibilityModal result={brandCheck.result} open={brandModalOpen} onClose={() => setBrandModalOpen(false)} />
 
       {/* Visibility Gap Section */}
       <VisibilityGapSection />
 
-      {/* Visibility Signals Section */}
-      <section className="py-14 sm:py-16 bg-gradient-to-b from-slate-50 to-white">
-        <div className="px-4 sm:px-6 lg:px-8 text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-slate-900 mb-5">
-            Turn AI Answers Into{" "}
-            <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
-              Measurable Visibility Signals
-            </span>
-          </h2>
-          <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            GeoRankers shows where you appear, how you are positioned, and what to fix to get recommended more often.
-          </p>
-        </div>
-        <div className="px-4 sm:px-6 lg:px-8">
-          <ScreenshotCarousel />
+      {/* Product walkthrough video (click-to-load, nothing from YouTube loads until play) */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8 sm:mb-10">
+            <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">Product Walkthrough</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              See GeoRankers{' '}
+              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">in action</span>
+            </h2>
+            <p className="text-base sm:text-lg font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              See where AI recommends your competitors, which sources it cites, and what you can do about it.
+            </p>
+          </div>
+          <VideoFacade videoId="gC8Da71WDJc" title="GeoRankers product walkthrough" />
         </div>
       </section>
 
@@ -1028,36 +883,149 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">What You Get</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
-              See Exactly How AI Platforms Present Your Brand
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              Everything You Need to{' '}
+              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">Get Recommended by AI</span>
             </h2>
-            <p className="text-base sm:text-lg font-medium text-slate-500 max-w-2xl mx-auto leading-relaxed">
-              GeoRankers turns AI generated answers into structured insights so you can understand your visibility, benchmark against competitors, and take action.
+            <p className="text-base sm:text-lg font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              GeoRankers turns AI-generated answers into structured insights you can track, benchmark, and act on.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {/* Six product features (same names as /features): see first, then act. Two even rows of three. */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { icon: Search, title: "Prompt level visibility tracking", desc: "See which queries include your brand and where you are missing." },
-              { icon: BarChart3, title: "Competitive answer share", desc: "Compare how often your brand appears versus competitors." },
-              { icon: Brain, title: "Brand perception analysis", desc: "Understand how AI systems describe your product and category fit." },
-              { icon: Globe, title: "Source and citation insights", desc: "Identify which sources influence AI answers and where you need stronger presence." },
-              { icon: Zap, title: "Actionable recommendations", desc: "Get clear next steps to improve AI search visibility." },
-            ].map((item, i) => {
+              {
+                icon: MessageSquare,
+                title: "Prompt Intelligence",
+                desc: "Track the real prompts AI answers about your category and see whether your brand is included.",
+                visual: (
+                  <>
+                    {[
+                      { q: "Best CRM for fintech", ok: true },
+                      { q: "CRM with WhatsApp", ok: false },
+                      { q: "Alternatives to Competitor A", ok: true },
+                    ].map((r) => (
+                      <div key={r.q} className="flex items-center justify-between gap-3">
+                        <span className="text-[11px] font-semibold text-slate-500 truncate">{r.q}</span>
+                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.ok ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}`}>
+                          {r.ok ? 'Mentioned' : 'Missing'}
+                        </span>
+                      </div>
+                    ))}
+                  </>
+                ),
+              },
+              {
+                icon: BarChart3,
+                title: "AI Competitor Benchmarking",
+                desc: "See which competitors AI models prefer and the exact queries where you are losing authority.",
+                visual: (
+                  <>
+                    {[
+                      { name: "Competitor A", pct: 64, you: false },
+                      { name: "Your brand", pct: 38, you: true },
+                      { name: "Competitor B", pct: 21, you: false },
+                    ].map((r) => (
+                      <div key={r.name} className="flex items-center gap-2.5">
+                        <span className={`text-[11px] w-20 flex-shrink-0 font-semibold ${r.you ? 'text-blue-600' : 'text-slate-500'}`}>{r.name}</span>
+                        <div className="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${r.pct}%`, background: r.you ? 'linear-gradient(135deg, #2994FF, #7575FF)' : '#cbd5e1' }} />
+                        </div>
+                        <span className="text-[11px] font-black text-slate-500 w-8 text-right">{r.pct}%</span>
+                      </div>
+                    ))}
+                  </>
+                ),
+              },
+              {
+                icon: Globe,
+                title: "Country-Specific AI Tracking",
+                desc: "Track AI visibility grounded to the country you care about and compare your brand across markets.",
+                visual: (
+                  <>
+                    {[
+                      { name: "United States", pct: 42 },
+                      { name: "United Kingdom", pct: 31 },
+                      { name: "India", pct: 18 },
+                    ].map((r) => (
+                      <div key={r.name} className="flex items-center gap-2.5">
+                        <span className="text-[11px] w-24 flex-shrink-0 font-semibold text-slate-500">{r.name}</span>
+                        <div className="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${r.pct}%`, background: 'linear-gradient(135deg, #2994FF, #7575FF)' }} />
+                        </div>
+                        <span className="text-[11px] font-black text-slate-500 w-8 text-right">{r.pct}%</span>
+                      </div>
+                    ))}
+                  </>
+                ),
+              },
+              {
+                icon: Zap,
+                title: "Prioritized Recommendations & Signal Tracking",
+                desc: "Turn visibility gaps into actions scored by effort and impact, then track the signals that show they worked.",
+                visual: (
+                  <>
+                    {[
+                      { action: "Add a comparison page", tag: "High Impact", tone: "bg-blue-50 text-blue-600" },
+                      { action: "Earn more G2 reviews", tag: "Medium Impact", tone: "bg-violet-50 text-violet-600" },
+                      { action: "Refresh pricing page copy", tag: "Quick Win", tone: "bg-emerald-50 text-emerald-600" },
+                    ].map((r) => (
+                      <div key={r.action} className="flex items-center justify-between gap-3">
+                        <span className="text-[11px] font-semibold text-slate-500 truncate">{r.action}</span>
+                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
+                      </div>
+                    ))}
+                  </>
+                ),
+              },
+              {
+                icon: FileText,
+                title: "Content Hub",
+                desc: "Turn visibility gaps into content outlines and optimize the pages you already have for AI search.",
+                visual: (
+                  <>
+                    {[
+                      { item: "Fintech CRM buyer guide", tag: "New outline", tone: "bg-blue-50 text-blue-600" },
+                      { item: "Pricing page", tag: "Optimize", tone: "bg-violet-50 text-violet-600" },
+                      { item: "Integrations blog post", tag: "Optimize", tone: "bg-violet-50 text-violet-600" },
+                    ].map((r) => (
+                      <div key={r.item} className="flex items-center justify-between gap-3">
+                        <span className="text-[11px] font-semibold text-slate-500 truncate">{r.item}</span>
+                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
+                      </div>
+                    ))}
+                  </>
+                ),
+              },
+              {
+                icon: Bot,
+                title: "GEO Agent",
+                desc: "Ask your visibility data anything in plain language and get optimization ideas on demand.",
+                visual: (
+                  <>
+                    <div className="ml-auto max-w-[85%] bg-slate-100 text-slate-600 text-[11px] font-semibold rounded-xl rounded-br-sm px-3 py-2">
+                      Why is Competitor A winning?
+                    </div>
+                    <div className="mr-auto max-w-[90%] bg-blue-50 text-blue-700 text-[11px] font-semibold rounded-xl rounded-bl-sm px-3 py-2">
+                      It has stronger third-party citations. Start with review sites.
+                    </div>
+                  </>
+                ),
+              },
+            ].map((item) => {
               const Icon = item.icon;
               return (
                 <div
-                  key={i}
-                  className="bg-white rounded-[2rem] p-7 lg:p-8 min-h-[220px] border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  key={item.title}
+                  className="bg-white rounded-[2rem] p-7 lg:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col"
                 >
-                  <div
-                    className="w-14 h-14 rounded-[1.15rem] flex items-center justify-center mb-5 shadow-sm"
-                    style={{ background: 'linear-gradient(135deg, #2994FF, #7575FF)' }}
-                  >
+                  <div className="w-14 h-14 rounded-[1.15rem] flex items-center justify-center mb-5 shadow-sm" style={{ background: 'linear-gradient(135deg, #2994FF, #7575FF)' }}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <p className="font-bold text-slate-900 mb-3 text-base leading-snug">{item.title}</p>
-                  <p className="text-sm font-medium text-slate-500 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-bold text-slate-900 mb-3 text-lg leading-snug">{item.title}</h3>
+                  <p className="text-sm sm:text-base font-medium text-slate-500 leading-relaxed mb-5">{item.desc}</p>
+                  <div className="mt-auto space-y-2.5" aria-hidden="true">{item.visual}</div>
                 </div>
               );
             })}
@@ -1076,12 +1044,19 @@ export default function Home() {
           <div className="bg-slate-900 rounded-[2rem] px-8 sm:px-10 py-7 flex flex-col sm:flex-row items-center justify-between gap-5">
             <div>
               <p className="text-white font-bold text-lg sm:text-xl leading-snug">
-                Data is only half the battle. <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">Insights drive action.</span>
+                Not sure where you stand? <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">Run the free check.</span>
               </p>
-              <p className="text-slate-400 text-sm mt-1">Discover how GeoRankers turns AI responses into structured, actionable intelligence.</p>
+              <p className="text-slate-400 text-sm mt-1">Enter your website and see which buyer prompts name your competitors instead of you.</p>
             </div>
             <div className="flex items-center gap-3 flex-shrink-0">
-              <a href="https://dashboard.georankers.co/register" className="gradient-cta text-white px-5 py-2.5 rounded-xl font-black text-sm hover:opacity-90 transition-all whitespace-nowrap">Try for Free</a>
+              <button
+                type="button"
+                onClick={scrollToBrandCheck}
+                className="gradient-cta text-white px-5 py-2.5 rounded-xl font-black text-sm hover:opacity-90 transition-all whitespace-nowrap"
+                data-testid="cta-run-free-check-banner"
+              >
+                Run the free check
+              </button>
               <a href="https://calendly.com/hello-georankers/30min" target="_blank" rel="noopener noreferrer" className="border border-white/30 text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition-all whitespace-nowrap">Book a Demo</a>
             </div>
           </div>
@@ -1090,26 +1065,29 @@ export default function Home() {
 
       {/* How It Works Section */}
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50/50">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">How It Works</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
-              From AI Answers to Actionable Insights
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              From AI answers to{" "}
+              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">fixes that get you cited</span>
             </h2>
-            <p className="text-base sm:text-lg font-medium text-slate-500 max-w-xl mx-auto leading-relaxed">
-              GeoRankers analyzes how AI systems respond to real buyer prompts and translates those responses into clear visibility intelligence.
+            <p className="text-base sm:text-lg font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              GeoRankers analyzes how AI systems respond to real buyer prompts, shows where you lose, and helps you fix it.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch gap-0">
+          <div className="flex flex-col lg:flex-row items-stretch gap-0">
             {[
-              { num: "01", title: "Simulate buyer queries", desc: "We model discovery, comparison, pricing, and trust prompts across your category." },
-              { num: "02", title: "Capture AI responses", desc: "Track how platforms like ChatGPT, Google AI Search, and Perplexity present your category." },
-              { num: "03", title: "Identify gaps and actions", desc: "Highlight where your brand is missing and what needs to improve." },
-            ].map((step, i) => (
-              <>
+              { num: "01", title: "Simulate buyer queries", desc: "We model discovery, comparison, pricing, and trust prompts across platforms." },
+              { num: "02", title: "Capture AI responses", desc: "Track how ChatGPT, Google AI Search, and Perplexity present your brand and category." },
+              { num: "03", title: "Find the gaps", desc: "See the prompts where you are absent, who wins instead, and which sources engines cite." },
+              { num: "04", title: "Act on ranked fixes", desc: "Get evidence-backed actions ranked by effort and impact, then act on them in one place." },
+              { num: "05", title: "Prove it worked", desc: "Add the URL you published and get notified when engines start citing it." },
+            ].map((step, i, steps) => (
+              <Fragment key={step.num}>
                 {/* Card */}
-                <div key={step.num} className="rounded-[2rem] bg-white shadow-sm border border-slate-100 p-7 relative overflow-hidden flex-1">
+                <div className="rounded-[2rem] bg-white shadow-sm border border-slate-100 p-7 lg:p-6 relative overflow-hidden flex-1">
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center text-white font-black text-sm mb-5"
                     style={{ background: 'linear-gradient(135deg, #2994FF, #7575FF)' }}
@@ -1118,19 +1096,19 @@ export default function Home() {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">{step.title}</h3>
                   <p className="text-sm font-medium text-slate-500 leading-relaxed">{step.desc}</p>
-                  <div className="absolute top-4 right-5 text-7xl font-black text-slate-900/[0.03] select-none leading-none">{step.num}</div>
+                  <div className="absolute top-4 right-5 text-6xl lg:text-7xl font-black text-slate-900/[0.03] select-none leading-none">{step.num}</div>
                 </div>
 
                 {/* Animated connector between cards */}
-                {i < 2 && (
-                  <div key={`connector-${i}`} className="flex items-center justify-center sm:rotate-0 rotate-90 my-2 sm:my-0 flex-shrink-0 w-10 sm:w-12">
+                {i < steps.length - 1 && (
+                  <div className="flex items-center justify-center lg:rotate-0 rotate-90 my-2 lg:my-0 flex-shrink-0 self-center lg:self-auto w-10 lg:w-9">
                     <div className="relative w-6 h-1 bg-slate-200 rounded-full overflow-hidden">
                       <div className="animate-flow"></div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-blue-400 flex-shrink-0 -ml-1" />
                   </div>
                 )}
-              </>
+              </Fragment>
             ))}
           </div>
         </div>
@@ -1147,7 +1125,7 @@ export default function Home() {
               <HelpCircle className="w-3.5 h-3.5" />
               FAQ
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900">
               Everything You Need to Know About{' '}
               <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">AI Search Optimization</span>
             </h2>

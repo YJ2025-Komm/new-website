@@ -4,6 +4,13 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+
+// Traffic reaches this server through two proxies (Netlify, then Render's load
+// balancer). Without this, every visitor appears as the same proxy address and
+// shares one rate-limit bucket. Set TRUST_PROXY_HOPS to change the hop count.
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS);
+app.set("trust proxy", Number.isInteger(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 2);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 

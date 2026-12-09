@@ -10,6 +10,7 @@ import { runBrandVisibilityPipeline, brandVisibilityCache, cacheKeyFor } from ".
 import { runGeoAuditPipeline, geoAuditCache, cacheKeyForAudit } from "./geo-audit";
 import { runQueryOpportunitiesPipeline, queryOpportunitiesCache, cacheKeyForQueryOpportunities } from "./query-opportunities";
 import rateLimit from "express-rate-limit";
+import { DailyCapError, DAILY_CAP_MESSAGE, reserveDailySlot, honeypotGuard } from "./free-tools-guard";
 import fs from "fs";
 import path from "path";
 
@@ -26,10 +27,10 @@ function logLead(tool: string, input: string) {
   }
 }
 
-// Rate limiter for free tools: 10 requests per IP per hour
+// Rate limiter for free tools: 20 requests per IP per hour
 const freeToolsLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 10,
+  max: 20,
   standardHeaders: true,
   legacyHeaders: false,
   message: { message: "Too many requests. Please try again in an hour." },
@@ -153,7 +154,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Validate request body
       const validatedData = websiteAnalysisRequestSchema.parse(req.body);
-      
+      reserveDailySlot("analyze-website");
+
       console.log(`Starting multi-page analysis for: ${validatedData.url}`);
       
       // Implement 2-minute timeout for entire operation
@@ -407,8 +409,11 @@ Respond ONLY with valid JSON in this exact format:
       res.status(200).json(response);
       
     } catch (error) {
+      if (error instanceof DailyCapError) {
+        return res.status(429).json({ message: DAILY_CAP_MESSAGE });
+      }
       if (error instanceof z.ZodError) {
-        return res.status(400).json({ 
+        return res.status(400).json({
           message: "Invalid URL provided",
           errors: error.errors 
         });
@@ -470,7 +475,7 @@ Respond ONLY with valid JSON in this exact format:
   // ─── FREE GEO TOOLS ────────────────────────────────────────────────────────
 
   // Tool 1: AI Brand Visibility Snapshot
-  app.post("/api/tools/brand-visibility", freeToolsLimiter, async (req: Request, res: Response) => {
+  app.post("/api/tools/brand-visibility", honeypotGuard, freeToolsLimiter, async (req: Request, res: Response) => {
     const schema = z.object({ url: z.string().url() });
     try {
       const { url } = schema.parse(req.body);
@@ -478,13 +483,15 @@ Respond ONLY with valid JSON in this exact format:
       const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
       const cacheKey = cacheKeyFor(url);
-      const { data, generatedAt } = await brandVisibilityCache.getOrCompute(cacheKey, () =>
-        runBrandVisibilityPipeline(openai, url)
-      );
+      const { data, generatedAt } = await brandVisibilityCache.getOrCompute(cacheKey, () => {
+        reserveDailySlot("brand-visibility");
+        return runBrandVisibilityPipeline(openai, url);
+      });
 
       logLead("brand-visibility", url);
       res.json({ ...data, generatedAt });
     } catch (error) {
+      if (error instanceof DailyCapError) return res.status(429).json({ message: DAILY_CAP_MESSAGE });
       if (error instanceof z.ZodError) return res.status(400).json({ message: "Invalid URL", errors: error.errors });
       console.error("brand-visibility error:", error instanceof Error ? error.message : error);
       if (error instanceof Error && error.message.includes(':')) {
@@ -499,7 +506,7 @@ Respond ONLY with valid JSON in this exact format:
   });
 
   // Tool 2: GEO Content Audit
-  app.post("/api/tools/geo-audit", freeToolsLimiter, async (req: Request, res: Response) => {
+  app.post("/api/tools/geo-audit", honeypotGuard, freeToolsLimiter, async (req: Request, res: Response) => {
     const schema = z.object({ url: z.string().url() });
     try {
       const { url } = schema.parse(req.body);
@@ -507,13 +514,15 @@ Respond ONLY with valid JSON in this exact format:
       const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
       const cacheKey = cacheKeyForAudit(url);
-      const { data, generatedAt } = await geoAuditCache.getOrCompute(cacheKey, () =>
-        runGeoAuditPipeline(openai, url)
-      );
+      const { data, generatedAt } = await geoAuditCache.getOrCompute(cacheKey, () => {
+        reserveDailySlot("geo-audit");
+        return runGeoAuditPipeline(openai, url);
+      });
 
       logLead("geo-audit", url);
       res.json({ ...data, generatedAt });
     } catch (error) {
+      if (error instanceof DailyCapError) return res.status(429).json({ message: DAILY_CAP_MESSAGE });
       if (error instanceof z.ZodError) return res.status(400).json({ message: "Invalid URL", errors: error.errors });
       console.error("geo-audit error:", error instanceof Error ? error.message : error);
       if (error instanceof Error && error.message.includes(':')) {
@@ -528,7 +537,7 @@ Respond ONLY with valid JSON in this exact format:
   });
 
   // Tool 3: AI Query Opportunity Finder (replaces Visibility Score)
-  app.post("/api/tools/query-opportunities", freeToolsLimiter, async (req: Request, res: Response) => {
+  app.post("/api/tools/query-opportunities", honeypotGuard, freeToolsLimiter, async (req: Request, res: Response) => {
     const schema = z.object({ url: z.string().url() });
     try {
       const { url } = schema.parse(req.body);
@@ -536,13 +545,15 @@ Respond ONLY with valid JSON in this exact format:
       const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
       const cacheKey = cacheKeyForQueryOpportunities(url);
-      const { data, generatedAt } = await queryOpportunitiesCache.getOrCompute(cacheKey, () =>
-        runQueryOpportunitiesPipeline(openai, url)
-      );
+      const { data, generatedAt } = await queryOpportunitiesCache.getOrCompute(cacheKey, () => {
+        reserveDailySlot("query-opportunities");
+        return runQueryOpportunitiesPipeline(openai, url);
+      });
 
       logLead("query-opportunities", url);
       res.json({ ...data, generatedAt });
     } catch (error) {
+      if (error instanceof DailyCapError) return res.status(429).json({ message: DAILY_CAP_MESSAGE });
       if (error instanceof z.ZodError) return res.status(400).json({ message: "Invalid URL", errors: error.errors });
       console.error("query-opportunities error:", error instanceof Error ? error.message : error);
       if (error instanceof Error && error.message.includes(':')) {

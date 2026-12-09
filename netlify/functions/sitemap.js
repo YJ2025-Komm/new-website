@@ -1,5 +1,5 @@
 const STATIC_PAGES = [
-  { url: "https://georankers.ai/",                                lastmod: "2026-12-05", priority: "1.0", changefreq: "weekly"  },
+  { url: "https://georankers.ai/",                                lastmod: "2026-12-10", priority: "1.0", changefreq: "weekly"  },
   { url: "https://georankers.ai/features",                        lastmod: "2026-04-06", priority: "0.9", changefreq: "monthly" },
   { url: "https://georankers.ai/features/ai-models-tracked",      lastmod: "2026-08-05", priority: "0.8", changefreq: "monthly" },
   { url: "https://georankers.ai/features/ai-competitor-benchmarking", lastmod: "2026-09-17", priority: "0.8", changefreq: "monthly" },
