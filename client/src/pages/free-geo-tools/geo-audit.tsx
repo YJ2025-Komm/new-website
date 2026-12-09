@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, CheckCircle2, XCircle, AlertCircle, ExternalLink, Zap, Info } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
-import { withMinDelay } from "@/lib/utils";
+import { withMinDelay, normalizeUrl, isValidSiteUrl, shouldRetryToolError, INVALID_SITE_URL_MESSAGE } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 const TOOL = "geo_audit";
@@ -156,17 +156,26 @@ export default function GeoAuditPage() {
     const res = await fetch("/api/tools/geo-audit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: url.trim() }),
+      body: JSON.stringify({ url: normalizeUrl(url) }),
     });
     const text = await res.text();
     let data: any;
     try { data = JSON.parse(text); } catch { throw new Error("Audit failed. Please try again."); }
-    if (!res.ok) throw new Error(data.message || "Audit failed. Please try again.");
+    if (!res.ok) {
+      const err: Error & { status?: number } = new Error(data.message || "Audit failed. Please try again.");
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!isValidSiteUrl(url)) {
+      setResult(null);
+      setError(INVALID_SITE_URL_MESSAGE);
+      return;
+    }
     trackEvent("tool_run", { tool: TOOL });
     setLoading(true);
     setRetrying(false);
@@ -176,7 +185,13 @@ export default function GeoAuditPage() {
       const data = await withMinDelay(runFetch(), 2500);
       setResult(data);
       trackEvent("tool_result", { tool: TOOL, status: "success", retried: 0 });
-    } catch {
+    } catch (firstErr: any) {
+      // Input rejected by the server (bad or unreachable URL): retrying cannot help.
+      if (!shouldRetryToolError(firstErr)) {
+        trackEvent("tool_result", { tool: TOOL, status: "error", retried: 0 });
+        setError(firstErr.message);
+        return;
+      }
       setRetrying(true);
       await new Promise(r => setTimeout(r, 5000));
       try {
@@ -215,8 +230,8 @@ export default function GeoAuditPage() {
             <form onSubmit={handleSubmit} className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">Page URL</label>
-                <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://yourwebsite.com/page" required
+                <Input type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={253} value={url} onChange={(e) => setUrl(e.target.value)}
+                  placeholder="yourwebsite.com/page" required
                   className="border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-500" />
               </div>
               <Button type="submit" disabled={loading} className="w-full gradient-cta text-white font-semibold h-11">

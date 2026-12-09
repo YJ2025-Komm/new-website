@@ -18,12 +18,17 @@ import {
   ClipboardCheck,
   HelpCircle,
   ChevronRight,
+  Loader2,
 } from "lucide-react";
 import { SiOpenai, SiGooglegemini, SiPerplexity, SiClaude, SiGithubcopilot } from "react-icons/si";
 import Navbar from "@/components/Navbar";
 import ChangelogAnnouncementBar from "@/components/ChangelogAnnouncementBar";
 import Footer from "@/components/Footer";
 import ReviewsSlider from "@/components/ReviewsSlider";
+import VideoFacade from "@/components/VideoFacade";
+import { BrandVisibilityError } from "@/components/BrandVisibilityResults";
+import BrandVisibilityModal from "@/components/BrandVisibilityModal";
+import { useBrandVisibility } from "@/hooks/useBrandVisibility";
 import { ORGANIZATION_SCHEMA } from "@/data/organization";
 import geminiLogo from "@assets/Gemini_1753958628531.png";
 import grokLogo from "@assets/Grok_1753958628535.png";
@@ -609,6 +614,12 @@ export default function Home() {
     }
   };
 
+  const brandCheck = useBrandVisibility("home_hero");
+  const [brandModalOpen, setBrandModalOpen] = useState(false);
+  useEffect(() => {
+    if (brandCheck.result) setBrandModalOpen(true);
+  }, [brandCheck.result]);
+
   const scrollToFAQ = () => {
     document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -842,19 +853,55 @@ export default function Home() {
             <div>
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 mb-6">
-                Is Your Brand
-                <br />
-                Invisible in
-                <br />
+                See what to fix when AI recommends{" "}
                 <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
-                  AI Search?
+                  your competitors.
                 </span>
               </h1>
 
               {/* Sub-headline */}
-              <p className="text-base sm:text-lg font-normal text-slate-600 mb-7 leading-relaxed">
-                GeoRankers is the AI search visibility platform that fixes that - tracking your brand across ChatGPT, Google AI Search, and Perplexity so you know exactly where you stand and what to do.
+              <p className="text-base sm:text-lg font-normal text-slate-600 mb-5 leading-relaxed">
+                Find the buyer questions where competitors show up across ChatGPT, Google AI Search, and Perplexity. Get a prioritized list of pages to update, content to create, and third-party sources to target.
               </p>
+
+              {/* Free AI brand visibility check (same logic as /free-geo-tools/brand-visibility) */}
+              <form
+                onSubmit={brandCheck.submit}
+                className="flex flex-col sm:flex-row gap-2 bg-white border border-slate-200 shadow-sm rounded-2xl p-2 mb-5"
+                data-testid="hero-brand-check-form"
+              >
+                <label htmlFor="hero-brand-url" className="sr-only">Your company website</label>
+                <input
+                  id="hero-brand-url"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  maxLength={253}
+                  value={brandCheck.url}
+                  onChange={(e) => brandCheck.setUrl(e.target.value)}
+                  placeholder="yourcompany.com"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={brandCheck.loading}
+                  className="gradient-cta text-white px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base whitespace-nowrap hover:opacity-90 transition-all disabled:opacity-70 inline-flex items-center justify-center gap-2"
+                  data-testid="cta-find-gaps-hero"
+                >
+                  {brandCheck.loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {brandCheck.retrying ? "Warming up..." : "Analyzing..."}
+                    </>
+                  ) : "Find my gaps"}
+                </button>
+              </form>
+              <div aria-live="polite">
+                {brandCheck.error && <BrandVisibilityError message={brandCheck.error} />}
+              </div>
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-start gap-3 mb-2">
@@ -930,6 +977,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Hero brand check result: full report in a blurred modal over the page */}
+      <BrandVisibilityModal result={brandCheck.result} open={brandModalOpen} onClose={() => setBrandModalOpen(false)} />
+
       {/* ── Dark Banner CTA 1 (after Hero, before Why This Matters) ── */}
       <section className="py-6 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
@@ -948,57 +998,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why This Matters Section */}
+      {/* Product walkthrough video (click-to-load, nothing from YouTube loads until play) */}
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-            {/* Left: copy */}
-            <div>
-              <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">Why This Matters</p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-6">
-                AI Search Is Replacing the First Click
-              </h2>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed mb-4">
-                Buyers no longer browse multiple links to evaluate software. They ask AI tools for recommendations, comparisons, and shortlists.
-              </p>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed mb-4">
-                These answers decide which vendors get considered and how they are positioned before a buyer ever visits your website.
-              </p>
-              <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
-                If your brand is not part of these answers, you are not part of the decision.
-              </p>
-            </div>
-
-            {/* Right: 3 icon cards with vertical connector */}
-            <div className="relative">
-              {/* Vertical connector line */}
-              <div className="absolute left-6 top-14 bottom-14 w-0.5 bg-gradient-to-b from-blue-200 via-violet-200 to-violet-100 hidden sm:block"></div>
-
-              <div className="space-y-5">
-                {[
-                  { icon: Eye, label: "AI answers summarize entire categories", desc: "AI tools generate single answers covering entire software categories. One mention defines the shortlist." },
-                  { icon: BarChart3, label: "Multiple vendors are compared instantly", desc: "Buyers get ranked comparisons in seconds. If you are not in that list, you are not in the conversation." },
-                  { icon: Brain, label: "Visibility depends on how AI interprets your brand", desc: "The signals AI uses to understand your brand (citations, content, authority) are invisible in standard analytics." },
-                ].map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={i} className="flex items-start gap-4">
-                      <div
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md relative z-10"
-                        style={{ background: 'linear-gradient(135deg, #2994FF, #7575FF)' }}
-                      >
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div className="glass rounded-[1.5rem] p-5 flex-1">
-                        <p className="font-bold text-slate-900 text-base mb-1">{item.label}</p>
-                        <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8 sm:mb-10">
+            <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">Product Walkthrough</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              See GeoRankers{' '}
+              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">in action</span>
+            </h2>
+            <p className="text-base sm:text-lg font-medium text-slate-600 leading-relaxed max-w-3xl mx-auto">
+              See where AI recommends your competitors, which sources it cites, and what you can do about it.
+            </p>
           </div>
+          <VideoFacade videoId="gC8Da71WDJc" title="GeoRankers product walkthrough" />
         </div>
       </section>
 
