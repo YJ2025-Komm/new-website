@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
 import { useBrandVisibility } from "@/hooks/useBrandVisibility";
+import HoneypotField from "@/components/HoneypotField";
 import BrandVisibilityResults, { BrandVisibilityError } from "@/components/BrandVisibilityResults";
 
 export default function BrandVisibilityPage() {
   useSEO({
-    title: "AI Brand Visibility Snapshot — Free GEO Tool | GeoRankers",
-    description: "See how ChatGPT and Google AI Search describe your brand. Free instant AI presence snapshot — no sign-up required.",
+    title: "AI Brand Visibility Snapshot: Free GEO Tool | GeoRankers",
+    description: "See how ChatGPT and Google AI Search describe your brand. Free instant AI presence snapshot with no sign-up required.",
     canonical: "https://georankers.ai/free-geo-tools/brand-visibility",
     schemaId: "schema-brand-visibility",
     schema: {
@@ -56,7 +57,7 @@ export default function BrandVisibilityPage() {
               AI Brand Visibility Snapshot
             </h1>
             <p className="text-slate-600 text-lg">
-              See how AI answers currently describe your brand — and why competitors get mentioned instead.
+              See how AI answers currently describe your brand, and why competitors get mentioned instead.
             </p>
           </div>
         </section>
@@ -65,6 +66,7 @@ export default function BrandVisibilityPage() {
         <section className="pb-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mx-auto">
             <form onSubmit={submit} className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 sm:p-8 space-y-4">
+              <HoneypotField />
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1.5">Your Website URL</label>
                 <Input

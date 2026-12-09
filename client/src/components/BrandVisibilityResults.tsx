@@ -82,7 +82,7 @@ export default function BrandVisibilityResults({ result, hideCta = false }: { re
         {topCompetitors.length > 0 && (
           <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6">
             <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">Other Brands Appearing in These Answers</p>
-            <p className="text-slate-500 text-xs mb-3">Named and verified within the {result.successful} sampled answers — not necessarily direct competitors.</p>
+            <p className="text-slate-500 text-xs mb-3">Named and verified within the {result.successful} sampled answers, not necessarily direct competitors.</p>
             <div className="flex flex-wrap gap-2">
               {topCompetitors.map((c) => (
                 <span key={c.name} className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-medium">
@@ -134,7 +134,7 @@ export default function BrandVisibilityResults({ result, hideCta = false }: { re
                   <tr key={i} className="border-b border-slate-100 last:border-0 align-top">
                     <td className="py-3 pr-4 text-slate-700">{q.query}</td>
                     <td className="py-3 pr-4 text-slate-600">
-                      {competitors.length > 0 ? competitors.join(", ") : <span className="text-slate-400">—</span>}
+                      {competitors.length > 0 ? competitors.join(", ") : <span className="text-slate-400">None named</span>}
                     </td>
                     <td className="py-3">
                       <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${q.mentioned ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-500 border border-slate-200"}`}>
@@ -216,7 +216,7 @@ export default function BrandVisibilityResults({ result, hideCta = false }: { re
         <p className="text-white/80 text-sm mb-4">Track your presence across 1000+ AI responses every month, monitor sentiment shifts, and benchmark against real competitors.</p>
         <a href="https://dashboard.georankers.co/register" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-blue-50 transition-colors">
-          Get Your Full AI Brand Report — Sign up Free <ExternalLink className="w-3.5 h-3.5" />
+          Get Your Full AI Brand Report: Sign up Free <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
       )}

@@ -45,7 +45,7 @@ export default function ReviewsSlider() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-4">Reviews</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
             What Our Users Say
           </h2>
           {REVIEWS_ARE_PLACEHOLDERS && (

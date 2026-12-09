@@ -45,5 +45,11 @@ export function isValidSiteUrl(raw: string): boolean {
  */
 export function shouldRetryToolError(err: unknown): boolean {
   const status = (err as { status?: number } | null)?.status;
-  return !(typeof status === "number" && [400, 403, 404, 422].includes(status));
+  return !(typeof status === "number" && [400, 403, 404, 422, 429].includes(status));
+}
+
+/** Current value of the hidden honeypot field (empty for real visitors). */
+export function honeypotValue(): string {
+  const el = document.querySelector<HTMLInputElement>('input[name="company_website"]');
+  return el?.value ?? "";
 }

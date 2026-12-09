@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { withMinDelay, normalizeUrl, isValidSiteUrl, shouldRetryToolError, INVALID_SITE_URL_MESSAGE } from "@/lib/utils";
+import { withMinDelay, normalizeUrl, isValidSiteUrl, shouldRetryToolError, honeypotValue, INVALID_SITE_URL_MESSAGE } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
 const TOOL = "brand_visibility";
@@ -55,7 +55,7 @@ export function useBrandVisibility(source: string) {
     const res = await fetch("/api/tools/brand-visibility", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: normalizeUrl(url) }),
+      body: JSON.stringify({ url: normalizeUrl(url), company_website: honeypotValue() }),
     });
     const text = await res.text();
     let data: any;
@@ -82,7 +82,7 @@ export function useBrandVisibility(source: string) {
     setResult(null);
     setError(null);
     try {
-      const data = await withMinDelay(runFetch(), 2500);
+      const data = await withMinDelay(runFetch(), 5000);
       setResult(data);
       trackEvent("tool_result", { tool: TOOL, source, status: "success", retried: 0 });
     } catch (firstErr: any) {
