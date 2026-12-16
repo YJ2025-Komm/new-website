@@ -95,7 +95,7 @@ export default function Privacy() {
                   22nd Cross Road, Bengaluru – 560102<br />
                   Karnataka, India
                 </p>
-                <p>Privacy contact: <a href="mailto:hello@georankers.co">hello@georankers.co</a></p>
+                <p>Privacy contact: <a href="mailto:hello@georankers.ai">hello@georankers.ai</a></p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -210,7 +210,7 @@ export default function Privacy() {
                   <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for marketing communications at any time.</li>
                   <li><strong>Right to Grievance Redressal:</strong> Raise a grievance with us; you also have the right to approach the Data Protection Board of India.</li>
                 </ul>
-                <p>To exercise these rights, email <a href="mailto:hello@georankers.co">hello@georankers.co</a> with the subject line <em>"Privacy Request"</em>. We will respond within 30 days.</p>
+                <p>To exercise these rights, email <a href="mailto:hello@georankers.ai">hello@georankers.ai</a> with the subject line <em>"Privacy Request"</em>. We will respond within 30 days.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -268,7 +268,7 @@ export default function Privacy() {
                   22nd Cross Road, Bengaluru – 560102<br />
                   Karnataka, India
                 </p>
-                <p>Email: <a href="mailto:hello@georankers.co">hello@georankers.co</a></p>
+                <p>Email: <a href="mailto:hello@georankers.ai">hello@georankers.ai</a></p>
                 <p>Website: <a href="https://georankers.ai">georankers.co</a></p>
                 <p>We aim to respond to all privacy-related requests within 30 days.</p>
               </section>

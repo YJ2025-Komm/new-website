@@ -138,7 +138,7 @@ export default function Terms() {
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.3 Taxes</h3>
                 <p>All fees are exclusive of applicable taxes, including GST. You are responsible for paying all taxes applicable to your subscription.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.4 Auto-Renewal</h3>
-                <p>Subscriptions automatically renew unless you cancel at least 7 days before the renewal date. Manage renewal from your account settings or contact us at <a href="mailto:hello@georankers.co">hello@georankers.co</a>.</p>
+                <p>Subscriptions automatically renew unless you cancel at least 7 days before the renewal date. Manage renewal from your account settings or contact us at <a href="mailto:hello@georankers.ai">hello@georankers.ai</a>.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.5 Refunds</h3>
                 <p>Fees paid are non-refundable except as required by law. If GeoRankers materially fails to perform and we are unable to remedy this within 30 days, we will refund a pro-rated portion of pre-paid, unused fees.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.6 AI Credits</h3>
@@ -155,7 +155,7 @@ export default function Terms() {
                   <li>Add-on credits are non-transferable and may only be used in the account that purchased them.</li>
                 </ul>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.9 Credit Consumption and Usage Order</h3>
-                <p>Credits are deducted when you use eligible AI-powered features. The number of credits used may vary by feature or operation. If an action fails because of a verified platform or processing error, the credits deducted are automatically restored. If they are not, contact <a href="mailto:hello@georankers.co">hello@georankers.co</a> and we will investigate. Credits used for successfully completed actions are not refundable, except where required by law.</p>
+                <p>Credits are deducted when you use eligible AI-powered features. The number of credits used may vary by feature or operation. If an action fails because of a verified platform or processing error, the credits deducted are automatically restored. If they are not, contact <a href="mailto:hello@georankers.ai">hello@georankers.ai</a> and we will investigate. Credits used for successfully completed actions are not refundable, except where required by law.</p>
                 <p>Where several types of credits are available, subscription credits for the current monthly period are used first. Other credits (add-on, trial, or granted credits) are then used, earliest-expiring first.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">4.10 Free Trial Credits</h3>
                 <p>A free trial may include a one-time allocation of credits, with the quantity shown at activation. Trial credits are valid only during the trial, expire when it ends, and do not roll over. Add-on credits cannot be purchased during a free trial.</p>
@@ -248,7 +248,7 @@ export default function Terms() {
               <section id="disputes">
                 <h2>12. Dispute Resolution</h2>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">12.1 Informal Resolution First</h3>
-                <p>Before initiating formal proceedings, the parties agree to attempt good-faith resolution by written notice to <a href="mailto:hello@georankers.co">hello@georankers.co</a>. If unresolved within 30 days, either party may initiate arbitration.</p>
+                <p>Before initiating formal proceedings, the parties agree to attempt good-faith resolution by written notice to <a href="mailto:hello@georankers.ai">hello@georankers.ai</a>. If unresolved within 30 days, either party may initiate arbitration.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">12.2 Arbitration</h3>
                 <p>Any dispute arising out of these Terms shall be resolved by arbitration under the Arbitration and Conciliation Act, 1996 (India), by a sole arbitrator mutually appointed by the parties. Seat of arbitration: Bengaluru, Karnataka. Language: English. The award shall be final and binding.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">12.3 Governing Law</h3>
@@ -272,7 +272,7 @@ export default function Terms() {
                   <strong>Apex Intelligence Private Limited (dba GeoRankers)</strong><br />
                   1190/1, 4th Floor, HSR Layout, 3rd Sector,<br />
                   22nd Cross Road, Bengaluru – 560102, Karnataka, India<br />
-                  Email: <a href="mailto:hello@georankers.co">hello@georankers.co</a>
+                  Email: <a href="mailto:hello@georankers.ai">hello@georankers.ai</a>
                 </p>
               </section>
 

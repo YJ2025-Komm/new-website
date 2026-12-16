@@ -298,8 +298,8 @@ export default function Team() {
           </h2>
           <p className="text-lg text-slate-500 leading-relaxed">
             We are a small, ambitious team building the future of AI search visibility. If that excites you, write to us at{" "}
-            <a href="mailto:hello@georankers.co" className="text-blue-500 font-semibold hover:underline">
-              hello@georankers.co
+            <a href="mailto:hello@georankers.ai" className="text-blue-500 font-semibold hover:underline">
+              hello@georankers.ai
             </a>
           </p>
         </div>
