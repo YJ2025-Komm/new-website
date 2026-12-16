@@ -28,7 +28,7 @@ and consumer rights, contact details, general cancellation mechanics.
 
 Use the same markup as the other subsections:
 `<h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">` plus `<p>` / `<ul>`.
-Contact email is hello@georankers.co to match the rest of the Terms.
+Contact email is hello@georankers.ai to match the rest of the Terms.
 
 ### 4.6 AI Credits
 
@@ -50,7 +50,7 @@ Users with an active paid subscription may purchase additional credits as one-ti
 
 ### 4.9 Credit Consumption and Usage Order
 
-Credits are deducted when you use eligible AI-powered features. The number of credits used may vary by feature or operation. If an action fails because of a verified platform or processing error, the credits deducted are automatically restored. If they are not, contact hello@georankers.co and we will investigate. Credits used for successfully completed actions are not refundable, except where required by law.
+Credits are deducted when you use eligible AI-powered features. The number of credits used may vary by feature or operation. If an action fails because of a verified platform or processing error, the credits deducted are automatically restored. If they are not, contact hello@georankers.ai and we will investigate. Credits used for successfully completed actions are not refundable, except where required by law.
 
 Where several types of credits are available, subscription credits for the current monthly period are used first. Other credits (add-on, trial, or granted credits) are then used, earliest-expiring first.
 

@@ -142,11 +142,11 @@ export default function Footer() {
             <div>
               <p className="text-xs font-black text-blue-200/70 uppercase tracking-widest mb-4">Contact</p>
               <a
-                href="mailto:hello@georankers.co"
+                href="mailto:hello@georankers.ai"
                 className="inline-flex items-center text-white/80 hover:text-white transition-colors text-sm group"
               >
                 <Mail className="w-4 h-4 mr-2 text-blue-200/70 group-hover:text-white transition-colors" />
-                hello@georankers.co
+                hello@georankers.ai
               </a>
             </div>
           </div>

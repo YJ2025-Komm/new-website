@@ -248,12 +248,12 @@ export default function GeoGlossary() {
                 .
               </p>
               <a
-                href="mailto:support@georankers.co"
+                href="mailto:support@georankers.ai"
                 className="inline-flex items-center gradient-cta hover:opacity-90 text-white px-6 py-3 rounded-xl font-semibold transform hover:scale-105 transition-all duration-300 shadow-lg no-underline"
                 data-testid="cta-suggest-term"
               >
                 <Mail className="w-4 h-4 mr-2" />
-                Contact support@georankers.co
+                Contact support@georankers.ai
               </a>
             </div>
           )}

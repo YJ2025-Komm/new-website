@@ -573,11 +573,11 @@ export default function Help() {
                   Our team is happy to help — from setup questions to strategy.
                 </p>
                 <a
-                  href="mailto:support@georankers.co"
+                  href="mailto:support@georankers.ai"
                   className="inline-flex items-center px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition-colors"
                 >
                   <Mail className="w-4 h-4 mr-2" />
-                  Contact support@georankers.co
+                  Contact support@georankers.ai
                 </a>
               </div>
             )}
