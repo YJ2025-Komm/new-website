@@ -71,7 +71,7 @@ export default function Privacy() {
           <main id="main-content" className="min-w-0">
             <div className="mb-10">
               <h1 className="text-3xl sm:text-4xl font-bold leading-[1.15] text-slate-900 mb-3">Privacy Policy</h1>
-              <p className="text-sm text-slate-400">Effective Date: March 2026 &nbsp;·&nbsp; Last Updated: March 2026</p>
+              <p className="text-sm text-slate-400">Effective Date: March 2026 &nbsp;·&nbsp; Last Updated: December 2026</p>
               <p className="text-sm text-slate-400 mt-1">Apex Intelligence Private Limited</p>
             </div>
 
@@ -113,10 +113,12 @@ export default function Privacy() {
                 <ul>
                   <li><strong>Log data:</strong> IP address, browser type, device type, pages visited, and time spent on pages.</li>
                   <li><strong>Usage data:</strong> how you interact with our platform, features accessed, and actions taken.</li>
-                  <li><strong>Cookies:</strong> small files placed on your device to maintain sessions and analyse usage. See Section 6.</li>
+                  <li><strong>Cookies:</strong> small files placed on your device to maintain sessions and analyze usage. See Section 6.</li>
                 </ul>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.3 Data from Third-Party Sign-In</h3>
                 <p>If you sign in using Google or another provider, we may receive your name, email, and profile picture. We do not receive your passwords.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.4 Data from Google Search Console</h3>
+                <p>If you connect Google Search Console, we receive read-only access to your Google account email, your list of properties, and search performance data such as pages, search queries, clicks, impressions, and positions. We do not receive your passwords.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -128,20 +130,22 @@ export default function Privacy() {
                   <li>To manage your account, authenticate your identity, and process payments.</li>
                   <li>To communicate with you about your account, subscription, and service notices.</li>
                   <li>To respond to your support requests and resolve issues.</li>
-                  <li>To improve our platform by analysing usage patterns and developing new features.</li>
-                  <li>To generate anonymised, aggregated insights across our platform.</li>
+                  <li>To improve our platform by analyzing usage patterns and developing new features.</li>
+                  <li>To generate anonymized, aggregated insights across our platform.</li>
                   <li>To send you product updates or marketing communications where you have given consent. You may opt out at any time.</li>
+                  <li>To show how your pages perform in Google Search and its AI results, and suggest topics to track, using your Google Search Console data.</li>
                   <li>To comply with legal obligations under Indian law.</li>
                 </ul>
                 <p><strong>What we do not do:</strong> We do not sell your personal data. We do not use your data to train general-purpose AI or machine learning models.</p>
+                <p><strong>Google data:</strong> GeoRankers' use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
 
               <section id="aggregate-data">
-                <h2>4. Aggregate and Anonymised Data</h2>
+                <h2>4. Aggregate and Anonymized Data</h2>
                 <p>
-                  GeoRankers may generate aggregated, anonymised data derived from usage patterns ("Aggregate Data"). Aggregate Data does not identify you, your organisation, or any individual user. We may use it to produce industry benchmarks, trend reports, and product insights.
+                  GeoRankers may generate aggregated, anonymized data derived from usage patterns ("Aggregate Data"). Aggregate Data does not identify you, your organization, or any individual user. We may use it to produce industry benchmarks, trend reports, and product insights. Aggregate Data does not include data received from Google APIs.
                 </p>
               </section>
 
@@ -158,6 +162,8 @@ export default function Privacy() {
                 <p>If we are involved in a merger or acquisition, your data may be transferred as part of that transaction. We will notify you before your data is transferred.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.4 With Your Consent</h3>
                 <p>We may share your data with third parties for other purposes only with your explicit consent.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">5.5 Google Data</h3>
+                <p>We share data received from Google APIs only with service providers needed to run these features, where required by law, or with your explicit consent.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
@@ -179,8 +185,9 @@ export default function Privacy() {
                 <ul>
                   <li><strong>Active account data:</strong> retained for the duration of your subscription plus 30 days after closure.</li>
                   <li><strong>Billing records:</strong> retained for 7 years as required under Indian accounting and tax laws.</li>
-                  <li><strong>Usage logs and analytics:</strong> retained for up to 12 months, then deleted or anonymised.</li>
+                  <li><strong>Usage logs and analytics:</strong> retained for up to 12 months, then deleted or anonymized.</li>
                   <li><strong>Support communications:</strong> retained for up to 2 years after resolution.</li>
+                  <li><strong>Google Search Console data:</strong> deleted when you disconnect the brand. Our access is revoked when you remove the Google account.</li>
                 </ul>
               </section>
 
@@ -188,12 +195,13 @@ export default function Privacy() {
 
               <section id="security">
                 <h2>8. Data Security</h2>
-                <p>We implement appropriate technical and organisational measures to protect your data, including:</p>
+                <p>We implement appropriate technical and organizational measures to protect your data, including:</p>
                 <ul>
                   <li>Encryption of data in transit using TLS/HTTPS.</li>
-                  <li>Access controls ensuring only authorised personnel can access your data.</li>
+                  <li>Access controls ensuring only authorized personnel can access your data.</li>
                   <li>Regular security reviews of our systems and infrastructure.</li>
                   <li>Use of reputable, certified cloud infrastructure providers.</li>
+                  <li>Encryption of stored Google authorization tokens.</li>
                 </ul>
                 <p>In the event of a security incident that is likely to adversely affect you, our team will investigate and contain the issue as soon as it is identified. If the incident constitutes a data breach affecting your personal data, we will notify you by email within 72 hours of confirming the breach, describing what happened, what data was affected, and the steps we are taking in response, consistent with our obligations under the Digital Personal Data Protection Act, 2023 (DPDPA).</p>
               </section>
@@ -236,7 +244,7 @@ export default function Privacy() {
               <section id="childrens">
                 <h2>12. Children's Privacy</h2>
                 <p>
-                  GeoRankers is a B2B platform intended for professionals and business organisations. We do not knowingly collect personal data from individuals under the age of 18. If we become aware of such collection, we will delete it promptly.
+                  GeoRankers is a B2B platform intended for professionals and business organizations. We do not knowingly collect personal data from individuals under the age of 18. If we become aware of such collection, we will delete it promptly.
                 </p>
               </section>
 
