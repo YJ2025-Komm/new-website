@@ -108,7 +108,9 @@ export default function Terms() {
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.3 Your Data</h3>
                 <p>You retain all ownership rights in your Customer Data. You grant us a limited, non-exclusive license to use your Customer Data solely to provide and improve the services. We do not sell your Customer Data to third parties.</p>
                 <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.4 Aggregate Data</h3>
-                <p>We may generate anonymized, aggregated insights from platform-wide data that does not identify you or your organization. Aggregate Data is owned by us.</p>
+                <p>We may generate anonymized, aggregated insights from platform-wide data that does not identify you or your organization. Aggregate Data is owned by us. Aggregate Data does not include data received from Google APIs.</p>
+                <h3 className="text-base font-semibold text-slate-800 mt-4 mb-2">2.5 Google Search Console</h3>
+                <p>You may connect only Google Search Console properties that you are authorized to access. Data retrieved from them forms part of your Customer Data. This data is provided by Google, and we do not guarantee its accuracy or availability.</p>
               </section>
 
               <hr className="my-8 border-slate-100" />
