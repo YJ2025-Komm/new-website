@@ -19,13 +19,16 @@ export default function AlternativesEntry() {
 
   // Hooks must run unconditionally on every render (Rules of Hooks) — the
   // "entry not found" case is handled in the JSX below, not via early return.
-  const metaDescription = entry ? truncateForMeta(entry.summary) : "GeoRankers alternatives guide.";
+  const metaDescription = entry
+    ? entry.metaDescription ?? truncateForMeta(entry.summary)
+    : "GeoRankers alternatives guide.";
+  const metaTitle = entry ? entry.metaTitle ?? `${entry.pageTitle} | GeoRankers` : "Alternatives | GeoRankers";
 
   useSEO({
-    title: entry ? `${entry.pageTitle} | GeoRankers` : "Alternatives | GeoRankers",
+    title: metaTitle,
     description: metaDescription,
     canonical,
-    ogTitle: entry?.pageTitle,
+    ogTitle: entry?.metaTitle ?? entry?.pageTitle,
     ogDescription: metaDescription,
     ogUrl: canonical,
     schemaId: entry ? "alternatives-entry-schema" : undefined,
@@ -37,7 +40,7 @@ export default function AlternativesEntry() {
           "description": entry.summary,
           "image": "https://georankers.ai/og-image.png",
           "datePublished": entry.publishedDate,
-          "dateModified": entry.publishedDate,
+          "dateModified": entry.modifiedDate ?? entry.publishedDate,
           "author": { "@id": ORG_ID },
           "publisher": { "@id": ORG_ID },
           "mainEntityOfPage": { "@type": "WebPage", "@id": canonical },
@@ -122,7 +125,7 @@ export default function AlternativesEntry() {
             >
               <ArrowLeft className="w-3.5 h-3.5" /> All alternatives guides
             </Link>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-[1.35] tracking-normal">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-[1.35] tracking-normal text-balance">
               {entry.pageTitle}
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">{entry.summary}</p>
@@ -435,6 +438,12 @@ export default function AlternativesEntry() {
 
               {entry.pricingNote && (
                 <p className="text-xs text-slate-400 mt-2">*{entry.pricingNote}</p>
+              )}
+              {entry.pricingCheckedDate && (
+                <p className="text-xs text-slate-400 mt-1">
+                  Pricing last checked{" "}
+                  {new Date(entry.pricingCheckedDate).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}.
+                </p>
               )}
             </section>
           )}
