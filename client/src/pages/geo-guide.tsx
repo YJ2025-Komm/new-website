@@ -130,10 +130,10 @@ function GeoVideo() {
             aria-label="Play video: What Is Generative Engine Optimization (GEO)? 5 Key Building Blocks"
           >
             <img
-              src="/geo-video-thumb.jpg"
+              src="/geo-video-thumb.webp"
               alt=""
-              width={1280}
-              height={720}
+              width={960}
+              height={540}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover"
@@ -441,7 +441,7 @@ export default function GeoGuide() {
       "about": [
         { "@type": "Thing", "name": "Generative Engine Optimization", "description": "The practice of optimizing brand presence and content to appear in AI-generated answers across ChatGPT, Google AI Search and Perplexity" },
         { "@type": "Thing", "name": "AI Search Marketing", "description": "Marketing strategies focused on earning citations in AI-generated responses across large language models and generative search platforms" },
-        { "@type": "Thing", "name": "Zero Click Search", "description": "Search queries that are fully answered on the results page without the user clicking through to a website, increasingly common with AI Overviews" },
+        { "@type": "Thing", "name": "Zero-Click Search", "description": "Search queries that are fully answered on the results page without the user clicking through to a website, increasingly common with AI Overviews" },
       ],
       "mentions": [
         { "@type": "Organization", "name": "Princeton University" },
@@ -501,7 +501,7 @@ export default function GeoGuide() {
       "@type": "VideoObject",
       "name": "What Is Generative Engine Optimization (GEO)? 5 Key Building Blocks",
       "description": "A two minute explainer on what generative engine optimization (GEO) is and the five building blocks that help a brand become more visible in AI search.",
-      "thumbnailUrl": "https://georankers.ai/geo-video-thumb.jpg",
+      "thumbnailUrl": "https://georankers.ai/geo-video-thumb.webp",
       "uploadDate": "2026-11-10T04:35:50-08:00",
       "duration": "PT2M1S",
       "embedUrl": "https://www.youtube.com/embed/OX7ycO1MqwQ",
@@ -524,20 +524,20 @@ export default function GeoGuide() {
         // Find the entry with the largest intersection ratio
         let bestEntry: IntersectionObserverEntry | null = null;
         let bestRatio = 0;
-        
+
         entries.forEach((entry) => {
           if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
             bestEntry = entry;
             bestRatio = entry.intersectionRatio;
           }
         });
-        
+
         const best = bestEntry as IntersectionObserverEntry | null;
         if (best && best.target instanceof HTMLElement) {
           setActiveSection(best.target.id);
         }
       },
-      { 
+      {
         rootMargin: '-10% 0px -60% 0px',
         threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5]
       }
@@ -551,7 +551,6 @@ export default function GeoGuide() {
   }, []);
 
 
-
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation Bar */}
@@ -560,7 +559,7 @@ export default function GeoGuide() {
       {/* Hero Section */}
       <section className="relative py-20 pt-28 min-h-[70vh] flex items-center">
         {/* Background Image */}
-        <div 
+        <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\",%3E%3Cdefs%3E%3ClinearGradient id=\"grad1\" x1=\"0%25\" y1=\"0%25\" x2=\"100%25\" y2=\"100%25\"%3E%3Cstop offset=\"0%25\" style=\"stop-color:%234F46E5;stop-opacity:0.1\" /%3E%3Cstop offset=\"100%25\" style=\"stop-color:%237C3AED;stop-opacity:0.1\" /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\"100\" height=\"100\" fill=\"url(%23grad1)\" /%3E%3Cpath d=\"M20,20 Q50,5 80,20 Q95,50 80,80 Q50,95 20,80 Q5,50 20,20\" fill=\"none\" stroke=\"%234F46E5\" stroke-width=\"0.5\" opacity=\"0.3\" /%3E%3Ccircle cx=\"30\" cy=\"30\" r=\"2\" fill=\"%234F46E5\" opacity=\"0.4\" /%3E%3Ccircle cx=\"70\" cy=\"70\" r=\"1.5\" fill=\"%237C3AED\" opacity=\"0.4\" /%3E%3Ccircle cx=\"60\" cy=\"20\" r=\"1\" fill=\"%2306B6D4\" opacity=\"0.4\" /%3E%3C/svg%3E')"
@@ -568,7 +567,7 @@ export default function GeoGuide() {
         >
           <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 via-white/90 to-violet-50/80"></div>
         </div>
-        
+
         <div className="relative max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Column - Content */}
@@ -620,7 +619,7 @@ export default function GeoGuide() {
                       <div className="text-xs">GeoRankers Team</div>
                     </div>
                   </div>
-                  
+
                   {/* Small decorative chart */}
                   <div className="absolute bottom-4 right-4 w-16 h-12 bg-white/20 rounded backdrop-blur-sm">
                     <div className="p-2 h-full flex items-end justify-between">
@@ -750,7 +749,7 @@ export default function GeoGuide() {
             </p>
 
             <p className="border-l-4 border-blue-500 pl-4 text-lg font-medium text-gray-900 mb-6">
-              If your brand is not showing up in AI search results, you are not just missing clicks - you are absent from the conversation altogether.
+              If your brand is not showing up in AI search results, you are not just missing clicks; you are absent from the conversation altogether.
             </p>
 
             <p className="mb-6">
@@ -791,9 +790,9 @@ export default function GeoGuide() {
               </div>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-6">What Exactly Is GEO?</h2>
-            
+
             <p className="mb-6">
-              Generative Engine Optimization (GEO) is the practice of influencing how AI powered search systems perceive, cite and summarize your brand. If SEO is about ensuring that search algorithms rank your web pages, GEO is about ensuring that large language models and generative engines integrate your brand into their answers. Put differently, SEO helps you place signposts along the highway, while GEO helps you become part of the travel guide that the AI writes for the traveller.
+              Generative Engine Optimization (GEO) is the practice of influencing how AI-powered search systems perceive, cite and summarize your brand. If SEO is about ensuring that search algorithms rank your web pages, GEO is about ensuring that large language models and generative engines integrate your brand into their answers. Put differently, SEO helps you place signposts along the highway, while GEO helps you become part of the travel guide that the AI writes for the traveller.
             </p>
 
             <p className="mb-6">
@@ -930,7 +929,7 @@ export default function GeoGuide() {
                     <span aria-hidden="true" className="absolute left-0 top-0 h-3 w-3 -translate-y-1/2 rounded-full ring-4 ring-white bg-emerald-500"></span>
                     <div className="text-xs font-semibold text-gray-500">May 2024</div>
                     <div className="text-base font-semibold leading-snug text-gray-900">AI Overviews</div>
-                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">Google begins rolling out AI Overviews to everyone in the U.S. <a href="https://blog.google/products/search/generative-ai-google-search-may-2024/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
+                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">Google begins rolling out AI Overviews to everyone in the US <a href="https://blog.google/products/search/generative-ai-google-search-may-2024/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
                   </li>
                   <li className="relative m-0 pr-4 pt-5">
                     <span aria-hidden="true" className="absolute left-0 top-0 h-px w-full bg-gray-200"></span>
@@ -953,7 +952,7 @@ export default function GeoGuide() {
                     <span aria-hidden="true" className="absolute right-0 top-0 hidden -translate-y-1/2 bg-white pl-0.5 text-emerald-500 sm:block"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg></span>
                     <div className="text-xs font-semibold text-gray-500">May 2025</div>
                     <div className="text-base font-semibold leading-snug text-gray-900">AI Mode for U.S. users</div>
-                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">Google rolls out AI Mode to everyone in the U.S., with no Labs sign-up. <a href="https://blog.google/products/search/google-search-ai-mode-update/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
+                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">Google rolls out AI Mode to everyone in the US, with no Labs sign-up. <a href="https://blog.google/products/search/google-search-ai-mode-update/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
                   </li>
                 </ol>
               </div>
@@ -971,7 +970,7 @@ export default function GeoGuide() {
                     <span aria-hidden="true" className="absolute left-0 top-0 h-3 w-3 -translate-y-1/2 rounded-full ring-4 ring-white bg-amber-500"></span>
                     <div className="text-xs font-semibold text-gray-500">Jan 2026</div>
                     <div className="text-base font-semibold leading-snug text-gray-900">Ads in ChatGPT</div>
-                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">OpenAI announces ad tests for Free and Go users in the U.S., and says ads do not influence the answers. <a href="https://openai.com/index/our-approach-to-advertising-and-expanding-access/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
+                    <p className="m-0 mt-1 text-sm leading-snug text-gray-600">OpenAI announces ad tests for Free and Go users in the US, and says ads do not influence the answers. <a href="https://openai.com/index/our-approach-to-advertising-and-expanding-access/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-medium text-blue-600 hover:underline">Source</a></p>
                   </li>
                   <li className="relative m-0 pr-4 pt-5">
                     <span aria-hidden="true" className="absolute left-0 top-0 h-px w-full bg-gray-200"></span>
@@ -1032,7 +1031,7 @@ export default function GeoGuide() {
 
           {/* Section 4: Why GEO Matters for B2B SaaS */}
           <section id="why-geo-matters" className="mb-12">
-                        <h2 className="text-3xl font-bold text-gray-900 mb-6">Why Does GEO Matter for B2B SaaS?</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Why Does GEO Matter for B2B SaaS?</h2>
 
             <p className="mb-6">
               Large language models are now mainstream research tools. For B2B SaaS companies the stakes are especially high because purchase cycles often involve complex questions and peer recommendations. The evidence below comes from named research, with dates and sample sizes where the publishers share them.
@@ -1062,7 +1061,7 @@ export default function GeoGuide() {
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Fewer Clicks Where AI Summaries Appear</h3>
 
             <p className="mb-6">
-              Zero click searches, which end without the user clicking any result, were already common before AI summaries. SparkToro's 2024 clickstream study found that 58.5% of US and 59.7% of EU Google searches ended without a click to the open web (<a href="https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>), and its 2026 update reported that fewer than one in three Google searches in the US still send a click to the open web (<a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>).
+              Zero-click searches, which end without the user clicking any result, were already common before AI summaries. SparkToro's 2024 clickstream study found that 58.5% of US and 59.7% of EU Google searches ended without a click to the open web (<a href="https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>), and its 2026 update reported that fewer than one in three Google searches in the US still send a click to the open web (<a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>).
             </p>
 
             <p className="mb-6">
@@ -1089,7 +1088,7 @@ export default function GeoGuide() {
               How often Google shows an AI Overview depends on who measures it. BrightEdge tracked AI Overviews on about 48% of its keyword set in February 2026 (<a href="https://brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>), and Search Engine Journal reported BrightEdge data showing B2B tech rising from 36% to 82% of tracked queries between May and December 2025 (<a href="https://www.searchenginejournal.com/google-ai-overviews-surges-across-9-industries/568448/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>). Pew Research Center, using the browsing of 900 US adults, found that 18% of Google searches produced an AI summary in March 2025. The numbers differ because the samples and methods differ, so treat any single figure as a snapshot.
             </p>
 
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">What Zero Click Means for B2B Measurement</h3>
+            <h3 className="text-xl font-semibold text-gray-900 mb-3">What Zero-Click Means for B2B Measurement</h3>
 
             <p className="mb-6">
               B2B research is full of informational questions, such as a product manager asking "What are the key features to look for in customer support software?" If an AI summary lists features and tools, the searcher may never click through to a vendor page. That does not make vendor content irrelevant, because the answer may have been drawn from vendor sites, but the traffic never reaches the source and your brand stays invisible unless it is named in the summary.
@@ -1114,7 +1113,7 @@ export default function GeoGuide() {
             </p>
 
             <p className="mb-6">
-              Taken together these trends make a compelling case for GEO. It is not just about capturing incremental traffic - it is about ensuring that your brand is part of the conversation where decisions begin.
+              Taken together these trends make a compelling case for GEO. It is not just about capturing incremental traffic; it is about ensuring that your brand is part of the conversation where decisions begin.
             </p>
           </section>
 
@@ -1150,10 +1149,10 @@ export default function GeoGuide() {
               note="The path from question to answer. The sections below explain each stage and what it means for you."
             />
 
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Training and Fine Tuning</h3>
+            <h3 className="text-xl font-semibold text-gray-900 mb-3">Training and Fine-Tuning</h3>
 
             <p className="mb-6">
-              Large language models (LLMs) are trained on massive corpora of text - books, articles, websites, forums and more. Training gives a model broad background knowledge, but that knowledge stops at a training cutoff. To stay current, providers combine training with fine tuning (where a model is further trained on a specific domain) and with retrieval augmentation (where a model fetches recent documents during inference).
+              Large language models (LLMs) are trained on massive corpora of text: books, articles, websites, forums and more. Training gives a model broad background knowledge, but that knowledge stops at a training cutoff. To stay current, providers combine training with fine-tuning (where a model is further trained on a specific domain) and with retrieval augmentation (where a model fetches recent documents during inference).
             </p>
 
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Answering From Memory Versus Searching the Web</h3>
@@ -1173,7 +1172,7 @@ export default function GeoGuide() {
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Retrieval-Augmented Generation (RAG)</h3>
 
             <p className="mb-6">
-              When ChatGPT, Gemini or Perplexity search the web to answer a question, they use a retrieval augmented generation (RAG) approach. The system performs three steps:
+              When ChatGPT, Gemini or Perplexity search the web to answer a question, they use a retrieval-augmented generation (RAG) approach. The system performs three steps:
             </p>
             <ol className="mb-6 space-y-2 ml-6">
               <li>It retrieves relevant documents from a search index or database;</li>
@@ -1182,7 +1181,7 @@ export default function GeoGuide() {
             </ol>
 
             <p className="mb-6">
-              This process combines the general knowledge of the base model with up to date information. It is crucial because it determines which sources get cited in the final answer. If your content is not present in the retrieval step, the model will not mention you regardless of your SEO ranking.
+              This process combines the general knowledge of the base model with up-to-date information. It is crucial because it determines which sources get cited in the final answer. If your content is not present in the retrieval step, the model will not mention you regardless of your SEO ranking.
             </p>
 
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Query Fan-Out: One Question Becomes Several Searches</h3>
@@ -1217,7 +1216,7 @@ export default function GeoGuide() {
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Accuracy, Hallucinations and Context Windows</h3>
 
             <p className="mb-6">
-              Generated answers are not always right. A 2025 paper on retrieval augmented generation, CiteFix, notes that industry studies report citation accuracy of only about 74% for popular generative search engines (<a href="https://arxiv.org/abs/2504.15629" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>). Inaccurate citations can misattribute your content or fail to represent your position. The authors also tested a fix: their post-processing method made their own RAG system 15.46% more accurate, in relative terms.
+              Generated answers are not always right. A 2025 paper on retrieval-augmented generation, CiteFix, notes that industry studies report citation accuracy of only about 74% for popular generative search engines (<a href="https://arxiv.org/abs/2504.15629" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>). Inaccurate citations can misattribute your content or fail to represent your position. The authors also tested a fix: their post-processing method made their own RAG system 15.46% more accurate, in relative terms.
             </p>
 
             <p className="mb-6">
@@ -1231,7 +1230,7 @@ export default function GeoGuide() {
             <h3 className="text-xl font-semibold text-gray-900 mb-3">What This Means for Optimization</h3>
 
             <p className="mb-6">
-              Understanding these mechanics helps you see why GEO requires a broader perspective than SEO. You are not just optimizing for a crawler - you are influencing both the training data that shapes a model's knowledge and the retrieval mechanisms that supply fresh information at inference time. The five components in the next section follow directly from this.
+              Understanding these mechanics helps you see why GEO requires a broader perspective than SEO. You are not just optimizing for a crawler; you are influencing both the training data that shapes a model's knowledge and the retrieval mechanisms that supply fresh information at inference time. The five components in the next section follow directly from this.
             </p>
           </section>
 
@@ -1379,7 +1378,7 @@ export default function GeoGuide() {
           {/* Section 8: Best Practices for GEO */}
           <section id="best-practices" className="mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Best Practices for GEO in B2B and SaaS Markets</h2>
-            
+
             <p className="mb-6">
               There is no one size fits all formula for GEO because different AI systems and audiences behave differently. However, research and practitioner experience point to a set of practices that can significantly improve your visibility in generative search.
             </p>
@@ -1703,7 +1702,7 @@ export default function GeoGuide() {
           {/* Conclusion */}
           <section id="conclusion" className="mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Conclusion</h2>
-            
+
             <p className="mb-6">
               Search is undergoing a fundamental transformation. The old model of ten blue links is giving way to conversational answers crafted by AI. SEO remains vital, but it is no longer the whole story.
             </p>
@@ -1721,13 +1720,12 @@ export default function GeoGuide() {
             </p>
 
             <p className="mb-6">
-              So here is a final question for you - If a prospective customer asks an AI assistant for the best solution in your category, will your brand be part of the answer?
+              So here is a final question for you: if a prospective customer asks an AI assistant for the best solution in your category, will your brand be part of the answer?
             </p>
 
             <p className="mb-6">
               If you are not sure, now is the time to start your GEO journey. Read how{' '}
-              <a href="https://blog.georankers.ai/b2b-saas-ai-visiblity-optimisation/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">AI visibility is becoming a growth channel for B2B SaaS companies</a>{' '}
-              - and what the leading brands are doing differently.
+              <a href="https://blog.georankers.ai/b2b-saas-ai-visiblity-optimisation/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">AI visibility is becoming a growth channel for B2B SaaS companies</a>, and what the leading brands are doing differently.
             </p>
           </section>
 
@@ -1747,7 +1745,7 @@ export default function GeoGuide() {
                     <Link href="/ai-content-guide" className="text-blue-600 hover:text-blue-800 font-medium underline">
                       How to Write Content That AI Actually Cites: The Comprehensive Guide for B2B Brands
                     </Link>
-                    <p className="text-sm text-gray-500 mt-0.5">Extractable assertions, specificity signals, platform citation patterns, and a 4-stage content framework - the tactical companion to this GEO Playbook.</p>
+                    <p className="text-sm text-gray-500 mt-0.5">Extractable assertions, specificity signals, platform citation patterns and a 4-stage content framework, the tactical companion to this GEO Playbook.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
