@@ -12,6 +12,9 @@ import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 export interface FAQ {
   question: string;
   answer: string;
+  /** Optional visible link shown under the answer (not included in the FAQPage schema text). */
+  linkHref?: string;
+  linkLabel?: string;
 }
 
 interface FAQSectionProps {
@@ -92,6 +95,9 @@ export default function FAQSection({
                     the CSS visibility toggles with openFAQ. */}
                 <div className={openFAQ === index ? "px-6 pb-6" : "hidden"}>
                   <div className="text-slate-600 leading-relaxed text-sm sm:text-[15px]">{faq.answer}</div>
+                  {faq.linkHref && faq.linkLabel && (
+                    <a href={faq.linkHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-blue-600 underline hover:text-blue-800">{faq.linkLabel}</a>
+                  )}
                 </div>
               </CardContent>
             </Card>
