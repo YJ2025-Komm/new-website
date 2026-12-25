@@ -73,6 +73,13 @@ export type AlternativeEntry = {
   // "Best Otterly.AI Alternatives". These are listicle-style pages, not a
   // GeoRankers-vs-competitor comparison, so the title never frames it as one.
   pageTitle: string;
+  // Optional SEO overrides for the detail page. metaTitle is used verbatim as
+  // the <title> and og:title (no "| GeoRankers" suffix, keep it under ~60
+  // chars). metaDescription is used verbatim as the meta description (keep it
+  // under ~160 chars). Without them the page falls back to
+  // `${pageTitle} | GeoRankers` and truncateForMeta(summary).
+  metaTitle?: string;
+  metaDescription?: string;
   // Not currently shown on the archive card; kept for internal reference
   // and possible future use.
   tagline: string;
@@ -81,6 +88,12 @@ export type AlternativeEntry = {
   // same way changelog entries do.
   summary: string;
   publishedDate: string; // ISO date, e.g. "2026-09-08"
+  // ISO date of the last substantive content update. Feeds the Article
+  // schema's dateModified; falls back to publishedDate when omitted.
+  modifiedDate?: string;
+  // ISO date the prices on the page were last checked against each
+  // provider's own pricing page. Shown under the pricing table.
+  pricingCheckedDate?: string;
 
   // 2-3 short (2-4 word) pills shown on the archive card under "Where
   // GeoRankers wins" — each one is a GeoRankers strength relative to this
@@ -147,11 +160,16 @@ export const alternativesEntries: AlternativeEntry[] = [
     slug: "otterly-ai",
     competitorName: "Otterly.AI",
     website: "https://otterly.ai/",
-    pageTitle: "Best Otterly.AI Alternatives",
+    pageTitle: "6 Best Otterly.AI Alternatives for 2027",
+    metaTitle: "6 Best Otterly.AI Alternatives for 2027 (Compared)",
+    metaDescription:
+      "Compare 6 Otterly.AI alternatives by pricing, AI engine coverage, monitoring frequency and optimization features. Find the right AI visibility tool for your team.",
     tagline: "Compare 6 AI visibility platforms",
     summary:
-      "Compare GeoRankers, Rankshift, Peec AI, Semrush, SE Ranking and Writesonic as alternatives to Otterly.AI, with pricing and feature breakdowns for each.",
+      "Compare GeoRankers, Rankshift, Peec AI, Semrush, SE Ranking and Writesonic as Otterly.AI alternatives across pricing, AI engine coverage, monitoring and optimization capabilities.",
     publishedDate: "2026-09-08",
+    modifiedDate: "2026-12-24",
+    pricingCheckedDate: "2026-12-24",
     highlights: ["Buyer-intent competitor diagnosis", "Signal Tracker post-action tracking", "Country-grounded Trends"],
     verdict:
       "If your question is not only \"Are we visible?\" but \"Where are competitors being preferred, what should we change and did the signal improve after we acted?\", GeoRankers is built for that.",
@@ -164,7 +182,7 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     atAGlance: [
-      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Buyer-intent competitive intelligence and post-action signal tracking" },
+      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Buyer-intent competitive intelligence, a workspace to act on fixes and post-action signal tracking" },
       { platform: "Rankshift", bestFor: "SEO teams and agencies", standout: "Flexible prompt tracking, broad model coverage and crawler analytics" },
       { platform: "Peec AI", bestFor: "Marketing and SEO teams focused on brand intelligence", standout: "Brand Perception, source intelligence and action-oriented analytics" },
       { platform: "Semrush", bestFor: "SEO and marketing teams wanting AI visibility inside a broader search stack", standout: "AI visibility combined with established SEO, competitor and content intelligence" },
@@ -182,7 +200,7 @@ export const alternativesEntries: AlternativeEntry[] = [
         "Deeper crawler or AI-agent analytics",
         "Built-in content creation or optimization workflows",
         "Enterprise-scale prompt and referral intelligence",
-        "A clearer way to measure what happens after optimization work is completed",
+        "Tracking what happens after optimization work is completed",
       ],
       closing: "The best alternative therefore depends less on feature count and more on the workflow your team needs.",
     },
@@ -198,7 +216,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "GeoRankers is built for B2B SaaS teams that want to understand where competitors are being preferred, what to change, and whether those changes improve the signals that matter over time.",
           "It tracks brand visibility, placement, brand mentions, competitors, citations and sentiment across AI search, but its workflow is structured around how B2B buyers research and evaluate vendors.",
           "Prompts are mapped to buyer intent, helping teams understand not only whether competitors have more visibility, but which types of buyer questions they are winning and where they are becoming the preferred recommendation. GeoRankers also distinguishes recommendation context from a simple brand mention.",
-          "Content Hub turns visibility and competitor gaps into content opportunities and outlines, while Content Optimizer helps improve existing or uploaded content.",
+          "Content Hub turns visibility and competitor gaps into content opportunities and outlines, while Content Optimizer helps improve existing or uploaded content. A built-in workspace helps teams carry those fixes out, from content to outreach.",
           "GeoRankers also connects recommendations with Signal Tracker so the relevant issue or success signal can continue to be monitored across future runs. Previous Analytics provides access to earlier analyses, while Trends compares visibility, competitors, citations and sentiment over time and across country-grounded runs.",
           "GeoRankers is particularly useful if your question is not only \"Are we visible?\" but \"Where are competitors being preferred, what should we change and did the signal improve after we acted?\"",
         ],
@@ -210,8 +228,8 @@ export const alternativesEntries: AlternativeEntry[] = [
         screenshot: { src: "/alternatives/rankshift.png", width: 1221, height: 505, alt: "Rankshift dashboard" },
         keyPoints: ["Built for SEO teams and agencies", "Unlimited projects and users", "Configurable prompts, models and frequency"],
         body: [
-          "Rankshift combines AI visibility, Share of Voice, citation analytics, sentiment, competitor benchmarking, content opportunities and an Action Center.",
-          "Its major strength is flexibility, as teams can control which prompts are tracked, which models are used and how frequently different prompt sets are checked. Rankshift also supports a broad range of AI platforms and includes dedicated crawler analytics, Content Opportunities, a Content Brief Generator and a built-in AI Content Writer. Self-serve plans include unlimited projects and users, making it particularly attractive to agencies and teams managing multiple brands.",
+          "Rankshift combines AI visibility, Share of Voice, citation analytics, sentiment, competitor benchmarking, recommendations and an Action Center.",
+          "Its major strength is flexibility, as teams can control which prompts are tracked, which models are used and how frequently different prompt sets are checked. Rankshift also supports a broad range of AI platforms and includes dedicated crawler analytics, a Content Brief Generator and a built-in AI Content Writer. Self-serve plans include unlimited projects and users, making it particularly attractive to agencies and teams managing multiple brands. Crawler analytics, Looker Studio integration and MCP and API access start on its Professional plan, not on Starter.",
           "Rankshift is worth considering when broad model coverage, highly configurable monitoring, technical crawler data and built-in content generation are central requirements.",
         ],
       },
@@ -260,28 +278,28 @@ export const alternativesEntries: AlternativeEntry[] = [
         bestFor: "Teams that want traditional SEO, AI visibility and content production inside one platform",
         website: "https://www.writesonic.com/",
         screenshot: { src: "/alternatives/writesonic.png", width: 1105, height: 631, alt: "Writesonic dashboard" },
-        keyPoints: ["Built for combined SEO, GEO and content teams", "AI visibility plus a full SEO stack", "10-platform tracking at the enterprise tier"],
+        keyPoints: ["Built for combined SEO, GEO and content teams", "AI visibility plus a full SEO stack", "All 13 AI platforms at the enterprise tier"],
         body: [
-          "Writesonic combines AI search visibility with a much broader SEO and content stack. Its plans include AI visibility tracking, AI bot analytics, site audits and AI-generated articles, with more advanced tiers adding sentiment analysis, Action Center functionality and agentic workflows.",
-          "At the enterprise level, Writesonic expands tracking across 10 AI platforms and adds broader integrations, regions, languages and AI-search workflow automation.",
-          "Its main advantage as an Otterly alternative is consolidation. Teams that already need SEO auditing, AI content production and AI visibility monitoring together may prefer one broader platform instead of combining several specialist tools.",
+          "Writesonic combines AI search visibility with a much broader SEO and content stack. Its plans include AI visibility tracking across any three platforms you choose, sentiment, AI bot analytics, SEO technical audits and an Action Center, with higher tiers adding prompts, projects and countries.",
+          "At the enterprise level, Writesonic expands tracking to all 13 AI platforms (Claude as an add-on) and adds competitor gap analysis, impersonation monitoring and every ranked action.",
+          "Its main advantage as an Otterly alternative is consolidation. Teams that already need SEO auditing and AI visibility monitoring together, with a separate AI Article Writer available for content production, may prefer one vendor instead of combining several specialist tools.",
         ],
       },
     ],
 
     pricingTable: [
-      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Strong, with buyer-intent and competitor diagnosis", citation: "Yes", content: "Opportunities, outlines and Content Optimizer", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded runs and cross-country Trends", postAction: "Signal Tracker follows relevant signals after action", bestSuited: "B2B SaaS and growth teams" },
+      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Strong, with buyer-intent and competitor diagnosis", citation: "Yes", content: "Opportunities, outlines, Content Optimizer and a built-in workspace for acting on fixes", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded runs and cross-country Trends", postAction: "Signal Tracker follows relevant signals after action", bestSuited: "B2B SaaS and growth teams" },
       { platform: "Otterly.AI", startingPrice: "$29/mo", visibility: "Strong", citation: "Strong domain and URL-level analysis", content: "GEO audits and content recommendations", sentiment: "Yes", geography: "Broad multi-country tracking", postAction: "Recommendations and historical monitoring", bestSuited: "Marketing, SEO and agency teams" },
-      { platform: "Rankshift", startingPrice: "€69/mo billed annually", visibility: "Strong, highly configurable", citation: "Strong", content: "Opportunities, briefs and AI Writer", sentiment: "Yes", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring tracking", bestSuited: "SEO teams and agencies" },
-      { platform: "Peec AI", startingPrice: "$80/mo billed annually", visibility: "Strong visibility, SOV and competitive analytics", citation: "Strong", content: "Actions and optimization opportunities rather than a full writing suite", sentiment: "Strong Brand Perception and sentiment", geography: "Multi-country on Advanced; Local GEO available", postAction: "Actions and visibility impact and lift analysis", bestSuited: "Brand, SEO and analytics teams" },
-      { platform: "Semrush", startingPrice: "$99/mo billed annually for standalone AI Visibility; $199/mo for SEO + AI", visibility: "Strong AI visibility, competitor and prompt intelligence", citation: "Strong, alongside broader backlink and source intelligence", content: "Connects AI visibility with Semrush SEO and content optimization tools", sentiment: "Brand sentiment and competitive perception", geography: "Model and country-level visibility analysis", postAction: "AI visibility opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams wanting AI and traditional search intelligence" },
-      { platform: "SE Ranking", startingPrice: "$103.20/mo billed annually, incl. GEO; AI Search add-on from $71.20/mo", visibility: "Visibility, position, competitors and multi-engine analysis", citation: "Sources and citation analysis", content: "Connects AI-search insights with broader SEO and content optimization workflows", sentiment: "Sentiment, competitor comparison and answer review", geography: "Multi-country and multi-language monitoring", postAction: "AI-search analysis connected with broader SEO execution and recurring tracking", bestSuited: "SEO teams and agencies managing traditional and AI search together" },
-      { platform: "Writesonic", startingPrice: "$79/mo billed annually", visibility: "Visibility and broader SEO stack", citation: "Yes", content: "Strong SEO and AI content suite", sentiment: "Growth and above", geography: "Broader coverage on higher tiers", postAction: "Advanced Action Center on Enterprise", bestSuited: "Teams combining SEO, GEO and content" },
+      { platform: "Rankshift", startingPrice: "$82/mo billed annually", visibility: "Strong, highly configurable", citation: "Strong", content: "Recommendations, briefs and AI Writer", sentiment: "Yes", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring tracking", bestSuited: "SEO teams and agencies" },
+      { platform: "Peec AI", startingPrice: "$80/mo billed annually", visibility: "Strong visibility, SOV and competitive analytics", citation: "Strong", content: "Actions and optimization opportunities rather than a full writing suite", sentiment: "Strong Brand Perception and sentiment", geography: "1 country on Starter, 3 on Pro and Advanced, unlimited on Enterprise; Local GEO available", postAction: "Actions and visibility impact and lift analysis", bestSuited: "Brand, SEO and analytics teams" },
+      { platform: "Semrush", startingPrice: "$99/mo per domain (AI Visibility); $165/mo billed annually for SEO + AI", visibility: "Strong AI visibility, competitor and prompt intelligence", citation: "Strong, alongside broader backlink and source intelligence", content: "Connects AI visibility with Semrush SEO and content optimization tools", sentiment: "Brand sentiment and competitive perception", geography: "Model and country-level visibility analysis", postAction: "AI visibility opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams wanting AI and traditional search intelligence" },
+      { platform: "SE Ranking", startingPrice: "$103.20/mo billed annually (Core, includes AI visibility tracking); SE Visible standalone from $71/mo", visibility: "Visibility, position, competitors and multi-engine analysis", citation: "Sources and citation analysis", content: "Connects AI-search insights with broader SEO and content optimization workflows", sentiment: "Sentiment, competitor comparison and answer review", geography: "Multi-country and multi-language monitoring", postAction: "AI-search analysis connected with broader SEO execution and recurring tracking", bestSuited: "SEO teams and agencies managing traditional and AI search together" },
+      { platform: "Writesonic", startingPrice: "$79/mo billed annually", visibility: "Visibility and broader SEO stack", citation: "Yes", content: "SEO technical audits and Action Center on every plan; AI Article Writer sold as a separate product", sentiment: "Sentiment overview and themes on every plan; by competitor and platform on Enterprise", geography: "1 country on Essentials, 3 on Pro, unlimited on Scale", postAction: "Action Center on every plan, scaling up to every ranked action on Enterprise", bestSuited: "Teams combining SEO, GEO and content" },
     ],
-    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual or quarterly billing depending on the provider. Semrush and SE Ranking also offer higher-tier plans that combine traditional SEO with AI visibility.",
+    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual, quarterly or monthly billing depending on the provider. Semrush and SE Ranking also offer higher-tier plans that combine traditional SEO with AI visibility. Rankshift's Starter plan does not include crawler analytics, Looker Studio integration or MCP and API access, which start on its Professional plan at $189/mo billed annually. GeoRankers Launch ($41/mo billed quarterly) includes 1 seat, 5 competitors, 450+ AI answers analyzed and weekly scheduled runs, with on-demand runs available. Grow ($129/mo billed quarterly) includes 3 seats, 10 competitors and 1,100+ answers. GeoRankers tracks ChatGPT, Google AI Search (AI Overviews and AI Mode) and Perplexity.",
 
     howToRead: [
-      "If daily monitoring and citation intelligence are the priority, Otterly remains a strong option. If you want to understand where competitors are being preferred, what needs to change and whether the relevant signal improves after you act, GeoRankers takes a more closed-loop approach.",
+      "If daily monitoring and citation intelligence are the priority, Otterly remains a strong option. If you want to understand where competitors are being preferred, what needs to change and whether the relevant signal improves after you act, GeoRankers is built around a loop from diagnosis to action to tracking.",
       "Rankshift stands out for tracking flexibility and built-in content generation, while Peec AI is particularly strong around Brand Perception, source intelligence and optimization Actions.",
       "Semrush makes more sense when AI visibility needs to become part of a much broader SEO, competitive intelligence and content stack. SE Ranking offers a similar consolidation advantage, particularly for SEO teams and agencies that want dedicated AI visibility analysis alongside established rank tracking, auditing and client workflows.",
       "Writesonic is another broad-suite option, but places greater emphasis on AI content creation and integrated execution.",
@@ -290,7 +308,7 @@ export const alternativesEntries: AlternativeEntry[] = [
     whichIsRight: {
       intro: "There is no single best replacement for Otterly because these platforms solve different versions of the AI visibility problem.",
       picks: [
-        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants buyer-intent analysis, competitor diagnosis, recommendation context and explicit tracking of what happens after you act." },
+        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants buyer-intent analysis, competitor diagnosis, recommendation context, a built-in workspace to act on fixes and explicit tracking of what happens after you act." },
         { name: "Rankshift", reason: "Broad model coverage, highly configurable tracking, crawler analytics and unlimited multi-project usage are priorities." },
         { name: "Peec AI", reason: "Brand Perception, source intelligence and action-oriented AI-search analytics are central to your workflow." },
         { name: "Semrush", reason: "You want AI visibility integrated into a mature SEO, competitive research and content ecosystem." },
@@ -321,7 +339,7 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         question: "Should I replace Otterly if I already use it?",
-        answer: "Not necessarily. If Otterly already gives you the monitoring, citation intelligence, content auditing and reporting your team needs, switching platforms may add little value. Consider an alternative when your requirements have changed, for example you need deeper buyer-intent analysis, more flexible prompt scheduling, enterprise prompt data, built-in content execution, AI-agent optimization or a more explicit way to follow specific issues after acting on recommendations.",
+        answer: "Not necessarily. If Otterly already gives you the monitoring, citation intelligence, content auditing and reporting your team needs, switching platforms may add little value. Consider an alternative when your requirements have changed, for example you need deeper buyer-intent analysis, more flexible prompt scheduling, enterprise prompt data, built-in content execution, AI-agent optimization or dedicated tracking of specific issues after acting on recommendations.",
       },
     ],
   },
@@ -329,11 +347,16 @@ export const alternativesEntries: AlternativeEntry[] = [
     slug: "peec-ai",
     competitorName: "Peec AI",
     website: "https://peec.ai/",
-    pageTitle: "Best Peec AI Alternatives",
+    pageTitle: "6 Best Peec AI Alternatives for 2027",
+    metaTitle: "6 Best Peec AI Alternatives for 2027 (Compared)",
+    metaDescription:
+      "Compare 6 Peec AI alternatives by pricing, AI engine coverage, monitoring frequency and optimization features. Find the right AI visibility tool for your team.",
     tagline: "Compare 6 AI visibility platforms",
     summary:
-      "Compare GeoRankers, Rankshift, Otterly.AI, Profound, Semrush and Ahrefs as alternatives to Peec AI, with pricing and feature breakdowns for each.",
+      "Compare GeoRankers, Rankshift, Otterly.AI, Profound, Semrush and Ahrefs as Peec AI alternatives across pricing, AI engine coverage, monitoring and optimization capabilities.",
     publishedDate: "2026-09-08",
+    modifiedDate: "2026-12-24",
+    pricingCheckedDate: "2026-12-24",
     highlights: ["Recommendation context on competitor wins", "B2B decision-journey workflow", "Signal Tracker verifies post-action improvement"],
 
     overview: [
@@ -345,7 +368,7 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     atAGlance: [
-      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Buyer-intent diagnosis, analytics-grounded prioritization and post-action tracking" },
+      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Buyer-intent diagnosis, analytics-grounded prioritization, a workspace to act on fixes and post-action tracking" },
       { platform: "Rankshift", bestFor: "SEO teams and agencies", standout: "Highly configurable monitoring and broad AI-engine coverage" },
       { platform: "Otterly.AI", bestFor: "Marketing, SEO and agency teams", standout: "Daily monitoring, citation intelligence and content auditing" },
       { platform: "Profound", bestFor: "Larger and enterprise teams", standout: "Real-world prompt intelligence and advanced AEO infrastructure" },
@@ -384,6 +407,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Its prompt workflow is structured around buyer intent. This helps teams identify which stages and types of buyer questions competitors are winning and where their own brand is being overlooked or positioned less favorably.",
           "GeoRankers also looks beyond simple mentions by analyzing recommendation context, whether the brand merely appears in an answer or is actually being positioned as a relevant or preferred option.",
           "Recommendations are grounded in the underlying analytics and prioritized using impact and effort, helping teams focus on changes that are more likely to matter rather than working through a generic optimization checklist.",
+          "A built-in workspace helps teams carry those actions out, from content to outreach.",
           "Teams can inspect the raw AI responses behind those findings, while Signal Tracker lets them continue monitoring the relevant issue or success signal after action is taken.",
           "Country-grounded runs, Trends across time, Previous Analytics, scheduled analyses and on-demand trigger runs provide additional ways to understand how visibility changes across models, markets and reporting periods.",
         ],
@@ -396,8 +420,8 @@ export const alternativesEntries: AlternativeEntry[] = [
         keyPoints: ["Highly configurable prompt and model tracking", "Unlimited projects and users", "Crawler analytics plus built-in content creation"],
         body: [
           "Rankshift's major strength is flexibility.",
-          "Teams can control which prompts they track, which models they use and how frequently different prompt sets are monitored. It combines that flexibility with Share of Voice, citations, sentiment, competitor benchmarking, an Action Center, crawler analytics, Content Opportunities, content briefs and a built-in AI Content Writer.",
-          "Self-serve plans also include unlimited projects and users, making Rankshift particularly attractive for agencies and teams managing multiple brands.",
+          "Teams can control which prompts they track, which models they use and how frequently different prompt sets are monitored. It combines that flexibility with Share of Voice, citations, sentiment, competitor benchmarking, an Action Center, recommendations, content briefs and a built-in AI Content Writer.",
+          "Self-serve plans also include unlimited projects and users, making Rankshift particularly attractive for agencies and teams managing multiple brands. Crawler analytics, Looker Studio integration and MCP and API access start on its Professional plan, not on Starter.",
           "Compared with Peec's emphasis on perception and source intelligence, Rankshift is worth considering when configuration flexibility, broad engine coverage, crawler analytics and built-in content generation matter more.",
         ],
       },
@@ -411,7 +435,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Otterly.AI provides a relatively focused workflow for monitoring how a brand appears across AI search.",
           "It tracks visibility, competitors, citations and sentiment while also providing prompt research, GEO audits, content recommendations, multi-country tracking and agency workspaces.",
           "Its citation analysis is particularly useful for understanding which domains and individual URLs are being referenced in AI answers and where content or citation opportunities may exist.",
-          "Compared with Peec's broader Brand Perception and source-intelligence environment, Otterly can appeal to teams that want a more direct workflow around daily monitoring, citations, technical GEO auditing and reporting.",
+          "Compared with Peec's broader Brand Perception and source-intelligence environment, Otterly can appeal to teams that want a more direct workflow around daily monitoring, citations, technical GEO auditing and reporting. Its Lite plan covers 20 prompts, 1 workspace and 3 of its 12 AI engines, with API, MCP and Agent Analytics starting on the Standard plan.",
         ],
       },
       {
@@ -438,7 +462,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Semrush combines dedicated AI visibility capabilities with its established SEO, competitive research, backlink and content ecosystem.",
           "Its AI Visibility tools help teams monitor brand mentions, recommendations, competitors, citations and sentiment across major AI platforms. Prompt Research and competitive analysis add another layer by showing which topics and queries create visibility opportunities and where competitors are gaining stronger representation.",
           "The main difference from Peec is breadth. Peec goes deeper into Brand Perception, source classification and AI-search-specific analytics, while Semrush can connect AI visibility with keyword research, rankings, backlinks, site auditing, competitor research and broader search performance.",
-          "Semrush can also be purchased specifically for AI visibility, while Semrush One combines its traditional SEO and AI-search capabilities into a single package.",
+          "Semrush can also be purchased specifically for AI visibility, while its SEO + AI Search plans (Starter, Pro+ and Advanced) combine traditional SEO and AI-search capabilities in a single subscription.",
           "Consider Semrush if your priority is bringing SEO and AI visibility into one broader search intelligence workflow rather than operating AI-search analytics as a separate discipline.",
         ],
       },
@@ -450,7 +474,7 @@ export const alternativesEntries: AlternativeEntry[] = [
         keyPoints: ["Large AI visibility prompt database", "Strong search-demand and backlink intelligence", "AI visibility connected with broader web and SEO data"],
         body: [
           "Ahrefs approaches AI visibility through Brand Radar.",
-          "Rather than limiting analysis to only a small set of manually entered prompts, Brand Radar lets teams research how brands appear across a very large database of AI prompts and responses while also supporting custom prompt tracking.",
+          "Rather than limiting analysis to only a small set of manually entered prompts, Brand Radar lets teams research how brands appear across a very large database of AI prompts and responses while also supporting custom prompt tracking. Brand Radar AI is a separate add-on that starts at $199 per month, while the $129 Lite plan includes a small allowance of tracked AI prompts (5 prompts and 150 checks a month).",
           "Teams can measure mentions, citations, impressions and AI Share of Voice, compare competitors and inspect the pages and domains that influence AI visibility.",
           "Ahrefs also connects that AI-search view with its broader strengths in search demand, backlinks, competitor research and web visibility. This makes it useful for teams that want to investigate not only where a brand appears in AI answers, but also the wider search and web signals surrounding that visibility.",
           "Compared with Peec's deeper emphasis on Brand Perception, Actions and structured source analysis, Ahrefs is particularly compelling when large-scale discovery, search-demand intelligence and established SEO data are more important.",
@@ -459,18 +483,18 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     pricingTable: [
-      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent and competitor diagnosis", citation: "Citations plus raw underlying AI responses", content: "Content opportunities, outlines and Content Optimizer", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded analyses and Trends", postAction: "Impact and effort prioritized recommendations plus Signal Tracker", bestSuited: "B2B SaaS and growth teams" },
-      { platform: "Peec AI", startingPrice: "$80/mo billed annually", visibility: "Strong visibility, SOV, competitor and Brand Perception analytics", citation: "Strong source classification and citation intelligence", content: "Actions and optimization opportunities", sentiment: "Strong Brand Perception and sentiment", geography: "Multi-country on Advanced; Local GEO available", postAction: "Actions and visibility impact and lift analysis", bestSuited: "Brand, SEO and analytics teams" },
-      { platform: "Rankshift", startingPrice: "€69/mo billed annually", visibility: "Strong and highly configurable", citation: "Strong", content: "Opportunities, briefs and AI Writer", sentiment: "Yes", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring tracking", bestSuited: "SEO teams and agencies" },
+      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent and competitor diagnosis", citation: "Citations plus raw underlying AI responses", content: "Content opportunities, outlines, Content Optimizer and a built-in workspace for acting on fixes", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded analyses and Trends", postAction: "Impact and effort prioritized recommendations plus Signal Tracker", bestSuited: "B2B SaaS and growth teams" },
+      { platform: "Peec AI", startingPrice: "$80/mo billed annually", visibility: "Strong visibility, SOV, competitor and Brand Perception analytics", citation: "Strong source classification and citation intelligence", content: "Actions and optimization opportunities", sentiment: "Strong Brand Perception and sentiment", geography: "1 country on Starter, 3 on Pro and Advanced, unlimited on Enterprise; Local GEO available", postAction: "Actions and visibility impact and lift analysis", bestSuited: "Brand, SEO and analytics teams" },
+      { platform: "Rankshift", startingPrice: "$82/mo billed annually", visibility: "Strong and highly configurable", citation: "Strong", content: "Recommendations, briefs and AI Writer", sentiment: "Yes", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring tracking", bestSuited: "SEO teams and agencies" },
       { platform: "Otterly.AI", startingPrice: "$29/mo", visibility: "Strong visibility and competitor monitoring", citation: "Strong domain and URL-level analysis", content: "GEO audits and content recommendations", sentiment: "Yes", geography: "Broad multi-country tracking", postAction: "Recommendations and historical monitoring", bestSuited: "Marketing, SEO and agency teams" },
-      { platform: "Profound", startingPrice: "$99/mo billed annually", visibility: "Advanced visibility and competitive intelligence", citation: "Strong", content: "Pages and Agents", sentiment: "Yes", geography: "Broad global coverage", postAction: "Advanced Pages and Agent workflows", bestSuited: "Larger and enterprise teams" },
-      { platform: "Semrush", startingPrice: "$99/mo billed annually for standalone AI Visibility; $199/mo for SEO + AI", visibility: "Strong AI visibility, prompt and competitor intelligence", citation: "Strong citations plus broader backlink intelligence", content: "Connected with Semrush SEO, auditing and content optimization workflows", sentiment: "AI brand sentiment and competitor analysis", geography: "Country and model-level analysis", postAction: "AI visibility opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams combining traditional and AI search" },
-      { platform: "Ahrefs", startingPrice: "$129/mo", visibility: "Large-scale mentions, impressions, AI SOV and competitor analysis", citation: "Strong citation, page, domain and backlink intelligence", content: "Primarily research and opportunity discovery rather than built-in AI content production", sentiment: "Brand and competitor visibility analysis with AI-response inspection", geography: "Broad location-based AI visibility dataset and custom prompt tracking", postAction: "Discovery and opportunity analysis supported by SEO, backlink and content research", bestSuited: "SEO teams wanting large-scale AI visibility and search intelligence" },
+      { platform: "Profound", startingPrice: "Custom, sales-led (self-serve plans retired September 2026)", visibility: "Advanced visibility and competitive intelligence", citation: "Strong", content: "Pages and Agents", sentiment: "Yes", geography: "Broad global coverage", postAction: "Advanced Pages and Agent workflows", bestSuited: "Larger and enterprise teams" },
+      { platform: "Semrush", startingPrice: "$99/mo per domain (AI Visibility); $165/mo billed annually for SEO + AI", visibility: "Strong AI visibility, prompt and competitor intelligence", citation: "Strong citations plus broader backlink intelligence", content: "Connected with Semrush SEO, auditing and content optimization workflows", sentiment: "AI brand sentiment and competitor analysis", geography: "Country and model-level analysis", postAction: "AI visibility opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams combining traditional and AI search" },
+      { platform: "Ahrefs", startingPrice: "$129/mo (Brand Radar AI add-on from $199/mo)", visibility: "Large-scale mentions, impressions, AI SOV and competitor analysis through Brand Radar", citation: "Strong citation, page, domain and backlink intelligence", content: "Research and opportunity discovery, with AI content tools in the optional Content Kit add-on from $99/mo", sentiment: "Brand and competitor visibility analysis with AI-response inspection", geography: "Broad location-based AI visibility dataset and custom prompt tracking", postAction: "Discovery and opportunity analysis supported by SEO, backlink and content research", bestSuited: "SEO teams wanting large-scale AI visibility and search intelligence" },
     ],
-    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual or quarterly billing depending on the provider.",
+    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual or quarterly billing depending on the provider. Rankshift's Starter plan does not include crawler analytics, Looker Studio integration or MCP and API access, which start on its Professional plan at $189/mo billed annually. GeoRankers Launch ($41/mo billed quarterly) includes 1 seat, 5 competitors, 450+ AI answers analyzed and weekly scheduled runs, with on-demand runs available. Grow ($129/mo billed quarterly) includes 3 seats, 10 competitors and 1,100+ answers. GeoRankers tracks ChatGPT, Google AI Search (AI Overviews and AI Mode) and Perplexity.",
 
     howToRead: [
-      "Peec remains particularly strong when Brand Perception, source intelligence, prompt segmentation and action-oriented analytics are the core requirements. GeoRankers takes a more B2B decision-oriented approach: understand visibility by model and buyer intent, identify where competitors are being recommended instead, prioritize analytics-grounded actions by impact and effort, inspect the underlying AI responses and monitor the relevant signals afterward.",
+      "Peec remains particularly strong when Brand Perception, source intelligence, prompt segmentation and action-oriented analytics are the core requirements. GeoRankers takes a more B2B decision-oriented approach: understand visibility by model and buyer intent, identify where competitors are being recommended instead, prioritize analytics-grounded actions by impact and effort, carry them out in a built-in workspace, inspect the underlying AI responses and monitor the relevant signals afterward.",
       "Otterly is attractive for teams that want a relatively focused daily monitoring and citation-audit workflow, while Rankshift prioritizes configuration flexibility, broad model coverage and built-in content execution.",
       "Profound differentiates through real-world prompt intelligence and enterprise-scale infrastructure.",
       "Semrush becomes more compelling when AI visibility needs to connect directly with traditional SEO, competitor research, backlinks and site optimization. Ahrefs takes another approach, using large-scale AI visibility data alongside established search-demand, backlink and web intelligence to help teams discover where brands appear and which wider signals may be influencing that visibility.",
@@ -478,7 +502,7 @@ export const alternativesEntries: AlternativeEntry[] = [
 
     whichIsRight: {
       picks: [
-        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, recommendation context, analytics-grounded prioritization and post-action signal tracking." },
+        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, recommendation context, analytics-grounded prioritization, a built-in workspace to act on fixes and post-action signal tracking." },
         { name: "Rankshift", reason: "Configurable prompts, broad AI-engine coverage, crawler analytics and multi-project flexibility matter most." },
         { name: "Otterly.AI", reason: "Daily monitoring, citation intelligence and content auditing are your main requirements." },
         { name: "Profound", reason: "You need real-world prompt-demand intelligence, sophisticated crawler analytics and enterprise AEO workflows." },
@@ -501,7 +525,7 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         question: "What is the difference between GeoRankers and Peec AI?",
-        answer: "The biggest difference is the workflow emphasis. Peec provides a broad analytics environment for understanding visibility, brand perception, sources and optimization opportunities. GeoRankers is structured more directly around the B2B decision journey: identify where visibility is weak by model and buyer intent, understand where competitors are being preferred, prioritize the most important actions and track whether the relevant signals improve afterward.",
+        answer: "The biggest difference is the workflow emphasis. Peec provides a broad analytics environment for understanding visibility, brand perception, sources and optimization opportunities. GeoRankers is structured more directly around the B2B decision journey: identify where visibility is weak by model and buyer intent, understand where competitors are being preferred, prioritize the most important actions, work through them in a built-in workspace and track whether the relevant signals improve afterward.",
       },
       {
         question: "Which Peec AI alternative is best for B2B SaaS?",
@@ -509,7 +533,7 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         question: "Which Peec AI alternative is best for agencies?",
-        answer: "Rankshift is particularly attractive for agencies because of its unlimited projects and users, while Otterly provides strong agency workspace and reporting capabilities. Semrush and Ahrefs can also make sense for agencies whose client work extends beyond AI visibility into traditional SEO, competitor research, backlinks and broader organic-search strategy. Peec itself supports multiple projects and unlimited users across its standard plans, so agencies should mainly consider an alternative when they need a substantially different workflow rather than simply more users.",
+        answer: "Rankshift is particularly attractive for agencies because of its unlimited projects and users, while Otterly provides strong agency workspace and reporting capabilities. Semrush and Ahrefs can also make sense for agencies whose client work extends beyond AI visibility into traditional SEO, competitor research, backlinks and broader organic-search strategy. Peec itself includes unlimited users on every plan and supports multiple projects from its Pro plan, so agencies should mainly consider an alternative when they need a substantially different workflow rather than simply more users.",
       },
       {
         question: "Should I replace Peec AI if I already use it?",
@@ -521,12 +545,17 @@ export const alternativesEntries: AlternativeEntry[] = [
     slug: "rankshift",
     competitorName: "Rankshift",
     website: "https://www.rankshift.ai/",
-    pageTitle: "Best Rankshift Alternatives",
+    pageTitle: "6 Best Rankshift Alternatives for 2027",
+    metaTitle: "6 Best Rankshift Alternatives for 2027 (Compared)",
+    metaDescription:
+      "Compare 6 Rankshift alternatives by pricing, AI engine coverage, monitoring frequency and optimization features. Find the right AI visibility tool for your team.",
     tagline: "Compare 6 AI visibility platforms",
     summary:
-      "Compare GeoRankers, Otterly.AI, Peec AI, Semrush, Ahrefs and Writesonic as alternatives to Rankshift, with pricing and feature breakdowns for each.",
+      "Compare GeoRankers, Otterly.AI, Peec AI, Semrush, Ahrefs and Writesonic as Rankshift alternatives across pricing, AI engine coverage, monitoring and optimization capabilities.",
     publishedDate: "2026-09-08",
-    highlights: ["Model-wise buyer-intent diagnosis", "Impact and effort prioritized actions", "Signal Tracker post-action verification"],
+    modifiedDate: "2026-12-24",
+    pricingCheckedDate: "2026-12-24",
+    highlights: ["Model-wise buyer-intent diagnosis", "Content and outreach workspace", "Signal Tracker post-action verification"],
 
     overview: [
       "Rankshift is a comprehensive AI search visibility and optimization platform. It combines prompt tracking, competitor analysis, citations, sentiment, crawler analytics, content briefs, AI content generation and an Action Center, with particularly strong flexibility around which prompts, models and tracking frequencies teams want to use.",
@@ -536,11 +565,11 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     atAGlance: [
-      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, prioritized actions and post-action signal tracking" },
+      { platform: "GeoRankers", bestFor: "B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, a workspace to act on fixes and post-action signal tracking" },
       { platform: "Otterly.AI", bestFor: "Marketing, SEO and agency teams", standout: "Daily monitoring, citation intelligence and content auditing" },
       { platform: "Peec AI", bestFor: "Brand, SEO and analytics teams", standout: "Brand Perception, source intelligence and action-oriented analytics" },
       { platform: "Semrush", bestFor: "SEO and marketing teams managing traditional and AI search together", standout: "AI visibility connected with a broad SEO and competitive-intelligence ecosystem" },
-      { platform: "Ahrefs", bestFor: "SEO teams wanting AI visibility alongside strong search and backlink intelligence", standout: "Large-scale AI visibility discovery combined with established SEO data" },
+      { platform: "Ahrefs", bestFor: "SEO teams wanting AI visibility alongside strong search and backlink intelligence", standout: "AI visibility tracking combined with established SEO data, plus large-scale discovery through the Brand Radar AI add-on" },
       { platform: "Writesonic", bestFor: "SEO and content teams wanting consolidation", standout: "AI visibility combined with SEO, auditing and content production" },
     ],
 
@@ -555,7 +584,8 @@ export const alternativesEntries: AlternativeEntry[] = [
         "Connecting AI visibility with broader keyword, backlink and competitive-search intelligence",
         "Exploring brand visibility across large AI-response datasets beyond only the prompts you actively track",
         "Traditional SEO, GEO and content production inside one stack",
-        "A more explicit way to keep monitoring the specific issue behind an action after it is implemented",
+        "Keeping the specific issue behind an action under watch after it is implemented",
+        "One workflow that carries you from tracking to action to monitoring",
       ],
       closing: "The best Rankshift alternative therefore depends less on matching its feature list and more on which part of the AI search workflow matters most to your team.",
     },
@@ -566,15 +596,16 @@ export const alternativesEntries: AlternativeEntry[] = [
         bestFor: "B2B SaaS teams that want to understand where AI visibility is being won or lost, prioritize what to fix and measure whether those actions work",
         featured: true,
         screenshot: { src: "/alternatives/georankers.png", width: 1870, height: 643, alt: "GeoRankers dashboard" },
-        keyPoints: ["Model-wise buyer-intent competitive diagnosis", "Analytics-grounded recommendations prioritized by impact and effort", "Raw AI responses and Signal Tracker for post-action verification"],
+        keyPoints: ["Model-wise buyer-intent competitive diagnosis", "Built-in workspace to carry out fixes", "Signal Tracker for post-action verification"],
         body: [
-          "GeoRankers is built around the decisions B2B SaaS teams need to make after measuring AI visibility.",
+          "GeoRankers is built around the full workflow B2B SaaS teams need after measuring AI visibility: track where you stand, act on what matters, then monitor whether it worked.",
           "Rather than relying only on an aggregate visibility view, GeoRankers breaks performance down model by model, helping teams see where their brand is strong or weak across different AI platforms. It combines this with buyer-intent prompt analysis to show which types of questions competitors are winning and where they are becoming the preferred recommendation.",
           "GeoRankers also distinguishes between simply being mentioned and the context in which a brand is actually recommended, giving teams a clearer view of competitive position across the buyer journey.",
           "Recommendations are grounded in the underlying analytics rather than generated as a generic checklist. Each action is prioritized using expected impact and effort, helping teams decide what is worth addressing first.",
-          "Once an action is taken, Signal Tracker can continue monitoring the relevant issue or success signal across future runs. Teams can also inspect the raw AI responses behind the analytics, providing a transparent way to verify what the models actually said.",
+          "A built-in workspace helps teams carry those actions out, from content to outreach, without moving the work into separate tools.",
+          "Once an action is taken, Signal Tracker can continue monitoring the relevant issue or success signal across future runs, so the work you ship is tracked through to its result. Teams can also inspect the raw AI responses behind the analytics, providing a transparent way to verify what the models actually said.",
           "Country-grounded analysis, Trends across time, Previous Analytics, scheduled runs and on-demand runs add further context for teams that want to understand how visibility changes across markets, models and reporting periods.",
-          "GeoRankers is particularly useful if your question is not only \"How visible are we?\" but \"Which models and buyer questions are we losing, why are competitors being preferred, what should we fix first and did it improve after we acted?\"",
+          "GeoRankers is particularly useful if your question is not only \"How visible are we?\" but \"Which models and buyer questions are we losing, why are competitors being preferred, what should we fix first, how do we get it done and did it improve after we acted?\"",
         ],
       },
       {
@@ -586,7 +617,7 @@ export const alternativesEntries: AlternativeEntry[] = [
         body: [
           "Otterly.AI combines daily AI visibility monitoring with prompt research, competitor tracking, citation analysis, GEO audits, content recommendations and multi-country support.",
           "Its citation workflow is particularly strong. Otterly tracks both domains and URLs cited in AI-generated answers and connects those findings with crawlability checks, content audits and GEO recommendations. Its core commercial plans also include unlimited team members, while higher tiers add API, MCP, Agent Analytics and Looker Studio functionality.",
-          "Compared with Rankshift's credit-based approach and highly configurable prompt scheduling, Otterly provides a more standardized daily-monitoring workflow.",
+          "Compared with Rankshift's highly configurable prompt scheduling, Otterly provides a more standardized daily-monitoring workflow. Its Lite plan covers 20 prompts, 1 workspace and 3 of its 12 AI engines, with API, MCP and Agent Analytics starting on the Standard plan.",
           "It is worth considering when daily tracking, citation analysis, content auditing and agency-friendly workspaces matter more than granular control over how credits are distributed across models and prompt frequencies.",
         ],
       },
@@ -629,7 +660,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Teams can analyze where brands appear across AI responses, compare competitors, inspect citations and identify the pages and domains associated with AI visibility. Its broader platform also provides deep keyword, backlink, competitor and web-performance intelligence.",
           "This creates a different workflow from Rankshift.",
           "Rankshift emphasizes configurable tracked prompts, flexible model selection, recurring monitoring, crawler analytics and built-in execution tools. Ahrefs is particularly strong when teams want to combine AI visibility discovery with large-scale search and backlink research.",
-          "Its Lite plan starts at $129 per month and already includes tracked AI prompts alongside the wider Ahrefs SEO platform.",
+          "Its Lite plan starts at $129 per month and includes a small allowance of tracked AI prompts (5 prompts and 150 checks a month) alongside the wider Ahrefs SEO platform. Large-scale AI visibility discovery through Brand Radar AI is a separate add-on that starts at $199 per month.",
           "Consider Ahrefs if AI visibility needs to sit alongside established keyword, backlink and competitive-search research rather than inside a specialized GEO execution workflow.",
         ],
       },
@@ -638,29 +669,29 @@ export const alternativesEntries: AlternativeEntry[] = [
         bestFor: "Teams that want AI visibility inside a broader SEO and content-production platform",
         website: "https://www.writesonic.com/",
         screenshot: { src: "/alternatives/writesonic.png", width: 1105, height: 631, alt: "Writesonic dashboard" },
-        keyPoints: ["Traditional SEO plus GEO in one platform", "Built-in auditing and AI content production", "Broader AI search workflows on higher tiers"],
+        keyPoints: ["Traditional SEO plus GEO in one platform", "Built-in auditing plus a separate AI Article Writer", "Broader AI search workflows on higher tiers"],
         body: [
-          "Writesonic combines AI visibility with traditional SEO, technical auditing and content generation.",
-          "Its Starter plan tracks 50 prompts daily across ChatGPT, Gemini and Google AI Overviews while also including AI content and site-audit capabilities. Higher tiers increase prompt volume and add capabilities such as sentiment analysis, while Enterprise expands to ten AI platforms, advanced integrations and the full Action Center.",
+          "Writesonic combines AI visibility with traditional SEO and technical auditing, and also sells a separate AI Article Writer for content generation.",
+          "Its Essentials plan tracks 50 prompts daily across any three AI platforms you choose and includes sentiment, citations, Share of Voice, AI bot analytics, an Action Center with your top 10 ranked fixes and SEO technical audits. Higher tiers increase prompt volume, projects and countries, Scale adds shopping, ads, fact-check and social tracking, and Enterprise expands to all 13 AI platforms (Claude as an add-on), competitor gap analysis and every ranked action.",
           "Writesonic is therefore less of a specialist AI visibility platform and more of a consolidated search and content stack.",
-          "For teams already looking to combine traditional SEO, AI search monitoring, site auditing and large-scale AI content creation, that breadth can reduce the need for separate tools.",
+          "For teams already looking to combine traditional SEO, AI search monitoring, site auditing and AI content creation, buying from one vendor can reduce the need for separate tools.",
         ],
       },
     ],
 
     pricingTable: [
-      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention % and buyer-intent and competitor diagnosis", citation: "Yes, with access to underlying AI responses", content: "Content opportunities, outlines and Content Optimizer", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded runs and cross-country Trends", postAction: "Analytics-grounded recommendations prioritized by impact and effort, plus Signal Tracker", bestSuited: "B2B SaaS teams wanting guided AI visibility diagnosis and improvement" },
-      { platform: "Rankshift", startingPrice: "€69/mo billed annually", visibility: "Strong Share of Voice and flexible competitor tracking", citation: "Strong", content: "Content Opportunities, briefs and built-in AI Writer", sentiment: "Sentiment analysis and competitor comparison", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring and historical tracking", bestSuited: "SEO teams, agencies and flexible multi-project tracking" },
-      { platform: "Otterly.AI", startingPrice: "$29/mo", visibility: "Strong visibility and competitor monitoring", citation: "Strong domain and URL-level analysis", content: "GEO audits, content briefs and recommendations", sentiment: "Brand sentiment", geography: "50+ countries on current plans", postAction: "Recommendations and historical monitoring", bestSuited: "Marketing, SEO and agency teams" },
+      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention % and buyer-intent and competitor diagnosis", citation: "Yes, with access to underlying AI responses", content: "Content opportunities, outlines, Content Optimizer and a built-in workspace for acting on fixes", sentiment: "Brand and competitor sentiment, negative framing and Trends", geography: "Country-grounded runs and cross-country Trends", postAction: "Analytics-grounded recommendations prioritized by impact and effort, executed in the workspace and tracked with Signal Tracker", bestSuited: "B2B SaaS teams wanting a guided path from AI visibility tracking to action and monitoring" },
+      { platform: "Rankshift", startingPrice: "$82/mo billed annually", visibility: "Strong Share of Voice and flexible competitor tracking", citation: "Strong", content: "Recommendations, content briefs and built-in AI Writer", sentiment: "Sentiment analysis and competitor comparison", geography: "Flexible multi-market tracking", postAction: "Action Center and recurring and historical tracking", bestSuited: "SEO teams, agencies and flexible multi-project tracking" },
+      { platform: "Otterly.AI", startingPrice: "$29/mo", visibility: "Strong visibility and competitor monitoring", citation: "Strong domain and URL-level analysis", content: "GEO audits, content briefs and recommendations", sentiment: "Brand sentiment", geography: "Unlimited countries and languages on every plan", postAction: "Recommendations and historical monitoring", bestSuited: "Marketing, SEO and agency teams" },
       { platform: "Peec AI", startingPrice: "$80/mo billed annually", visibility: "Strong visibility, SOV and Brand Perception", citation: "Strong", content: "Actions and optimization opportunities", sentiment: "Strong Brand Perception and sentiment", geography: "Multi-country support; Local GEO", postAction: "Actions and visibility impact and lift analysis", bestSuited: "Brand, SEO and analytics teams" },
-      { platform: "Semrush", startingPrice: "$199/mo for SEO + AI", visibility: "Strong AI visibility, prompt and competitor intelligence", citation: "Strong, with broader backlink and search intelligence", content: "Connected with Semrush SEO, auditing and content-optimization workflows", sentiment: "Brand sentiment and competitive analysis", geography: "Country and model-level AI analysis", postAction: "AI opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams combining traditional and AI search" },
-      { platform: "Ahrefs", startingPrice: "$129/mo", visibility: "AI visibility, competitor and large-scale brand discovery", citation: "Strong citation, domain, page and backlink intelligence", content: "Primarily research and opportunity discovery rather than built-in AI writing", sentiment: "Brand and competitor analysis with underlying AI-response inspection", geography: "Multi-market AI visibility and tracked prompts", postAction: "Opportunity discovery supported by keyword, backlink and content research", bestSuited: "SEO teams wanting AI visibility alongside search and backlink intelligence" },
-      { platform: "Writesonic", startingPrice: "$79/mo billed annually", visibility: "AI visibility within broader SEO tooling", citation: "Yes", content: "Strong SEO and AI content-production suite", sentiment: "Sentiment on Growth and above", geography: "Broader market coverage on higher tiers", postAction: "Action Center on higher tiers", bestSuited: "Teams combining SEO, GEO and content" },
+      { platform: "Semrush", startingPrice: "$99/mo per domain (AI Visibility); $165/mo billed annually for SEO + AI", visibility: "Strong AI visibility, prompt and competitor intelligence", citation: "Strong, with broader backlink and search intelligence", content: "Connected with Semrush SEO, auditing and content-optimization workflows", sentiment: "Brand sentiment and competitive analysis", geography: "Country and model-level AI analysis", postAction: "AI opportunities connected with broader SEO optimization workflows", bestSuited: "SEO and marketing teams combining traditional and AI search" },
+      { platform: "Ahrefs", startingPrice: "$129/mo (Brand Radar AI add-on from $199/mo)", visibility: "Tracked AI prompts and competitors on Lite; large-scale brand discovery through the Brand Radar AI add-on", citation: "Strong citation, domain, page and backlink intelligence", content: "Research and opportunity discovery, with AI content tools (AI Content Helper and Grader) in the optional Content Kit add-on from $99/mo", sentiment: "Brand and competitor analysis with underlying AI-response inspection", geography: "Prompt tracking with location tags", postAction: "Opportunity discovery supported by keyword, backlink and content research", bestSuited: "SEO teams wanting AI visibility alongside search and backlink intelligence" },
+      { platform: "Writesonic", startingPrice: "$79/mo billed annually", visibility: "AI visibility within broader SEO tooling", citation: "Yes", content: "SEO technical audits and Action Center on every plan; AI Article Writer sold as a separate product", sentiment: "Sentiment overview and themes on every plan; by competitor and platform on Enterprise", geography: "1 country on Essentials, 3 on Pro, unlimited on Scale", postAction: "Action Center on every plan, from the top 10 ranked fixes on Essentials to every action on Enterprise", bestSuited: "Teams combining SEO, GEO and content" },
     ],
-    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual or quarterly billing depending on the provider.",
+    pricingNote: "Starting prices refer to the lowest current paid plan and may use annual, quarterly or monthly billing depending on the provider. Rankshift's Starter plan does not include crawler analytics, Looker Studio integration or MCP and API access, which start on its Professional plan at $189/mo billed annually. GeoRankers Launch ($41/mo billed quarterly) includes 1 seat, 5 competitors, 450+ AI answers analyzed and weekly scheduled runs, with on-demand runs available. Grow ($129/mo billed quarterly) includes 3 seats, 10 competitors and 1,100+ answers. GeoRankers tracks ChatGPT, Google AI Search (AI Overviews and AI Mode) and Perplexity.",
 
     howToRead: [
-      "Rankshift is particularly strong when teams want extensive control over prompts, models, tracking frequency and multi-project monitoring. GeoRankers takes a more guided approach: it breaks visibility down by model and buyer intent, identifies where competitors are being preferred, turns those findings into impact and effort prioritized actions and lets teams verify both the underlying AI responses and how the relevant signals change afterward.",
+      "Rankshift is particularly strong when teams want extensive control over prompts, models, tracking frequency and multi-project monitoring. GeoRankers takes a more guided approach: it breaks visibility down by model and buyer intent, identifies where competitors are being preferred, turns those findings into impact and effort prioritized actions, gives teams a workspace to carry those actions out and lets them verify both the underlying AI responses and how the relevant signals change afterward.",
       "Otterly is attractive for teams that want daily monitoring, strong citation analysis and content audits without Rankshift's more configurable setup. Peec stands out for Brand Perception, intent classification and source intelligence.",
       "Semrush is stronger when AI visibility needs to connect with a broader SEO, competitor, backlink and content ecosystem. Ahrefs is particularly relevant when large-scale AI visibility discovery needs to sit alongside strong keyword, backlink and web intelligence.",
       "Writesonic makes the most sense when AI visibility needs to sit inside a broader SEO and content-production stack.",
@@ -669,7 +700,7 @@ export const alternativesEntries: AlternativeEntry[] = [
     whichIsRight: {
       intro: "There is no single best alternative because each platform emphasizes a different part of the AI search workflow.",
       picks: [
-        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants buyer-intent competitive diagnosis, recommendation context and explicit tracking of the signals behind actions." },
+        { name: "GeoRankers", reason: "You are a B2B SaaS or growth team that wants buyer-intent competitive diagnosis, a built-in workspace to act on fixes, and explicit tracking of the signals behind actions." },
         { name: "Otterly.AI", reason: "Daily monitoring, citation intelligence, content auditing and agency-friendly workflows are the priority." },
         { name: "Peec AI", reason: "You want strong Brand Perception, intent segmentation and source intelligence alongside AI visibility analytics." },
         { name: "Semrush", reason: "You want AI visibility integrated with traditional SEO, competitor research, backlinks and broader search optimization." },
@@ -712,11 +743,16 @@ export const alternativesEntries: AlternativeEntry[] = [
     slug: "profound",
     competitorName: "Profound",
     website: "https://www.tryprofound.com/",
-    pageTitle: "Best Profound Alternatives",
+    pageTitle: "6 Best Profound Alternatives for 2027",
+    metaTitle: "6 Best Profound Alternatives for 2027 (Compared)",
+    metaDescription:
+      "Compare 6 Profound alternatives by pricing, AI engine coverage, monitoring frequency and optimization features. Find the right AI visibility tool for your team.",
     tagline: "Compare 6 AI visibility platforms",
     summary:
-      "Compare GeoRankers, Scrunch AI, AthenaHQ, Conductor, Amplitude and Evertune as alternatives to Profound, with pricing and feature breakdowns for each.",
+      "Compare GeoRankers, Scrunch AI, AthenaHQ, Conductor, Amplitude and Evertune as Profound alternatives across pricing, AI engine coverage, monitoring and optimization capabilities.",
     publishedDate: "2026-09-08",
+    modifiedDate: "2026-12-24",
+    pricingCheckedDate: "2026-12-24",
     highlights: ["Model-wise, buyer-intent visibility breakdown", "Diagnosis-to-action workflow, no enterprise complexity", "Signal Tracker without the full AEO stack"],
 
     overview: [
@@ -728,12 +764,12 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     atAGlance: [
-      { platform: "GeoRankers", bestFor: "Growing B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, prioritized actions, and post-action tracking" },
+      { platform: "GeoRankers", bestFor: "Growing B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, prioritized actions, a workspace to act on fixes, and post-action tracking" },
       { platform: "Scrunch AI", bestFor: "Enterprise brands focused on AI-agent experience", standout: "Agent Experience Platform and AI-specific content delivery" },
       { platform: "AthenaHQ", bestFor: "Marketing teams wanting agentic AEO execution", standout: "Broad-model visibility combined with optimization actions" },
       { platform: "Conductor", bestFor: "Global enterprise search teams", standout: "Enterprise AEO and SEO, technical monitoring, and governance at scale" },
       { platform: "Amplitude", bestFor: "Growth and digital teams focused on business outcomes", standout: "Connecting AI visibility with conversions, behavior, and revenue" },
-      { platform: "Evertune", bestFor: "Large brands running sophisticated GEO programs", standout: "Repeated prompt sampling, real-user research, and paid AI activation" },
+      { platform: "Evertune", bestFor: "Brands running sophisticated GEO programs", standout: "Repeated prompt sampling, real-user research, and paid AI activation" },
     ],
 
     considerations: {
@@ -766,6 +802,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Its prompt workflow is structured around buyer intent, helping teams understand which types of discovery, comparison, evaluation, and trust questions competitors are winning.",
           "GeoRankers also looks beyond simple mentions by analyzing recommendation context, whether a brand merely appears in an answer or is actually being positioned as a relevant or preferred option.",
           "Recommendations are grounded in the underlying analytics and prioritized by expected impact and effort, giving teams a clearer sense of what is worth fixing first.",
+          "A built-in workspace helps teams carry those actions out, from content to outreach, without adding enterprise infrastructure.",
           "Raw AI responses are available for verification, so teams can inspect what the models actually said rather than relying only on summarized metrics.",
           "Once an action is taken, Signal Tracker can continue monitoring the relevant issue or success signal across future runs.",
           "Country-grounded analysis, Trends across time, Previous Analytics, scheduled runs, on-demand trigger runs, Content Hub, Content Optimizer, and GEO Agent add further depth for teams that want to move systematically from measurement into action.",
@@ -782,7 +819,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Scrunch combines AI visibility monitoring with a more infrastructure-oriented approach.",
           "Its platform tracks brand presence, competitors, citations, sentiment, sources, and AI-agent traffic.",
           "The bigger distinction is its Agent Experience Platform, or AXP.",
-          "Rather than stopping at analysis and recommendations, Scrunch can deliver content specifically optimized for AI agents while keeping the normal human-facing experience unchanged.",
+          "Rather than stopping at analysis and recommendations, Scrunch can deliver content specifically optimized for AI agents through Agent Pages on its Enterprise plan, while keeping the normal human-facing experience unchanged.",
           "That creates a fundamentally different alternative to Profound.",
           "Profound is strong in prompt intelligence, crawler analytics, and automated AEO workflows. Scrunch becomes more relevant when the priority is controlling and improving the machine-facing website experience itself.",
         ],
@@ -832,31 +869,31 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         name: "Evertune",
-        bestFor: "Large brands that want statistically intensive GEO measurement combined with content and paid AI activation",
+        bestFor: "Brands that want statistically intensive GEO measurement combined with content and paid AI activation",
         website: "https://www.evertune.ai/",
         screenshot: { src: "/alternatives/evertune.png", width: 1048, height: 631, alt: "Evertune dashboard" },
         keyPoints: ["Repeated prompt sampling for greater statistical confidence", "Real-user prompt intelligence", "Organic GEO combined with paid AI activation"],
         body: [
           "Evertune takes a distinctive approach to AI-search measurement.",
-          "Rather than relying only on a single response for each prompt, its methodology emphasizes repeated sampling to account for the variability of AI-generated answers.",
-          "It also uses real-user prompt research to help brands identify which questions and topics are worth monitoring.",
+          "Rather than relying only on a single response for each prompt, its methodology emphasizes repeated sampling to account for the variability of AI-generated answers. From its Pro plan, that means 100 samples per prompt for statistical significance from day one.",
+          "Its Pro plan adds Prompt Volumes and Prompt Lab research tools to help brands identify which questions and topics are worth monitoring.",
           "Evertune then extends that intelligence beyond organic GEO into content optimization and paid activation, including opportunities around AI advertising and retargeting.",
-          "That makes it particularly relevant to larger brands that want to connect organic AI visibility, statistically rigorous measurement, content optimization, and paid AI activation within one program.",
+          "That makes it particularly relevant to brands that want to connect organic AI visibility, statistically rigorous measurement, content optimization, and paid AI activation within one program.",
           "Compared with Profound, Evertune becomes particularly interesting when measurement depth and paid activation are central to the AI-search strategy.",
         ],
       },
     ],
 
     pricingTable: [
-      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent competitor diagnosis", citation: "Recommendation context plus raw AI responses", content: "Impact and effort recommendations, Content Hub, Content Optimizer plus Signal Tracker", sentiment: "Brand and competitor sentiment, negative framing, and Trends", geography: "Country-grounded runs plus cross-country Trends", postAction: "Impact and effort prioritized recommendations plus Signal Tracker", bestSuited: "Growing B2B SaaS and growth teams" },
-      { platform: "Profound", startingPrice: "$99/mo billed annually", visibility: "Advanced visibility and competitive intelligence", citation: "Real-user prompt intelligence plus crawler and referral analytics", content: "Pages, prioritization, and autonomous workflows", sentiment: "Sentiment and competitive themes", geography: "Broad enterprise coverage", postAction: "Advanced automated workflows and optimization", bestSuited: "Advanced and enterprise AEO teams" },
-      { platform: "Scrunch AI", startingPrice: "$250/mo", visibility: "Visibility, competitors, sources, and agent analytics", citation: "AI-agent behavior and website intelligence", content: "Optimization plus AXP content delivery", sentiment: "Sentiment plus competitive context", geography: "Geographic segmentation", postAction: "Optimization plus AXP delivery", bestSuited: "Enterprise brands focused on AI-agent experience" },
-      { platform: "AthenaHQ", startingPrice: "$295/mo", visibility: "Broad multi-model AI visibility", citation: "Competitive, citation, and content-gap intelligence", content: "On-page and off-page actions plus content optimization agents", sentiment: "Brand and competitor perception", geography: "Broad model and market coverage", postAction: "Agent-assisted optimization", bestSuited: "Teams wanting broad-model AEO execution" },
-      { platform: "Conductor", startingPrice: "Custom pricing", visibility: "Enterprise AI visibility and competitor intelligence", citation: "Persona, intent, technical SEO, and content intelligence", content: "Enterprise SEO and AEO workflows and governance", sentiment: "Sentiment, intent, and competitive analysis", geography: "Enterprise multi-market coverage", postAction: "Integrated SEO and AEO execution", bestSuited: "Global enterprise SEO and AEO organizations" },
+      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent competitor diagnosis", citation: "Recommendation context plus raw AI responses", content: "Impact and effort recommendations, Content Hub, Content Optimizer, a built-in workspace for acting on fixes plus Signal Tracker", sentiment: "Brand and competitor sentiment, negative framing, and Trends", geography: "Country-grounded runs plus cross-country Trends", postAction: "Impact and effort prioritized recommendations plus Signal Tracker", bestSuited: "Growing B2B SaaS and growth teams" },
+      { platform: "Profound", startingPrice: "Custom, sales-led (self-serve plans retired September 2026)", visibility: "Advanced visibility and competitive intelligence", citation: "Real-user prompt intelligence plus crawler and referral analytics", content: "Pages, prioritization, and autonomous workflows", sentiment: "Sentiment and competitive themes", geography: "Broad enterprise coverage", postAction: "Advanced automated workflows and optimization", bestSuited: "Advanced and enterprise AEO teams" },
+      { platform: "Scrunch AI", startingPrice: "$250/mo (1 brand, 5 seats)", visibility: "Visibility, competitors, sources, and agent analytics", citation: "AI-agent behavior and website intelligence", content: "Optimization on Core; AXP content delivery on Enterprise", sentiment: "Sentiment plus competitive context", geography: "Geographic segmentation", postAction: "Optimization plus AXP delivery", bestSuited: "Enterprise brands focused on AI-agent experience" },
+      { platform: "AthenaHQ", startingPrice: "$295/mo (free tier with limited credits available)", visibility: "Visibility across 11 models", citation: "Competitive, citation, and content-gap intelligence", content: "On-page and off-page actions plus content optimization agents", sentiment: "Brand and competitor perception", geography: "Single region on Starter, multiple regions on Enterprise", postAction: "Agent-assisted optimization", bestSuited: "Teams wanting broad-model AEO execution" },
+      { platform: "Conductor", startingPrice: "Usage-based, sales-led", visibility: "Enterprise AI visibility and competitor intelligence", citation: "Persona, intent, technical SEO, and content intelligence", content: "Enterprise SEO and AEO workflows and governance", sentiment: "Sentiment, intent, and competitive analysis", geography: "Enterprise multi-market coverage", postAction: "Integrated SEO and AEO execution", bestSuited: "Global enterprise SEO and AEO organizations" },
       { platform: "Amplitude", startingPrice: "Free plan available", visibility: "AI visibility and competitive analysis", citation: "Downstream behavioral, conversion, and revenue data", content: "Recommendations connected with digital analytics", sentiment: "AI visibility, sentiment, and recommendation analysis", geography: "Current AI-search coverage is more focused than broad enterprise GEO suites", postAction: "Downstream behavior and conversion measurement", bestSuited: "Growth teams connecting AI visibility with behavioral analytics" },
-      { platform: "Evertune", startingPrice: "$800/mo", visibility: "AI brand visibility and competitive measurement", citation: "Real-user prompt intelligence plus repeated sampling", content: "Content workflows plus paid AI activation", sentiment: "Brand perception and competitive visibility", geography: "Multi-market measurement", postAction: "Organic optimization plus paid activation", bestSuited: "Mid-market and enterprise brands running advanced GEO programs" },
+      { platform: "Evertune", startingPrice: "$60/mo (ads-focused Starter); $800/mo billed annually for Pro", visibility: "AI brand visibility and competitive measurement", citation: "Real-user prompt intelligence plus repeated sampling", content: "Content workflows plus paid AI activation", sentiment: "Brand perception and competitive visibility", geography: "Multi-market measurement", postAction: "Organic optimization plus paid activation", bestSuited: "Mid-market and enterprise brands running advanced GEO programs" },
     ],
-    pricingNote: "Starting prices refer to the lowest relevant entry point and may use annual billing depending on the provider.",
+    pricingNote: "Starting prices refer to the lowest relevant entry point and may use annual billing depending on the provider. Scrunch AI's Core plan covers 1 brand and 5 seats, and its Agent Pages (AXP) are available on Enterprise only. AthenaHQ also offers a free Essential tier with limited credits. Evertune's Starter plan ($60/mo) tracks up to 5 models and focuses on ChatGPT ads, with its Ads Agent taking 10% of media spend, while Pro ($800/mo) is billed annually. GeoRankers Launch ($41/mo billed quarterly) includes 1 seat, 5 competitors, 450+ AI answers analyzed and weekly scheduled runs, with on-demand runs available. Grow ($129/mo billed quarterly) includes 3 seats, 10 competitors and 1,100+ answers. GeoRankers tracks ChatGPT, Google AI Search (AI Overviews and AI Mode) and Perplexity.",
 
     howToRead: [
       "Profound remains particularly strong when real-user prompt intelligence, crawler and referral analytics, page-level intelligence, and autonomous AEO workflows are central requirements.",
@@ -867,7 +904,7 @@ export const alternativesEntries: AlternativeEntry[] = [
 
     whichIsRight: {
       picks: [
-        { name: "GeoRankers", reason: "You are a growing B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, prioritized recommendations, raw-response verification, and post-action signal tracking without moving into a large enterprise AEO stack." },
+        { name: "GeoRankers", reason: "You are a growing B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, prioritized recommendations, a built-in workspace to act on fixes, raw-response verification, and post-action signal tracking without moving into a large enterprise AEO stack." },
         { name: "Scrunch AI", reason: "Controlling how AI agents access and consume your website is central to your strategy." },
         { name: "AthenaHQ", reason: "Broad model coverage and agent-assisted on-page and off-page execution are priorities." },
         { name: "Conductor", reason: "Your organization wants AI search integrated into an enterprise AEO, SEO, content, and website-performance platform." },
@@ -914,11 +951,16 @@ export const alternativesEntries: AlternativeEntry[] = [
     slug: "scrunch-ai",
     competitorName: "Scrunch AI",
     website: "https://scrunch.com/",
-    pageTitle: "Best Scrunch AI Alternatives",
+    pageTitle: "6 Best Scrunch AI Alternatives for 2027",
+    metaTitle: "6 Best Scrunch AI Alternatives for 2027 (Compared)",
+    metaDescription:
+      "Compare 6 Scrunch AI alternatives by pricing, AI engine coverage, monitoring frequency and optimization features. Find the right AI visibility tool for your team.",
     tagline: "Compare 6 AI visibility platforms",
     summary:
-      "Compare GeoRankers, Profound, AthenaHQ, Conductor, Bluefish AI and AirOps as alternatives to Scrunch AI, with pricing and feature breakdowns for each.",
+      "Compare GeoRankers, Profound, AthenaHQ, Conductor, Bluefish AI and AirOps as Scrunch AI alternatives across pricing, AI engine coverage, monitoring and optimization capabilities.",
     publishedDate: "2026-09-08",
+    modifiedDate: "2026-12-24",
+    pricingCheckedDate: "2026-12-24",
     highlights: ["Analytics-first alternative to agent-experience tooling", "Prioritized actions without agent infrastructure", "Transparent post-action tracking"],
 
     overview: [
@@ -931,17 +973,17 @@ export const alternativesEntries: AlternativeEntry[] = [
     ],
 
     atAGlance: [
-      { platform: "GeoRankers", bestFor: "Growing B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, prioritized actions, and post-action verification" },
+      { platform: "GeoRankers", bestFor: "Growing B2B SaaS and growth teams", standout: "Model-wise buyer-intent diagnosis, prioritized actions, a workspace to act on fixes, and post-action verification" },
       { platform: "Profound", bestFor: "Advanced and enterprise AEO teams", standout: "Real-user prompt intelligence, crawler analytics, and autonomous workflows" },
       { platform: "AthenaHQ", bestFor: "Marketing teams wanting agentic AEO execution", standout: "Broad-model visibility combined with optimization actions" },
       { platform: "Conductor", bestFor: "Global enterprise search teams", standout: "Enterprise AEO and SEO, technical monitoring, and governance" },
-      { platform: "Bluefish AI", bestFor: "Fortune 500 and large consumer brands", standout: "Enterprise AI marketing, brand accuracy, reputation, and commerce" },
+      { platform: "Bluefish AI", bestFor: "Fortune 500 and other large brands", standout: "Enterprise AI marketing, brand accuracy, reputation, and commerce" },
       { platform: "AirOps", bestFor: "Content and growth teams scaling AI-search execution", standout: "AI visibility connected directly to large-scale content workflows" },
     ],
 
     considerations: {
       intro:
-        "Scrunch already covers much more than basic AI visibility. Its Core platform includes prompt monitoring, citations, sentiment, site audits, AI-agent traffic, recommendations, and page optimization. Enterprise expands model coverage and adds AXP, APIs, security controls, and AI-specific content delivery. An alternative becomes more relevant when you need something different, such as:",
+        "Scrunch already covers much more than basic AI visibility. Its Core platform includes prompt monitoring, citations, sentiment, site audits, AI-agent traffic, recommendations, and page optimization. Enterprise adds unlimited brands and seats, API keys, Data Studio, SSO, security controls, AXP, and AI-specific content delivery, with Claude available as an add-on model. An alternative becomes more relevant when you need something different, such as:",
       items: [
         "A more focused workflow for growing B2B SaaS teams",
         "Stronger buyer-intent and recommendation-level competitive diagnosis",
@@ -970,6 +1012,7 @@ export const alternativesEntries: AlternativeEntry[] = [
           "Its prompt workflow is organized around buyer intent, making it easier to see which discovery, comparison, evaluation, and trust questions competitors are winning.",
           "GeoRankers also analyzes recommendation context so teams can distinguish between simply being mentioned and actually being positioned as a relevant or preferred vendor.",
           "Recommendations are grounded in the underlying analytics and prioritized by expected impact and effort, helping teams decide what deserves attention first.",
+          "A built-in workspace helps teams carry those actions out, from content to outreach, without needing AI-agent infrastructure.",
           "Raw AI responses remain available for verification, while Signal Tracker lets teams continue monitoring the specific issue or success signal after action has been taken.",
           "Country grounding, Trends across time, Previous Analytics, scheduled and on-demand runs, GEO Agent, Content Hub, and Content Optimizer provide additional depth for teams that want a structured visibility-to-action workflow.",
           "GeoRankers is therefore particularly useful when your core question is: \"Where are we losing across models and buyer questions, why are competitors being preferred, what should we fix first, and did it improve?\" rather than: \"How should we technically change the experience AI agents receive from our website?\"",
@@ -998,7 +1041,7 @@ export const alternativesEntries: AlternativeEntry[] = [
         keyPoints: ["Visibility across a broad model set", "On-page and off-page optimization", "Agent-driven content improvement"],
         body: [
           "AthenaHQ combines AI-search analytics with an execution-oriented workflow.",
-          "Its current Starter offering covers visibility across ten AI models and includes integrations, exports, on-page and off-page actions, a content optimization agent, and self-learning content improvement.",
+          "Its current Starter offering covers visibility across eleven AI models and includes integrations, exports, on-page and off-page actions, a content optimization agent, and self-learning content improvement. A free Essential tier with limited credits is also available.",
           "That creates a different emphasis from Scrunch.",
           "Scrunch focuses more heavily on website readiness, agent traffic, and ultimately the delivery of AI-optimized content through AXP.",
           "AthenaHQ is more relevant when teams want broad-model monitoring connected directly with agent-assisted marketing and content actions.",
@@ -1012,7 +1055,7 @@ export const alternativesEntries: AlternativeEntry[] = [
         keyPoints: ["Enterprise AEO and SEO in one platform", "Large-scale technical and website monitoring", "Enterprise governance, APIs, and integrations"],
         body: [
           "Conductor approaches AI search as part of a broader enterprise AEO and SEO platform.",
-          "Its AI Search Performance layer covers visibility, Share of Voice, mentions, citations, competitors, sentiment, topics, prompts, personas, intent, regions, and raw response analysis. Insights can then flow into Conductor's broader content and optimization workflows.",
+          "Its AI Search Performance layer covers visibility, Share of Voice, mentions, citations, competitors, sentiment, topics, prompts, personas, intent, and regions. Insights can then flow into Conductor's broader content and optimization workflows.",
           "The surrounding platform is the important difference.",
           "Conductor also provides technical SEO, large-scale website monitoring, keyword intelligence, content creation, APIs, MCP access, governance, and enterprise security. Its pricing is usage-based and sales-led rather than published as a fixed monthly entry price.",
           "Compared with Scrunch, Conductor is particularly relevant when AI search needs to become part of a global enterprise SEO, content, technical, and governance system, rather than primarily an AI-agent experience initiative.",
@@ -1020,15 +1063,15 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         name: "Bluefish AI",
-        bestFor: "Large consumer and Fortune 500 brands that want broader control over how AI represents and influences their brand",
+        bestFor: "Fortune 500 and other large brands that want broader control over how AI represents and influences their brand",
         website: "https://www.bluefishai.com/",
         screenshot: { src: "/alternatives/bluefish.png", width: 1138, height: 673, alt: "Bluefish AI dashboard" },
-        keyPoints: ["Enterprise brand accuracy and reputation management", "Audience-level AI intelligence", "GEO measurement plus agentic commerce"],
+        keyPoints: ["Enterprise brand accuracy and reputation management", "Audience-level AI intelligence", "GEO measurement plus AI shopping and commerce"],
         body: [
           "Bluefish AI is positioned explicitly as an enterprise AI marketing platform.",
-          "Its platform extends beyond visibility monitoring into GEO optimization, measurement, brand accuracy, brand safety, audience segmentation, and agentic commerce. Bluefish also places significant emphasis on how different audiences receive different AI narratives and which sources shape those narratives.",
+          "Its platform extends beyond visibility monitoring into GEO optimization, measurement, brand accuracy, brand safety, audience segmentation, and AI commerce. Bluefish also places significant emphasis on how different audiences receive different AI narratives and which sources shape those narratives.",
           "One particularly distinctive capability is AI Accuracy.",
-          "Bluefish uses Brand Vault to establish verified first-party brand information and identify when AI systems misrepresent factual information, an important requirement for large brands where product, legal, or regulatory accuracy matters.",
+          "Bluefish checks every claim AI makes about a brand against a verified source of truth and traces it back to its source, helping correct inaccuracies, an important requirement for large brands where product, legal, or regulatory accuracy matters.",
           "Bluefish also extends into AI commerce, helping brands manage how products are represented and selected in agentic shopping environments.",
           "Compared with Scrunch's emphasis on AI-agent website experience, Bluefish is more relevant when the larger requirement is enterprise brand influence, factual accuracy, reputation, measurement, and commerce across AI channels.",
           "Pricing is sales-led and not publicly listed.",
@@ -1039,45 +1082,45 @@ export const alternativesEntries: AlternativeEntry[] = [
         bestFor: "Content and growth teams that want AI-search intelligence to flow directly into large-scale content execution",
         website: "https://www.airops.com/",
         screenshot: { src: "/alternatives/airops.png", width: 1345, height: 804, alt: "AirOps dashboard" },
-        keyPoints: ["AI visibility connected directly to content execution", "SEO, AI, and analytics signals combined in Page360", "Large-scale refresh, creation, and publishing workflows"],
+        keyPoints: ["AI visibility connected directly to content execution", "SEO, AI, and analytics signals combined for page-level prioritization", "Large-scale refresh, creation, and publishing workflows"],
         body: [
           "AirOps has evolved from an AI content-workflow platform into a broader AI-search and AEO operating system.",
-          "Its visibility layer tracks mentions, citations, competitors, Share of Voice, positions, pages, topics, and platform-specific performance across major AI engines.",
+          "Its visibility layer tracks mentions, citations, competitors, Share of Voice, positions, pages, topics, and platform-specific performance across 10+ AI answer engines.",
           "The stronger differentiation, however, is what happens next.",
-          "AirOps combines AI-search signals with SEO and analytics data through Page360, identifies high-priority opportunities, and routes those opportunities into content workflows for refreshes, creation, optimization, review, and publishing. It can then measure how citation rate, mention rate, and visibility change after content is updated.",
+          "AirOps combines AI-search signals with SEO and analytics data, identifies high-priority opportunities, and routes those opportunities into content workflows for refreshes, creation, optimization, review, and publishing. It also tracks how visibility, citations, traffic, and engagement change after content is updated.",
           "AirOps also extends beyond owned content into off-site visibility opportunities such as external publishers and community sources.",
           "Compared with Scrunch, AirOps is less focused on delivering a parallel AI-agent version of the website and more focused on turning visibility signals into scalable content operations across owned and earned surfaces.",
-          "AirOps offers a free entry point, while paid plans use task-based packaging and custom requirements rather than a simple published monthly price.",
+          "AirOps lets teams start for free, while its Pro plan (75,000 content tasks, 1 Brand Kit, 5 Knowledge Bases and unlimited seats) and Enterprise plan use task-based packaging rather than a published monthly price.",
         ],
       },
     ],
 
     pricingTable: [
-      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent competitor diagnosis", citation: "Recommendation context plus raw AI responses", content: "Impact and effort recommendations, Content Hub, Content Optimizer plus Signal Tracker", sentiment: "Raw underlying AI responses", geography: "Country-grounded runs plus cross-country Trends", postAction: "Impact and effort prioritization plus Signal Tracker", bestSuited: "Growing B2B SaaS and growth teams" },
-      { platform: "Scrunch AI", startingPrice: "$250/mo", visibility: "Visibility, competitors, citations, sentiment, and agent traffic", citation: "AI-agent behavior, site audits, and readiness", content: "Optimization plus AXP agent-facing content delivery", sentiment: "Source and response analysis", geography: "Countries, languages, personas, funnel stages", postAction: "Recommendations plus page optimization plus AXP", bestSuited: "Mid-market and enterprise teams focused on AI-agent experience" },
-      { platform: "Profound", startingPrice: "$99/mo billed annually", visibility: "Advanced visibility and competitive intelligence", citation: "Real-user prompt intelligence plus crawler and referral analytics", content: "Pages plus autonomous Agents", sentiment: "Captured AI responses plus page and source analysis", geography: "Broad regions and enterprise coverage", postAction: "Agents and recurring optimization workflows", bestSuited: "Advanced and enterprise AEO teams" },
-      { platform: "AthenaHQ", startingPrice: "$295/mo", visibility: "Broad multi-model visibility", citation: "Competitive, citation, and content-gap intelligence", content: "On-page and off-page actions plus content optimization agents", sentiment: "Visibility and citation evidence", geography: "Broad model and market coverage", postAction: "Agent-assisted actions", bestSuited: "Teams wanting broad-model agentic AEO execution" },
-      { platform: "Conductor", startingPrice: "Custom, usage-based", visibility: "Enterprise AI visibility and competitive market intelligence", citation: "Persona, intent, technical SEO, and content intelligence", content: "Enterprise SEO and AEO execution", sentiment: "Raw response inspection plus enterprise data controls", geography: "Persona, intent, region, and domain customization", postAction: "Integrated enterprise SEO and AEO workflows", bestSuited: "Global enterprise SEO and AEO organizations" },
+      { platform: "GeoRankers", startingPrice: "$41/mo billed quarterly", visibility: "Model-wise AI Visibility Score, Brand Mention %, buyer-intent competitor diagnosis", citation: "Recommendation context plus raw AI responses", content: "Impact and effort recommendations, Content Hub, Content Optimizer, a built-in workspace for acting on fixes plus Signal Tracker", sentiment: "Raw underlying AI responses", geography: "Country-grounded runs plus cross-country Trends", postAction: "Impact and effort prioritization plus Signal Tracker", bestSuited: "Growing B2B SaaS and growth teams" },
+      { platform: "Scrunch AI", startingPrice: "$250/mo (1 brand, 5 seats)", visibility: "Visibility, competitors, citations, sentiment, and agent traffic", citation: "AI-agent behavior, site audits, and readiness", content: "Optimization on Core; AXP agent-facing content delivery on Enterprise", sentiment: "Source and response analysis", geography: "Countries, languages, personas, funnel stages", postAction: "Recommendations plus page optimization plus AXP", bestSuited: "Mid-market and enterprise teams focused on AI-agent experience" },
+      { platform: "Profound", startingPrice: "Custom, sales-led (self-serve plans retired September 2026)", visibility: "Advanced visibility and competitive intelligence", citation: "Real-user prompt intelligence plus crawler and referral analytics", content: "Pages plus autonomous Agents", sentiment: "Captured AI responses plus page and source analysis", geography: "Broad regions and enterprise coverage", postAction: "Agents and recurring optimization workflows", bestSuited: "Advanced and enterprise AEO teams" },
+      { platform: "AthenaHQ", startingPrice: "$295/mo (free tier with limited credits available)", visibility: "Visibility across 11 models", citation: "Competitive, citation, and content-gap intelligence", content: "On-page and off-page actions plus content optimization agents", sentiment: "Visibility and citation evidence", geography: "Single region on Starter, multiple regions on Enterprise", postAction: "Agent-assisted actions", bestSuited: "Teams wanting broad-model agentic AEO execution" },
+      { platform: "Conductor", startingPrice: "Usage-based, sales-led", visibility: "Enterprise AI visibility and competitive market intelligence", citation: "Persona, intent, technical SEO, and content intelligence", content: "Enterprise SEO and AEO execution", sentiment: "Sentiment and brand analysis plus enterprise data controls", geography: "Persona, intent, region, and domain customization", postAction: "Integrated enterprise SEO and AEO workflows", bestSuited: "Global enterprise SEO and AEO organizations" },
       { platform: "Bluefish AI", startingPrice: "Custom pricing", visibility: "Enterprise visibility, favorability, and competitive intelligence", citation: "Audience intelligence, AI Accuracy, brand safety", content: "GEO optimization plus measurement plus commerce", sentiment: "AI Accuracy plus verified brand data", geography: "Custom audiences and enterprise segmentation", postAction: "Optimization, measurement, and AI-commerce activation", bestSuited: "Fortune 500 and large enterprise marketing organizations" },
-      { platform: "AirOps", startingPrice: "Free entry; paid plans task-based or custom", visibility: "Mentions, SOV, citations, positions, and competitors", citation: "AI, SEO, and GA4 page intelligence", content: "Full content refresh, creation, optimization, and publishing workflows", sentiment: "Prompt and page-level citation analysis", geography: "Multi-region, persona, and language options on higher plans", postAction: "Content update to citation and visibility measurement loop", bestSuited: "Content and growth teams scaling AI-search execution" },
+      { platform: "AirOps", startingPrice: "Start for free; Pro and Enterprise are task-based with no published price", visibility: "Mentions, SOV, citations, positions, and competitors", citation: "AI, SEO, and analytics page intelligence", content: "Full content refresh, creation, optimization, and publishing workflows", sentiment: "Prompt and page-level citation analysis", geography: "Persona and region personalization on Pro and Enterprise", postAction: "Content update to citation and visibility measurement loop", bestSuited: "Content and growth teams scaling AI-search execution" },
     ],
-    pricingNote: "Starting prices refer to the lowest relevant entry point and may use annual billing depending on the provider.",
+    pricingNote: "Starting prices refer to the lowest relevant entry point and may use annual billing depending on the provider. Scrunch AI's Core plan covers 1 brand and 5 seats, and its Agent Pages (AXP) are available on Enterprise only. AthenaHQ also offers a free Essential tier with limited credits. AirOps Pro includes unlimited seats, while SSO, collaboration functionality and custom dashboards are Enterprise features. GeoRankers Launch ($41/mo billed quarterly) includes 1 seat, 5 competitors, 450+ AI answers analyzed and weekly scheduled runs, with on-demand runs available. Grow ($129/mo billed quarterly) includes 3 seats, 10 competitors and 1,100+ answers. GeoRankers tracks ChatGPT, Google AI Search (AI Overviews and AI Mode) and Perplexity.",
     pricingSentimentLabel: "Trust & verification",
 
     howToRead: [
       "Scrunch remains one of the more distinctive platforms in this category because AXP moves beyond analytics into the actual experience AI agents receive when they access a website.",
       "GeoRankers is aimed at a different stage and problem. It is a better fit for growing B2B SaaS and growth teams that want model-wise visibility, buyer-intent diagnosis, recommendation context, prioritized actions, and transparent post-action tracking without needing enterprise AI-agent infrastructure.",
       "Profound offers greater depth around real-user prompt intelligence, crawler and referral analytics, and enterprise AEO workflows. AthenaHQ emphasizes broad-model visibility and agent-assisted optimization.",
-      "Conductor is strongest when AI search needs to integrate into a mature enterprise SEO, technical, content, and governance system. Bluefish expands the problem into enterprise brand reputation, factual accuracy, audience intelligence, and agentic commerce. AirOps is differentiated by turning AI-search and SEO signals directly into scalable content creation, refresh, and publishing workflows.",
+      "Conductor is strongest when AI search needs to integrate into a mature enterprise SEO, technical, content, and governance system. Bluefish expands the problem into enterprise brand reputation, factual accuracy, audience intelligence, and AI commerce. AirOps is differentiated by turning AI-search and SEO signals directly into scalable content creation, refresh, and publishing workflows.",
     ],
 
     whichIsRight: {
       picks: [
-        { name: "GeoRankers", reason: "You are a growing B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, recommendation context, prioritized actions, raw-response verification, and Signal Tracker." },
+        { name: "GeoRankers", reason: "You are a growing B2B SaaS or growth team that wants model-wise visibility, buyer-intent competitive diagnosis, recommendation context, prioritized actions, a built-in workspace to act on fixes, raw-response verification, and Signal Tracker." },
         { name: "Profound", reason: "Real-user prompt intelligence, crawler and referral analytics, and advanced enterprise AEO workflows are central requirements." },
         { name: "AthenaHQ", reason: "Broad model coverage and agent-assisted on-page and off-page optimization matter most." },
         { name: "Conductor", reason: "AI search needs to become part of an enterprise SEO, technical, content, and governance platform." },
-        { name: "Bluefish AI", reason: "Your priority is enterprise brand reputation, factual accuracy, audience-level AI intelligence, and agentic commerce." },
+        { name: "Bluefish AI", reason: "Your priority is enterprise brand reputation, factual accuracy, audience-level AI intelligence, and AI commerce." },
         { name: "AirOps", reason: "You want AI visibility signals to flow directly into high-volume content refresh, creation, optimization, and publishing." },
       ],
       closing: [
@@ -1104,7 +1147,7 @@ export const alternativesEntries: AlternativeEntry[] = [
       },
       {
         question: "Which Scrunch alternative is best for content execution?",
-        answer: "AirOps has one of the clearest content-execution propositions in this group. It combines AI visibility with SEO and analytics data, identifies pages and opportunities that need attention, and moves those signals into workflows for refreshing, creating, reviewing, and publishing content. AthenaHQ also provides agent-assisted content and optimization workflows, while GeoRankers provides Content Hub and Content Optimizer for teams that want a more focused intelligence-to-action workflow.",
+        answer: "AirOps has one of the clearest content-execution propositions in this group. It combines AI visibility with SEO and analytics data, identifies pages and opportunities that need attention, and moves those signals into workflows for refreshing, creating, reviewing, and publishing content. AthenaHQ also provides agent-assisted content and optimization workflows, while GeoRankers provides Content Hub, Content Optimizer and a built-in workspace for teams that want a more focused intelligence-to-action workflow.",
       },
       {
         question: "Is there a simpler alternative to Scrunch AI?",
