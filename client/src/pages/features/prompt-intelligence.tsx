@@ -277,7 +277,7 @@ export default function PromptIntelligence() {
                       ))}
                     </div>
 
-                    <p className="text-[10px] font-black uppercase tracking-widest text-pink-500 mb-1.5">
+                    <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-pink-500 mb-1.5">
                       Stage 1 &middot; Prompt-level tracking
                     </p>
                     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden mb-3">
@@ -289,7 +289,7 @@ export default function PromptIntelligence() {
                           <div className="min-w-0">
                             <p className="text-[11px] text-slate-700 leading-snug">{row.prompt}</p>
                             {row.priority && (
-                              <span className="inline-flex items-center gap-1 text-[9px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded mt-1">
+                              <span className="inline-flex items-center gap-1 text-[11px] sm:text-[9px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded mt-1">
                                 <Flame className="w-2.5 h-2.5" />
                                 Highest Priority
                               </span>
@@ -308,7 +308,7 @@ export default function PromptIntelligence() {
                       ))}
                     </div>
 
-                    <p className="text-[10px] font-black uppercase tracking-widest text-pink-500 mb-1.5">
+                    <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-pink-500 mb-1.5">
                       Stage 2 &middot; Rolled up by buyer intent
                     </p>
                     <div className="space-y-2">
@@ -318,7 +318,7 @@ export default function PromptIntelligence() {
                             <span className="text-xs font-bold text-slate-800">{row.intent}</span>
                             <div className="flex items-center gap-2">
                               <span className="text-[11px] font-semibold text-slate-500">{row.pct}%</span>
-                              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${row.strengthClass}`}>
+                              <span className={`text-[11px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded-full ${row.strengthClass}`}>
                                 {row.strength}
                               </span>
                             </div>
@@ -421,7 +421,7 @@ export default function PromptIntelligence() {
                   <div className="order-2 lg:order-1">
                     {/* Visual: keyword expanding into editable prompt cards */}
                     <div className="glass-strong rounded-2xl p-6">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Seed keyword</p>
+                      <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Seed keyword</p>
                       <div className="rounded-lg border border-slate-200 bg-white/70 px-3 py-2 text-sm font-bold text-slate-900 mb-4">
                         "AI brand visibility"
                       </div>
@@ -429,7 +429,7 @@ export default function PromptIntelligence() {
                         {INTENTS.slice(0, 3).map((intent) => (
                           <div key={intent.name} className="p-3 bg-white/70 rounded-lg border border-slate-200/50">
                             <div className="flex items-center gap-1.5 mb-1">
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-600">{intent.name}</span>
+                              <span className="text-[11px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-600">{intent.name}</span>
                             </div>
                             <p className="text-xs text-slate-600 leading-relaxed">"{intent.example}"</p>
                           </div>
@@ -542,7 +542,7 @@ export default function PromptIntelligence() {
                         <div key={row.prompt} className="p-3 bg-white/70 rounded-lg border border-slate-200/50">
                           <div className="flex items-start justify-between gap-2 mb-2">
                             <p className="text-xs font-medium text-slate-800 leading-snug">"{row.prompt}"</p>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 flex-shrink-0">
+                            <span className="text-[11px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 flex-shrink-0">
                               {row.intent}
                             </span>
                           </div>
@@ -550,7 +550,7 @@ export default function PromptIntelligence() {
                             {MODELS.map((model, i) => {
                               const style = RESULT_STYLE[row.results[i]];
                               return (
-                                <span key={model.name} className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${style.className}`}>
+                                <span key={model.name} className={`text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${style.className}`}>
                                   {model.icon}
                                   {style.label}
                                 </span>

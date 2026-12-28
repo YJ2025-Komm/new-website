@@ -288,13 +288,13 @@ export default function AiRecommendations() {
               <div className="lg:col-span-7">
                 <Card className="glass rounded-[2rem] border-0">
                   <CardContent className="p-4 sm:p-5">
-                    <p className="text-[10px] text-slate-400 italic mb-2">Illustrative example, not your account data.</p>
+                    <p className="text-[11px] sm:text-[10px] text-slate-400 italic mb-2">Illustrative example, not your account data.</p>
                     <div className="space-y-1.5">
                       {LOOP_STAGES.map((stage, i) => (
                         <div key={stage.label}>
                           <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-green-500 to-blue-500 text-white text-[9px] font-black flex items-center justify-center flex-shrink-0">
+                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-green-500 to-blue-500 text-white text-[11px] sm:text-[9px] font-black flex items-center justify-center flex-shrink-0">
                                 {i + 1}
                               </span>
                               <p className="text-slate-900 font-black text-[11px] sm:text-xs uppercase tracking-wide">
@@ -317,8 +317,8 @@ export default function AiRecommendations() {
                             {stage.kind === "action" && (
                               <div className="pl-6">
                                 <div className="flex items-center gap-1.5 mb-0.5">
-                                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${stage.tagClass}`}>{stage.tag}</span>
-                                  <span className="text-[10px] text-slate-400">{stage.category}</span>
+                                  <span className={`text-[11px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded-full ${stage.tagClass}`}>{stage.tag}</span>
+                                  <span className="text-[11px] sm:text-[10px] text-slate-400">{stage.category}</span>
                                 </div>
                                 <p className="text-[11px] text-slate-600 leading-snug">{stage.detail}</p>
                               </div>
@@ -326,7 +326,7 @@ export default function AiRecommendations() {
 
                             {stage.kind === "result" && (
                               <div className="pl-6">
-                                <span className={`inline-block text-[9px] font-bold px-1.5 py-0.5 rounded-full mb-0.5 ${stage.statusClass}`}>{stage.status}</span>
+                                <span className={`inline-block text-[11px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded-full mb-0.5 ${stage.statusClass}`}>{stage.status}</span>
                                 <p className="text-[11px] text-slate-500 leading-snug">{stage.detail}</p>
                               </div>
                             )}
@@ -405,14 +405,14 @@ export default function AiRecommendations() {
                       {RECOMMENDATIONS.map((rec, i) => (
                         <div key={rec.title} className="p-3 bg-white/70 rounded-lg border border-slate-200/50">
                           <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
-                            <span className="text-[10px] text-slate-400 font-bold">{String(i + 1).padStart(2, "0")}</span>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${rec.className}`}>
+                            <span className="text-[11px] sm:text-[10px] text-slate-400 font-bold">{String(i + 1).padStart(2, "0")}</span>
+                            <span className={`text-[11px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full ${rec.className}`}>
                               {rec.tag}
                             </span>
-                            <span className="text-[10px] text-slate-400">{rec.category}</span>
+                            <span className="text-[11px] sm:text-[10px] text-slate-400">{rec.category}</span>
                           </div>
                           <p className="text-xs font-medium text-slate-800 leading-snug mb-1">{rec.title}</p>
-                          <p className="text-[10px] text-slate-500 leading-snug flex items-start gap-1">
+                          <p className="text-[11px] sm:text-[10px] text-slate-500 leading-snug flex items-start gap-1">
                             {rec.tag === "Quick Win" && <MessageCircle className="w-3 h-3 flex-shrink-0 mt-0.5" />}
                             {rec.evidence}
                           </p>
@@ -438,7 +438,7 @@ export default function AiRecommendations() {
                       <div className="grid grid-cols-2 gap-4 mb-3">
                         <div>
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Impact score</span>
+                            <span className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400">Impact score</span>
                             <span className="text-sm font-black text-slate-900">{RECOMMENDATIONS[0].impact}</span>
                           </div>
                           <div className="h-1.5 rounded-full bg-slate-200/70 overflow-hidden">
@@ -447,7 +447,7 @@ export default function AiRecommendations() {
                         </div>
                         <div>
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Confidence</span>
+                            <span className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400">Confidence</span>
                             <span className="text-sm font-black text-slate-900">{RECOMMENDATIONS[0].confidence}</span>
                           </div>
                           <div className="h-1.5 rounded-full bg-slate-200/70 overflow-hidden">
@@ -459,11 +459,11 @@ export default function AiRecommendations() {
                         <span>Effort <span className="font-bold text-slate-900">{RECOMMENDATIONS[0].effort}</span></span>
                         <span>Category <span className="font-bold text-slate-900">{RECOMMENDATIONS[0].category}</span></span>
                       </div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Execution checklist</p>
+                      <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Execution checklist</p>
                       <div className="space-y-1.5">
                         {CHECKLIST.map((step, i) => (
                           <div key={step} className="flex items-start gap-2 p-2 bg-white/70 rounded-lg border border-slate-200/50">
-                            <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-600 text-[9px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-600 text-[11px] sm:text-[9px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">
                               {i + 1}
                             </span>
                             <span className="text-[11px] text-slate-600 leading-snug">{step}</span>
@@ -569,21 +569,21 @@ export default function AiRecommendations() {
                     <div className="grid grid-cols-2 gap-2 mb-4">
                       {SUCCESS_DEFINITION.map((row) => (
                         <div key={row.label} className="p-2.5 bg-white/70 rounded-lg border border-slate-200/50">
-                          <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">{row.label}</p>
+                          <p className="text-[11px] sm:text-[9px] font-black uppercase tracking-widest text-slate-400 mb-0.5">{row.label}</p>
                           <p className="text-[11px] font-bold text-slate-900 leading-snug">{row.value}</p>
                         </div>
                       ))}
                     </div>
                     <div className="pt-3 border-t border-slate-200/70">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Signal tracker</p>
-                      <div className="flex items-center gap-3 text-[10px] text-slate-500 mb-2">
+                      <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Signal tracker</p>
+                      <div className="flex items-center gap-3 text-[11px] sm:text-[10px] text-slate-500 mb-2">
                         <span>Signals tracked <span className="font-bold text-slate-900">1</span></span>
                         <span>Active <span className="font-bold text-slate-900">1</span></span>
                         <span>Seen in last 7 days <span className="font-bold text-slate-900">0</span></span>
                       </div>
                       <div className="flex items-center justify-between p-2.5 bg-white/70 rounded-lg border border-slate-200/50">
                         <span className="text-[11px] text-slate-700 leading-snug">Landing page: affordable tools for startups</span>
-                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 flex-shrink-0 ml-2">Tracking</span>
+                        <span className="text-[11px] sm:text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 flex-shrink-0 ml-2">Tracking</span>
                       </div>
                     </div>
                   </div>

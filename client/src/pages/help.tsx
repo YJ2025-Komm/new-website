@@ -89,7 +89,7 @@ const sections: { id: string; icon: typeof BookOpen; color: string; title: strin
     items: [
       {
         q: "What is the AI Visibility Score?",
-        a: "A combined score that measures how often and how prominently your brand appears across all AI responses tested. Each mention earns points based on position — appearing first scores higher than appearing third. Scores are added up across all prompts and keywords. There is no fixed ceiling; the maximum scales with how many keywords and prompts were tested.",
+        a: "A combined score that measures how often and how prominently your brand appears across all AI responses tested. Each mention earns points based on position: appearing first scores higher than appearing third. Scores are added up across all prompts and keywords. There is no fixed ceiling; the maximum scales with how many keywords and prompts were tested.",
       },
       {
         q: "What is the Mention Score?",
@@ -384,11 +384,9 @@ function AccordionItem({ q, a }: QA) {
           ? <ChevronUp className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
           : <ChevronDown className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />}
       </button>
-      {open && (
-        <div className="pb-4 text-sm text-slate-600 leading-relaxed">
-          {a}
-        </div>
-      )}
+      <div className={open ? "pb-4 text-sm text-slate-600 leading-relaxed" : "hidden"}>
+        {a}
+      </div>
     </div>
   );
 }
@@ -434,10 +432,10 @@ export default function Help() {
         },
         {
           "@type": "Question",
-          "name": "How is the AI Visibility Score calculated?",
+          "name": "What is the AI Visibility Score?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your score reflects how often your brand is mentioned across AI model responses for your tracked keywords, weighted by position and sentiment, benchmarked against your competitors.",
+            "text": "A combined score that measures how often and how prominently your brand appears across all AI responses tested. Each mention earns points based on position: appearing first scores higher than appearing third. Scores are added up across all prompts and keywords. There is no fixed ceiling; the maximum scales with how many keywords and prompts were tested.",
           },
         },
       ],

@@ -31,7 +31,7 @@ function ModelIntegrationDiagram() {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left: intro text */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-3">How It Works</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-4">
               How GeoRankers Integrates Into AI Answer Processes
@@ -44,23 +44,23 @@ function ModelIntegrationDiagram() {
           </div>
 
           {/* Right: diagram */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
         <Card className="glass rounded-[2rem] border-0">
           <CardContent className="p-4 sm:p-6">
-            <div className="overflow-x-auto">
-              <div className="min-w-[560px]">
+            <div>
+              <div>
                 {/* Single combined action plan — built from all three models, not one plan per model */}
                 <div className="rounded-xl border border-slate-900 bg-white px-4 py-3 text-center mb-2">
                   <p className="text-slate-900 font-black text-xs sm:text-sm uppercase tracking-wide">
                     Action Plan
                   </p>
-                  <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5">
+                  <p className="text-slate-500 text-[11px] sm:text-xs mt-0.5">
                     Built from signals across ChatGPT, Google AI Search, and Perplexity
                   </p>
                 </div>
 
                 {/* Arrows up into the combined action plan */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-2">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-2">
                   {MODEL_PIPELINES.map((model) => (
                     <div key={model.name} className="flex justify-center">
                       <ArrowUp className="w-5 h-5 text-blue-500" strokeWidth={2.5} />
@@ -73,13 +73,13 @@ function ModelIntegrationDiagram() {
                   <p className="text-slate-900 font-black text-xs sm:text-sm uppercase tracking-wide">
                     GeoRankers Data Capture Layer
                   </p>
-                  <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5">
+                  <p className="text-slate-500 text-[11px] sm:text-xs mt-0.5">
                     Every model captured and tracked separately, with no blended visibility score
                   </p>
                 </div>
 
                 {/* Arrows up from each model's pipeline into the shared layer */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-2">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-2">
                   {MODEL_PIPELINES.map((model) => (
                     <div key={model.name} className="flex justify-center">
                       <ArrowUp className="w-5 h-5 text-blue-500" strokeWidth={2.5} />
@@ -88,10 +88,10 @@ function ModelIntegrationDiagram() {
                 </div>
 
                 {/* Per-model column headers + pipeline tiers, bottom (Source Retrieval) to top (Citation Decision) */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   {MODEL_PIPELINES.map((model) => (
                     <div key={model.name}>
-                      <div className="flex items-center justify-center gap-2 mb-2">
+                      <div className="flex flex-col sm:flex-row items-center justify-start sm:justify-center gap-1 sm:gap-2 mb-2 min-h-[3.25rem] sm:min-h-0 text-center">
                         {model.icon}
                         <span className="text-xs sm:text-sm font-black uppercase text-slate-900">{model.name}</span>
                       </div>
@@ -99,10 +99,10 @@ function ModelIntegrationDiagram() {
                         {[...PIPELINE_TIERS].reverse().map((tier) => (
                           <div
                             key={tier.label}
-                            className="rounded-lg border bg-white py-2.5 text-center"
+                            className="rounded-lg border bg-white px-1 py-2.5 text-center leading-tight flex items-center justify-center min-h-[3rem] sm:min-h-0"
                             style={{ borderColor: tier.borderColor }}
                           >
-                            <span className="text-[10px] sm:text-xs font-bold text-slate-900 uppercase tracking-wide">
+                            <span className="text-[11px] sm:text-xs font-bold text-slate-900 uppercase sm:tracking-wide">
                               {tier.label}
                             </span>
                           </div>
@@ -385,7 +385,7 @@ export default function AiModelsTracked() {
                         </div>
                         <div className="text-right">
                           <div className="text-lg font-black text-violet-600">94%</div>
-                          <div className="text-[10px] text-slate-500 uppercase tracking-wide">Entity confidence</div>
+                          <div className="text-[11px] sm:text-[10px] text-slate-500 uppercase tracking-wide">Entity confidence</div>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3 mb-4">

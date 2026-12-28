@@ -680,30 +680,27 @@ export default function Pricing() {
             </Card>
           </div>
 
-          {/* Mobile: Scrollable comparison */}
-          <div className="lg:hidden overflow-x-auto -mx-4 px-4">
-            <div className="min-w-[600px]">
+          {/* Mobile: feature name above the three plan values, no sideways scroll */}
+          <div className="lg:hidden">
+            <div>
               <Card className="glass rounded-2xl border-0 shadow-lg">
                 <CardContent className="p-0">
-                  <div className="sticky top-16 z-10 grid grid-cols-4 border-b border-slate-200/50 bg-slate-50 rounded-t-2xl shadow-sm">
-                    <div className="p-4">
-                      <span className="text-xs font-semibold text-slate-700">Feature</span>
-                    </div>
-                    <div className="p-4 text-center border-l border-slate-200/50">
+                  <div className="sticky top-16 z-10 grid grid-cols-3 border-b border-slate-200/50 bg-slate-50 rounded-t-2xl shadow-sm">
+                    <div className="p-2 text-center border-l border-slate-200/50">
                       <span className="text-xs font-bold text-slate-900">Launch</span>
                     </div>
-                    <div className="p-4 text-center border-l border-slate-200/50 bg-violet-50">
+                    <div className="p-2 text-center border-l border-slate-200/50 bg-violet-50">
                       <span className="text-xs font-bold text-slate-900">Grow</span>
                     </div>
-                    <div className="p-4 text-center border-l border-slate-200/50">
+                    <div className="p-2 text-center border-l border-slate-200/50">
                       <span className="text-xs font-bold text-slate-900">Enterprise</span>
                     </div>
                   </div>
                   {comparisonGroups.map((group, gIdx) => (
                     <div key={gIdx}>
                       {group.title && (
-                        <div className="grid grid-cols-4 border-b border-slate-200/50 bg-blue-50/60">
-                          <div className="p-4 col-span-4">
+                        <div className="grid grid-cols-3 border-b border-slate-200/50 bg-blue-50/60">
+                          <div className="p-4 col-span-3">
                             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">{group.title}</span>
                           </div>
                         </div>
@@ -716,20 +713,20 @@ export default function Pricing() {
                         };
                         const isLastRow = gIdx === comparisonGroups.length - 1 && i === group.rows.length - 1;
                         return (
-                          <div key={i} className={`grid grid-cols-4 ${i % 2 === 0 ? "bg-slate-50/50" : ""} ${!isLastRow ? "border-b border-slate-100" : ""}`}>
-                            <div className="px-4 py-3 flex flex-col justify-center">
+                          <div key={i} className={`grid grid-cols-3 ${i % 2 === 0 ? "bg-slate-50/50" : ""} ${!isLastRow ? "border-b border-slate-100" : ""}`}>
+                            <div className="col-span-3 px-4 pt-3 pb-1 flex flex-col">
                               <span className="text-xs font-medium text-slate-700">{row.label}</span>
                               {row.description && (
                                 <span className="text-[11px] text-slate-500 mt-1 leading-snug">{row.description}</span>
                               )}
                             </div>
-                            <div className="px-4 py-3 text-center border-l border-slate-100 flex items-center justify-center">
+                            <div className="px-2 py-2 text-center border-slate-100 [&:not(:nth-child(2))]:border-l flex items-center justify-center">
                               {renderCell(row.launch)}
                             </div>
-                            <div className="px-4 py-3 text-center border-l border-slate-100 flex items-center justify-center bg-violet-50/30">
+                            <div className="px-2 py-2 text-center border-slate-100 [&:not(:nth-child(2))]:border-l flex items-center justify-center bg-violet-50/30">
                               {renderCell(row.grow)}
                             </div>
-                            <div className="px-4 py-3 text-center border-l border-slate-100 flex items-center justify-center">
+                            <div className="px-2 py-2 text-center border-slate-100 [&:not(:nth-child(2))]:border-l flex items-center justify-center">
                               {renderCell(row.enterprise)}
                             </div>
                           </div>
@@ -738,19 +735,18 @@ export default function Pricing() {
                     </div>
                   ))}
 
-                  <div className="grid grid-cols-4 border-t border-slate-200/50 bg-slate-50/30 rounded-b-2xl overflow-hidden">
-                    <div className="p-4"></div>
-                    <div className="p-4 text-center border-l border-slate-200/50">
+                  <div className="grid grid-cols-3 border-t border-slate-200/50 bg-slate-50/30 rounded-b-2xl overflow-hidden">
+                    <div className="p-2 text-center border-l border-slate-200/50">
                       <a href="https://dashboard.georankers.co/register" onClick={() => trackPlanSelect("Launch", "compare_table")} className="block w-full py-2 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-300 transition-colors">
                         Get Started
                       </a>
                     </div>
-                    <div className="p-4 text-center border-l border-slate-200/50 bg-violet-50/30">
+                    <div className="p-2 text-center border-l border-slate-200/50 bg-violet-50/30">
                       <a href="https://dashboard.georankers.co/register" onClick={() => trackPlanSelect("Grow", "compare_table")} className="block w-full py-2 rounded-lg text-xs font-semibold gradient-cta hover:opacity-90 text-white shadow-lg transition-all">
                         Get Started
                       </a>
                     </div>
-                    <div className="p-4 text-center border-l border-slate-200/50">
+                    <div className="p-2 text-center border-l border-slate-200/50">
                       <a href="https://calendly.com/hello-georankers/30min" target="_blank" rel="noopener noreferrer" onClick={() => trackPlanSelect("Enterprise", "compare_table")} className="block w-full py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors">
                         Talk to Us
                       </a>

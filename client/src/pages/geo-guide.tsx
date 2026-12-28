@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
-import { ArrowRight, Rocket, Search, LineChart, type LucideIcon } from "lucide-react";
+import { ArrowRight, Search, LineChart } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GuideCta, { GuideFinalCta } from "@/components/GuideCta";
 import FAQSection, { type FAQ } from "@/components/FAQSection";
 
 const faqs: FAQ[] = [
@@ -178,13 +179,15 @@ function BarChart({ title, caption, source, sourceHref, rows, valueLabel }: { ti
           </div>
         ))}
       </div>
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <thead><tr><th scope="col">Group</th><th scope="col">{valueLabel}</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (<tr key={r.label}><th scope="row">{r.label}</th><td>{r.display ?? `${r.value}%`}</td></tr>))}
-        </tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col">{valueLabel}</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (<tr key={r.label}><th scope="row">{r.label}</th><td>{r.display ?? `${r.value}%`}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
       <p className="mt-4 text-center text-xs text-gray-500">
         Source: <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">{source}</a>
       </p>
@@ -255,7 +258,7 @@ function LeverMap() {
 function OverlapDiagram() {
   return (
     <figure className="not-prose mb-8 rounded-2xl border border-gray-200 bg-white p-4">
-      <svg viewBox="0 0 640 440" className="mx-auto h-auto w-full max-w-2xl" role="img" aria-labelledby="overlap-title overlap-desc">
+      <svg viewBox="0 0 640 440" className="mx-auto hidden h-auto w-full max-w-2xl sm:block" role="img" aria-labelledby="overlap-title overlap-desc">
         <title id="overlap-title">SEO, AEO and GEO overlap</title>
         <desc id="overlap-desc">Three overlapping circles. SEO ranks pages in results. AEO makes you the direct answer. GEO gets your brand named and cited in AI answers. All three share a base of clear, crawlable and trustworthy content.</desc>
         <circle cx="320" cy="135" r="120" fill="#2563eb" fillOpacity="0.14" stroke="#2563eb" strokeWidth="2" />
@@ -277,6 +280,19 @@ function OverlapDiagram() {
         <rect x="140" y="390" width="360" height="40" rx="20" fill="#ffffff" stroke="#111827" strokeWidth="1.5" />
         <text x="320" y="415" textAnchor="middle" fontSize="14" fill="#111827"><tspan fontWeight="700">Shared base:</tspan> clear, crawlable, trustworthy content</text>
       </svg>
+      <div className="space-y-3 sm:hidden">
+        {([
+          ["SEO", "Rank pages in results", "border-violet-300 bg-violet-50"],
+          ["AEO", "Be the direct answer", "border-blue-300 bg-blue-50"],
+          ["GEO", "Be named and cited in AI answers", "border-teal-300 bg-teal-50"],
+        ] as const).map(([name, goal, tone]) => (
+          <div key={name} className={`rounded-xl border p-3 text-center ${tone}`}>
+            <div className="text-lg font-bold text-gray-900">{name}</div>
+            <div className="text-sm text-gray-700">{goal}</div>
+          </div>
+        ))}
+        <p className="m-0 text-center text-sm text-gray-700"><strong>Shared base:</strong> clear, crawlable, trustworthy content</p>
+      </div>
     </figure>
   );
 }
@@ -308,13 +324,15 @@ function RingChart({ title, caption, source, sourceHref, rows, valueLabel }: { t
           </div>
         ))}
       </div>
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <thead><tr><th scope="col">Group</th><th scope="col">{valueLabel}</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (<tr key={r.label}><th scope="row">{r.label}</th><td>{r.small ? `${r.big} ${r.small}` : r.big}</td></tr>))}
-        </tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col">{valueLabel}</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (<tr key={r.label}><th scope="row">{r.label}</th><td>{r.small ? `${r.big} ${r.small}` : r.big}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
       <p className="mt-5 text-center text-xs text-gray-500">
         Source: <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">{source}</a>
       </p>
@@ -372,34 +390,6 @@ function DonutChart({ title, caption, source, sourceHref, slices, centerBig, cen
   );
 }
 
-function GuideCta({ icon: Icon, eyebrow, title, highlight, body, href, label, note }: { icon: LucideIcon; eyebrow: string; title: string; highlight: string; body: string; href: string; label: string; note: string }) {
-  return (
-    <aside className="not-prose my-12 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 to-violet-500" aria-hidden="true" />
-      <div className="flex flex-col items-center gap-6 p-6 text-center sm:p-8 md:flex-row md:text-left">
-        <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600" aria-hidden="true">
-          <Icon className="h-7 w-7" />
-        </span>
-        <div className="flex-1">
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-blue-700">{eyebrow}</div>
-          <h3 className="m-0 mb-2 text-xl font-bold text-gray-900 sm:text-2xl">
-            {title}{' '}
-            <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">{highlight}</span>
-          </h3>
-          <p className="m-0 text-base text-gray-600">{body}</p>
-        </div>
-        <div className="flex flex-shrink-0 flex-col items-center gap-2">
-          <Link href={href} className="inline-flex items-center whitespace-nowrap rounded-xl px-6 py-3 font-semibold text-white no-underline shadow-md transition-opacity hover:opacity-90 gradient-cta">
-            {label}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-          <span className="text-xs text-gray-500">{note}</span>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
 export default function GeoGuide() {
   const [activeSection, setActiveSection] = useState('');
 
@@ -428,7 +418,7 @@ export default function GeoGuide() {
         "logo": { "@type": "ImageObject", "url": "https://georankers.ai/og-image.png" },
       },
       "datePublished": "2025-01-07",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-28",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://georankers.ai/geo-guide" },
       "articleSection": "AI Search Marketing",
       "keywords": [
@@ -456,7 +446,7 @@ export default function GeoGuide() {
       ],
       "citation": [
         { "@type": "CreativeWork", "name": "GEO: Generative Engine Optimization", "author": "Aggarwal et al., Princeton University & Allen Institute for AI", "datePublished": "2024", "url": "https://arxiv.org/pdf/2311.09735" },
-        { "@type": "CreativeWork", "name": "Zero-Click Search Study 2024", "author": "SparkToro", "datePublished": "2024" },
+        { "@type": "CreativeWork", "name": "In 2026, Less than One Third of Google Searches Still Send a Click", "author": "SparkToro", "datePublished": "2026", "url": "https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" },
         { "@type": "CreativeWork", "name": "Google users are less likely to click on links when an AI summary appears in the results", "author": "Pew Research Center", "datePublished": "2025", "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" },
         { "@type": "CreativeWork", "name": "Update: AI Overviews Reduce Clicks by 58%", "author": "Ahrefs", "datePublished": "2026", "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/" },
         { "@type": "CreativeWork", "name": "The Answer Economy: G2's 2026 AI Search Insight Report", "author": "G2", "datePublished": "2026", "url": "https://learn.g2.com/g2-2026-ai-search-insight-report" },
@@ -602,7 +592,7 @@ export default function GeoGuide() {
             </div>
 
             {/* Right Column - Hero Image */}
-            <div className="relative">
+            <div className="relative hidden lg:block">
               <div className="relative p-8">
                 {/* Main Report/Playbook */}
                 <div className="relative bg-gradient-to-br from-blue-600 to-violet-600 rounded-xl shadow-2xl p-8 transform rotate-6 hover:rotate-3 transition-transform duration-300">
@@ -729,7 +719,7 @@ export default function GeoGuide() {
         </aside>
 
         {/* Content */}
-        <div className="flex-1 max-w-4xl lg:ml-0">
+        <div className="flex-1 min-w-0 max-w-4xl lg:ml-0">
         <article className="prose prose-lg max-w-none px-2 sm:px-0">
           {/* Introduction */}
           <section className="mb-12">
@@ -775,7 +765,6 @@ export default function GeoGuide() {
                 <div className="mt-1 text-sm leading-snug text-gray-600">Metric definitions and how to track them consistently.</div>
               </a>
               </div>
-              <p className="mb-0 mt-4 text-sm text-gray-500">Every statistic names its source, and where we cite our own data we label it directional.</p>
             </div>
           </section>
 
@@ -999,14 +988,14 @@ export default function GeoGuide() {
             <OverlapDiagram />
 
             <div className="not-prose overflow-x-auto mb-8 rounded-lg border border-gray-200">
-              <table className="min-w-full text-sm text-left">
+              <table className="table-stack min-w-full text-sm text-left">
                 <caption className="sr-only">Comparison of SEO, AEO and GEO</caption>
                 <thead className="bg-gray-50"><tr><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200"></th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">SEO</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">AEO</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">GEO</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Goal</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Rank pages in search results</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Be selected as the direct answer, for example in featured snippets, voice assistants and answer engines</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Be mentioned, recommended and cited inside AI-generated answers</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Where you appear</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Search results pages</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answer boxes, voice assistants and answer engines</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">ChatGPT, Google AI Overviews and AI Mode, Perplexity, Gemini and other assistants</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Main signals</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Keywords, backlinks, authority, technical health</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Concise, structured answers and clear entities</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Extractable passages, third-party corroboration, consistent brand facts, presence in the sources engines consult</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Typical metrics</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Impressions, clicks, rankings, conversions</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answer or snippet presence</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Mention rate, recommendation rate, citation rate, share of voice, AI referral traffic</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Goal</th><td data-label="SEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Rank pages in search results</td><td data-label="AEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Be selected as the direct answer, for example in featured snippets, voice assistants and answer engines</td><td data-label="GEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Be mentioned, recommended and cited inside AI-generated answers</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Where you appear</th><td data-label="SEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Search results pages</td><td data-label="AEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answer boxes, voice assistants and answer engines</td><td data-label="GEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">ChatGPT, Google AI Overviews and AI Mode, Perplexity, Gemini and other assistants</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Main signals</th><td data-label="SEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Keywords, backlinks, authority, technical health</td><td data-label="AEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Concise, structured answers and clear entities</td><td data-label="GEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Extractable passages, third-party corroboration, consistent brand facts, presence in the sources engines consult</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Typical metrics</th><td data-label="SEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Impressions, clicks, rankings, conversions</td><td data-label="AEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answer or snippet presence</td><td data-label="GEO" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Mention rate, recommendation rate, citation rate, share of voice, AI referral traffic</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1061,7 +1050,7 @@ export default function GeoGuide() {
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Fewer Clicks Where AI Summaries Appear</h3>
 
             <p className="mb-6">
-              Zero-click searches, which end without the user clicking any result, were already common before AI summaries. SparkToro's 2024 clickstream study found that 58.5% of US and 59.7% of EU Google searches ended without a click to the open web (<a href="https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>), and its 2026 update reported that fewer than one in three Google searches in the US still send a click to the open web (<a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>).
+              Zero-click searches, which end without the user clicking any result, are now the norm. SparkToro's 2026 study found that 68% of US Google searches ended without a click between January and April 2026 (<a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">Source</a>).
             </p>
 
             <p className="mb-6">
@@ -1293,15 +1282,15 @@ export default function GeoGuide() {
             </p>
 
             <div className="not-prose overflow-x-auto mb-8 rounded-lg border border-gray-200">
-              <table className="min-w-full text-sm text-left">
+              <table className="table-stack min-w-full text-sm text-left">
                 <caption className="sr-only">30-day GEO implementation plan</caption>
                 <thead className="bg-gray-50"><tr><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Timeline</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Focus</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Steps</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Deliverable</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 1</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Establish your AI visibility baseline</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 1 and 2</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Buyer prompts, model-wise visibility and competitive benchmarks.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 2</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Diagnose visibility gaps</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Step 3</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">A list of missing content, technical barriers and inaccurate product descriptions.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 3</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Execute priority improvements</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 4 and 5</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Updated pages, new buyer-focused content and a first round of community and review-site work.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 4</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Measure and refine</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Step 7</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Mentions, recommendations, citations and referral traffic compared against your baseline.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">After day 30</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Compound the work</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 6 and 8</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Original research and a regular re-test cadence.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 1</th><td data-label="Focus" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Establish your AI visibility baseline</td><td data-label="Steps" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 1 and 2</td><td data-label="Deliverable" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Buyer prompts, model-wise visibility and competitive benchmarks.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 2</th><td data-label="Focus" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Diagnose visibility gaps</td><td data-label="Steps" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Step 3</td><td data-label="Deliverable" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">A list of missing content, technical barriers and inaccurate product descriptions.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 3</th><td data-label="Focus" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Execute priority improvements</td><td data-label="Steps" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 4 and 5</td><td data-label="Deliverable" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Updated pages, new buyer-focused content and a first round of community and review-site work.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Week 4</th><td data-label="Focus" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Measure and refine</td><td data-label="Steps" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Step 7</td><td data-label="Deliverable" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Mentions, recommendations, citations and referral traffic compared against your baseline.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">After day 30</th><td data-label="Focus" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Compound the work</td><td data-label="Steps" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Steps 6 and 8</td><td data-label="Deliverable" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Original research and a regular re-test cadence.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1313,15 +1302,15 @@ export default function GeoGuide() {
             </p>
 
             <div className="not-prose overflow-x-auto mb-8 rounded-lg border border-gray-200">
-              <table className="min-w-full text-sm text-left">
+              <table className="table-stack min-w-full text-sm text-left">
                 <caption className="sr-only">Example prompt set grouped by buyer intent</caption>
                 <thead className="bg-gray-50"><tr><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Buyer intent</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Example prompts</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Discovery</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">What are the best SaaS tools for automated contract management? How do mid-sized SaaS companies manage contract renewals?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Comparison</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Acme Contracts vs [competitor]: which is better for a 200-person company? What are the best alternatives to [competitor] for contract management?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Pricing</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How much does contract management software cost for a mid-sized team? Does Acme Contracts charge per seat?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Trust</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is Acme Contracts secure and SOC 2 compliant? What do customers say about Acme Contracts?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Use case</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Which contract management tool integrates with Salesforce and DocuSign? What is the best contract software for procurement teams?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Discovery</th><td data-label="Example prompts" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">What are the best SaaS tools for automated contract management? How do mid-sized SaaS companies manage contract renewals?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Comparison</th><td data-label="Example prompts" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Acme Contracts vs [competitor]: which is better for a 200-person company? What are the best alternatives to [competitor] for contract management?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Pricing</th><td data-label="Example prompts" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How much does contract management software cost for a mid-sized team? Does Acme Contracts charge per seat?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Trust</th><td data-label="Example prompts" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is Acme Contracts secure and SOC 2 compliant? What do customers say about Acme Contracts?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Use case</th><td data-label="Example prompts" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Which contract management tool integrates with Salesforce and DocuSign? What is the best contract software for procurement teams?</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1394,17 +1383,17 @@ export default function GeoGuide() {
             </p>
 
             <div className="not-prose overflow-x-auto mb-8 rounded-lg border border-gray-200">
-              <table className="min-w-full text-sm text-left">
+              <table className="table-stack min-w-full text-sm text-left">
                 <caption className="sr-only">GEO checklist by page type for B2B SaaS websites</caption>
                 <thead className="bg-gray-50"><tr><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Page type</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">What to optimize</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">What to check</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Homepage</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Clear product category, target audience and differentiation.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does the first screen state in plain text what the product is, who it is for and what makes it different?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Feature pages</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Specific capabilities, problems solved and supporting evidence.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Can each capability be quoted as a self-contained sentence, backed by proof such as numbers, screenshots or documentation?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Pricing pages</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Accessible pricing, billing terms and plan comparisons.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are plan prices, billing period, limits and add-ons stated in plain HTML? See <a href="https://blog.georankers.ai/pricing-page-ai-search-optimization/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">how to optimize a SaaS pricing page for AI search</a>, or our own <Link href="/pricing" className="text-blue-600 hover:text-blue-800 underline">pricing page</Link> as an example.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Alternatives pages</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Balanced comparisons, buyer fit and verified product information.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is every competitor fact traceable to that vendor's own pages, dated and paired with who each option suits? See <a href="https://blog.georankers.ai/saas-alternative-pages-ai-search/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">alternatives pages that AI search cites</a>, or browse our own <Link href="/alternatives" className="text-blue-600 hover:text-blue-800 underline">alternatives pages</Link> as examples.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Product documentation</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Public answers to integrations, capabilities and implementation questions.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is it publicly accessible, with one clear question per page or section?</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Blog and guides</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Original insights, clear explanations and comprehensive buyer-question coverage.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does it open with a definition or summary, name a source for every statistic and cover the related sub-questions? See the <a href="https://blog.georankers.ai/query-fan-out-saas/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">query fan-out guide</a>.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Case studies</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Specific customer problems, implementation details and measurable outcomes.</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does it state the customer, the problem, what changed and the result with its timeframe and method?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Homepage</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Clear product category, target audience and differentiation.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does the first screen state in plain text what the product is, who it is for and what makes it different?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Feature pages</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Specific capabilities, problems solved and supporting evidence.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Can each capability be quoted as a self-contained sentence, backed by proof such as numbers, screenshots or documentation?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Pricing pages</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Accessible pricing, billing terms and plan comparisons.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are plan prices, billing period, limits and add-ons stated in plain HTML? See <a href="https://blog.georankers.ai/pricing-page-ai-search-optimization/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">how to optimize a SaaS pricing page for AI search</a>, or our own <Link href="/pricing" className="text-blue-600 hover:text-blue-800 underline">pricing page</Link> as an example.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Alternatives pages</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Balanced comparisons, buyer fit and verified product information.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is every competitor fact traceable to that vendor's own pages, dated and paired with who each option suits? See <a href="https://blog.georankers.ai/saas-alternative-pages-ai-search/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">alternatives pages that AI search cites</a>, or browse our own <Link href="/alternatives" className="text-blue-600 hover:text-blue-800 underline">alternatives pages</Link> as examples.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Product documentation</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Public answers to integrations, capabilities and implementation questions.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is it publicly accessible, with one clear question per page or section?</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Blog and guides</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Original insights, clear explanations and comprehensive buyer-question coverage.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does it open with a definition or summary, name a source for every statistic and cover the related sub-questions? See the <a href="https://blog.georankers.ai/query-fan-out-saas/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">query fan-out guide</a>.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Case studies</th><td data-label="What to optimize" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Specific customer problems, implementation details and measurable outcomes.</td><td data-label="What to check" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Does it state the customer, the problem, what changed and the result with its timeframe and method?</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1479,6 +1468,10 @@ export default function GeoGuide() {
 
             <p className="mb-6">
               Beyond roughly a dozen prompts, tracking by hand stops being practical. <Link href="/features" className="text-blue-600 hover:text-blue-800 underline">GeoRankers</Link> runs your prompt set on a weekly schedule across ChatGPT, Google AI Search and Perplexity, with on-demand runs when you want a fresh read, and reports how often you are mentioned, recommended and cited.
+            </p>
+
+            <p className="mb-6">
+              AI visibility is one channel of several. This guide to <a href="https://www.flowjam.com/blog/ai-startup-discovery-after-launch" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">AI startup discovery after launch</a> covers the others worth running alongside it.
             </p>
           </section>
 
@@ -1589,17 +1582,17 @@ export default function GeoGuide() {
             />
 
             <div className="not-prose overflow-x-auto mb-8 rounded-lg border border-gray-200">
-              <table className="min-w-full text-sm text-left">
+              <table className="table-stack min-w-full text-sm text-left">
                 <caption className="sr-only">GEO metrics and the questions they answer</caption>
                 <thead className="bg-gray-50"><tr><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Metric</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">Question it answers</th><th scope="col" className="px-4 py-3 font-semibold text-gray-900 border-b border-gray-200">How to calculate it</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Brand mention rate</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently does AI mention us?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that name your brand divided by total answers for your prompt set.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Recommendation rate</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently does AI actively recommend us?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that recommend or prefer your brand for the need described divided by total answers. A mention is not a recommendation; see our <a href="https://blog.georankers.ai/recommendation-strength-ai-search/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">recommendation strength framework</a>.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Citation rate</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently is our website referenced?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that cite one of your URLs divided by total answers, for engines that show sources.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Competitive share of voice</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How visible are we relative to competitors?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Your mentions divided by the mentions of all tracked brands.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Visibility stability</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is our presence consistent across repeated tests?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">The share of prompts where your brand appears in every repeat run.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">AI referral traffic</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are people visiting our website from AI platforms?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Sessions from identified AI referrers in your analytics. Treat this as a lower bound.</td></tr>
-                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">AI referral conversions</th><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are those visits generating business outcomes?</td><td className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Conversions or pipeline attributed to AI-referred sessions.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Brand mention rate</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently does AI mention us?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that name your brand divided by total answers for your prompt set.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Recommendation rate</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently does AI actively recommend us?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that recommend or prefer your brand for the need described divided by total answers. A mention is not a recommendation; see our <a href="https://blog.georankers.ai/recommendation-strength-ai-search/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 underline">recommendation strength framework</a>.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Citation rate</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How frequently is our website referenced?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Answers that cite one of your URLs divided by total answers, for engines that show sources.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Competitive share of voice</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">How visible are we relative to competitors?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Your mentions divided by the mentions of all tracked brands.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">Visibility stability</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Is our presence consistent across repeated tests?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">The share of prompts where your brand appears in every repeat run.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">AI referral traffic</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are people visiting our website from AI platforms?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Sessions from identified AI referrers in your analytics. Treat this as a lower bound.</td></tr>
+                  <tr><th scope="row" className="px-4 py-3 align-top font-semibold text-gray-900 border-b border-gray-100 bg-gray-50/50">AI referral conversions</th><td data-label="Question it answers" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Are those visits generating business outcomes?</td><td data-label="How to calculate it" className="px-4 py-3 align-top text-gray-700 border-b border-gray-100">Conversions or pipeline attributed to AI-referred sessions.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1731,21 +1724,21 @@ export default function GeoGuide() {
 
           {/* ── FAQ Section ─────────────────────────────────────────────── */}
           <div id="faq" className="not-prose">
-            <FAQSection faqs={faqs} schemaId="geo-guide-faq-schema" />
+            <FAQSection faqs={faqs} schemaId="geo-guide-faq-schema" variant="guide" />
           </div>
 
           {/* ── Related Reading ──────────────────────────────────────────── */}
           <section className="mb-12 not-prose">
             <div className="border border-gray-200 rounded-xl p-6 bg-gray-50">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">Related Reading</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Related Reading</h3>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="mt-3 w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
                   <div>
                     <Link href="/ai-content-guide" className="text-blue-600 hover:text-blue-800 font-medium underline">
-                      How to Write Content That AI Actually Cites: The Comprehensive Guide for B2B Brands
+                      How to Write Content That AI Actually Cites: A Practical Guide for B2B Brands
                     </Link>
-                    <p className="text-sm text-gray-500 mt-0.5">Extractable assertions, specificity signals, platform citation patterns and a 4-stage content framework, the tactical companion to this GEO Playbook.</p>
+                    <p className="text-sm text-gray-500 mt-0.5">Practical examples, a content brief template and a 4-stage writing framework, the tactical companion to this GEO Playbook.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1770,24 +1763,7 @@ export default function GeoGuide() {
             </div>
           </section>
 
-          {/* CTA Section */}
-          <div className="mt-12 gradient-cta rounded-2xl p-8 sm:p-12 text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-48 h-48 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
-            <div className="relative z-10">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/80">Ready to start</div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-                Ready to Improve Your AI Visibility?
-              </h2>
-              <p className="text-white/80 text-base sm:text-lg mb-8 max-w-xl mx-auto">
-                Start tracking how ChatGPT, Google AI Search and Perplexity describe your brand. No credit card required.
-              </p>
-              <a href="https://dashboard.georankers.co/register" className="inline-flex items-center bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-2xl font-semibold text-lg transform hover:scale-105 transition-all duration-300 shadow-lg no-underline">
-                <Rocket className="w-5 h-5 mr-3" />
-                Try for Free
-              </a>
-            </div>
-          </div>
+          <GuideFinalCta />
         </article>
         </div>
       </main>

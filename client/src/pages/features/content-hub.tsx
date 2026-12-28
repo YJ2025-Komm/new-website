@@ -209,20 +209,20 @@ export default function ContentHub() {
               <div className="lg:col-span-7">
                 <Card className="glass rounded-[2rem] border-0">
                   <CardContent className="p-4 sm:p-5">
-                    <p className="text-[10px] text-slate-400 italic mb-2">Illustrative example, not your account data.</p>
+                    <p className="text-[11px] sm:text-[10px] text-slate-400 italic mb-2">Illustrative example, not your account data.</p>
                     <div className="space-y-1.5">
                       {LOOP_STAGES.map((stage, i) => (
                         <div key={stage.label}>
                           <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-[9px] font-black flex items-center justify-center flex-shrink-0">
+                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-[11px] sm:text-[9px] font-black flex items-center justify-center flex-shrink-0">
                                 {i + 1}
                               </span>
                               <p className="text-slate-900 font-black text-[11px] sm:text-xs uppercase tracking-wide flex-1">
                                 {stage.label}
                               </p>
                               {stage.tag && (
-                                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${stage.tagClass}`}>{stage.tag}</span>
+                                <span className={`text-[11px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${stage.tagClass}`}>{stage.tag}</span>
                               )}
                             </div>
                             <p className="text-[11px] text-slate-500 leading-snug pl-6">{stage.detail}</p>
@@ -337,7 +337,7 @@ export default function ContentHub() {
                           "A section addressing the gap competitor pages leave open",
                         ].map((step, i) => (
                           <div key={step} className="flex items-start gap-2 p-2 bg-white/70 rounded-lg border border-slate-200/50">
-                            <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-600 text-[9px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="w-4 h-4 rounded-full bg-slate-200 text-slate-600 text-[11px] sm:text-[9px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">
                               {i + 1}
                             </span>
                             <span className="text-[11px] text-slate-600 leading-snug">{step}</span>
@@ -433,7 +433,7 @@ export default function ContentHub() {
                       </div>
                       <span className="text-xs text-slate-500">Missing structured FAQ for AI citation</span>
                     </div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Recommendations</p>
+                    <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Recommendations</p>
                     <div className="space-y-1.5">
                       {[
                         "Add a structured FAQ section AI engines can cite directly",
