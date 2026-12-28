@@ -28,6 +28,8 @@ interface FAQSectionProps {
   heading?: string;
   /** Optional closing line under the grid, e.g. a link back to the parent page. */
   footer?: ReactNode;
+  /** "guide" matches the heading and body sizes of the pillar guide pages. */
+  variant?: "default" | "guide";
 }
 
 export default function FAQSection({
@@ -35,6 +37,7 @@ export default function FAQSection({
   schemaId,
   heading = "Frequently Asked Questions",
   footer,
+  variant = "default",
 }: FAQSectionProps) {
   const [openFAQ, setOpenFAQ] = useState<number | null>(0);
 
@@ -70,7 +73,7 @@ export default function FAQSection({
             <HelpCircle className="w-3.5 h-3.5" />
             FAQ
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold">{heading}</h2>
+          <h2 className={variant === "guide" ? "text-3xl font-bold" : "text-3xl sm:text-4xl font-bold"}>{heading}</h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -94,7 +97,7 @@ export default function FAQSection({
                     page text rather than parsing the FAQPage JSON-LD — only
                     the CSS visibility toggles with openFAQ. */}
                 <div className={openFAQ === index ? "px-6 pb-6" : "hidden"}>
-                  <div className="text-slate-600 leading-relaxed text-sm sm:text-[15px]">{faq.answer}</div>
+                  <div className={`text-slate-600 leading-relaxed ${variant === "guide" ? "text-base" : "text-sm sm:text-[15px]"}`}>{faq.answer}</div>
                   {faq.linkHref && faq.linkLabel && (
                     <a href={faq.linkHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-medium text-blue-600 underline hover:text-blue-800">{faq.linkLabel}</a>
                   )}

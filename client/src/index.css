@@ -256,3 +256,14 @@
   color: #f59e0b;
   animation-duration: 1s;
 }
+
+/* Guide tables: on phones each row stacks into a labeled block instead of scrolling sideways. */
+@media (max-width: 639px) {
+  .table-stack thead { display: none; }
+  .table-stack tbody, .table-stack tr, .table-stack th, .table-stack td { display: block; width: 100%; }
+  .table-stack tr { border-bottom: 1px solid #e5e7eb; padding: 0.5rem 0; }
+  .table-stack tr:last-child { border-bottom: 0; }
+  .table-stack th, .table-stack td { border: 0; padding: 0.25rem 0.75rem; }
+  .table-stack th { background: transparent; }
+  .table-stack [data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 600; color: #6b7280; }
+}

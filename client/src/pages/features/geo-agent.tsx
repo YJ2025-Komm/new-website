@@ -76,9 +76,9 @@ function LiveChatDemo() {
         </div>
         <div className="min-w-0">
           <p className="font-bold text-slate-900 text-sm leading-tight">GEO Agent</p>
-          <p className="text-[10px] text-slate-400 leading-tight">Illustrative demo, not your account data</p>
+          <p className="text-[11px] sm:text-[10px] text-slate-400 leading-tight">Illustrative demo, not your account data</p>
         </div>
-        <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full flex-shrink-0">
+        <span className="ml-auto inline-flex items-center gap-1 text-[11px] sm:text-[10px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full flex-shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
           Online
         </span>

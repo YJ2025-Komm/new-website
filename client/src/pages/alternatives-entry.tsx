@@ -138,7 +138,7 @@ export default function AlternativesEntry() {
             "jump to a platform" chip row further down. */}
         <aside className="hidden lg:block w-64 flex-shrink-0 sticky top-28 h-fit max-h-[calc(100vh-7rem)] overflow-y-auto">
           <div className="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
-            <h3 className="text-base font-bold text-slate-900 mb-3 px-2 tracking-normal">On This Page</h3>
+            <h2 className="text-base font-bold text-slate-900 mb-3 px-2 tracking-normal">On This Page</h2>
             <nav className="space-y-0">
               {!!entry.overview?.length && (
                 <a href="#overview" className="block px-2 py-1.5 rounded text-sm text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors">
@@ -188,7 +188,7 @@ export default function AlternativesEntry() {
           </div>
         </aside>
 
-        <div className="flex-1 max-w-4xl lg:ml-0">
+        <div className="flex-1 min-w-0 max-w-4xl lg:ml-0">
           {/* Overview */}
           {!!entry.overview?.length && (
             <div id="overview" className="scroll-mt-24">
@@ -242,7 +242,7 @@ export default function AlternativesEntry() {
             <section id="at-a-glance" className="my-10 scroll-mt-24">
               <h2 className="text-xl font-bold text-slate-900 mb-4 tracking-normal">{entry.competitorName} Alternatives at a Glance</h2>
               <div className="overflow-x-auto rounded-2xl border border-slate-200/80">
-                <table className="text-sm border-collapse" style={{ minWidth: 640 }}>
+                <table className="table-stack w-full text-sm border-collapse sm:min-w-[640px]">
                   <thead>
                     <tr className="bg-slate-50 text-left">
                       <th className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap w-32">Platform</th>
@@ -264,8 +264,8 @@ export default function AlternativesEntry() {
                               row.platform
                             )}
                           </td>
-                          <td className="px-4 py-3 text-slate-600 align-top">{row.bestFor}</td>
-                          <td className="px-4 py-3 text-slate-600 align-top">{row.standout}</td>
+                          <td data-label="Best for" className="px-4 py-3 text-slate-600 align-top">{row.bestFor}</td>
+                          <td data-label="Standout strength" className="px-4 py-3 text-slate-600 align-top">{row.standout}</td>
                         </tr>
                       );
                     })}
@@ -368,7 +368,7 @@ export default function AlternativesEntry() {
 
               <p className="text-sm font-semibold text-slate-700 mb-2">Pricing and best fit</p>
               <div className="overflow-x-auto rounded-2xl border border-slate-200/80 mb-6">
-                <table className="text-sm border-collapse" style={{ minWidth: 640 }}>
+                <table className="table-stack w-full text-sm border-collapse sm:min-w-[640px]">
                   <thead>
                     <tr className="bg-slate-50 text-left">
                       <th className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap w-40">Platform</th>
@@ -380,8 +380,8 @@ export default function AlternativesEntry() {
                     {entry.pricingTable.map((row, i) => (
                       <tr key={row.platform} className={row.platform === "GeoRankers" ? "bg-blue-50/60" : i % 2 === 1 ? "bg-slate-50/50" : undefined}>
                         <td className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap align-top">{row.platform}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.startingPrice}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.bestSuited}</td>
+                        <td data-label="Starting price" className="px-4 py-3 text-slate-600 align-top">{row.startingPrice}</td>
+                        <td data-label="Best suited for" className="px-4 py-3 text-slate-600 align-top">{row.bestSuited}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -390,7 +390,7 @@ export default function AlternativesEntry() {
 
               <p className="text-sm font-semibold text-slate-700 mb-2">Visibility and content</p>
               <div className="overflow-x-auto rounded-2xl border border-slate-200/80 mb-6">
-                <table className="text-sm border-collapse" style={{ minWidth: 900 }}>
+                <table className="table-stack w-full text-sm border-collapse sm:min-w-[900px]">
                   <thead>
                     <tr className="bg-slate-50 text-left">
                       <th className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap w-40">Platform</th>
@@ -403,9 +403,9 @@ export default function AlternativesEntry() {
                     {entry.pricingTable.map((row, i) => (
                       <tr key={row.platform} className={row.platform === "GeoRankers" ? "bg-blue-50/60" : i % 2 === 1 ? "bg-slate-50/50" : undefined}>
                         <td className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap align-top">{row.platform}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.visibility}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.citation}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.content}</td>
+                        <td data-label="Visibility & competitors" className="px-4 py-3 text-slate-600 align-top">{row.visibility}</td>
+                        <td data-label="Citation intelligence" className="px-4 py-3 text-slate-600 align-top">{row.citation}</td>
+                        <td data-label="Content workflow" className="px-4 py-3 text-slate-600 align-top">{row.content}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -414,7 +414,7 @@ export default function AlternativesEntry() {
 
               <p className="text-sm font-semibold text-slate-700 mb-2">{entry.pricingSentimentLabel ?? "Sentiment"}, geography and post-action workflow</p>
               <div className="overflow-x-auto rounded-2xl border border-slate-200/80">
-                <table className="text-sm border-collapse" style={{ minWidth: 900 }}>
+                <table className="table-stack w-full text-sm border-collapse sm:min-w-[900px]">
                   <thead>
                     <tr className="bg-slate-50 text-left">
                       <th className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap w-40">Platform</th>
@@ -427,9 +427,9 @@ export default function AlternativesEntry() {
                     {entry.pricingTable.map((row, i) => (
                       <tr key={row.platform} className={row.platform === "GeoRankers" ? "bg-blue-50/60" : i % 2 === 1 ? "bg-slate-50/50" : undefined}>
                         <td className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap align-top">{row.platform}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.sentiment}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.geography}</td>
-                        <td className="px-4 py-3 text-slate-600 align-top">{row.postAction}</td>
+                        <td data-label={entry.pricingSentimentLabel ?? "Sentiment & perception"} className="px-4 py-3 text-slate-600 align-top">{row.sentiment}</td>
+                        <td data-label="Geography" className="px-4 py-3 text-slate-600 align-top">{row.geography}</td>
+                        <td data-label="Post-action workflow" className="px-4 py-3 text-slate-600 align-top">{row.postAction}</td>
                       </tr>
                     ))}
                   </tbody>

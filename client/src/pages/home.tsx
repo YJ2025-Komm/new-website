@@ -197,7 +197,7 @@ function VisibilityGapSection() {
                     : 'glass border border-slate-100/80 hover:bg-white/90'
                 }`}
               >
-                <p className={`text-[10px] sm:text-xs font-black uppercase tracking-widest mb-1.5 ${activeIndex === i ? 'text-white/70' : 'text-blue-500'}`}>
+                <p className={`text-[11px] sm:text-xs font-black uppercase tracking-widest mb-1.5 ${activeIndex === i ? 'text-white/70' : 'text-blue-500'}`}>
                   {p.label}
                 </p>
                 <h3 className={`text-base font-bold leading-snug ${activeIndex === i ? 'text-white' : 'text-slate-900'}`}>
@@ -236,7 +236,7 @@ function VisibilityGapSection() {
                   display: activeIndex === i ? 'block' : 'none',
                 }}
               >
-                <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-blue-500 mb-3">{p.label}</p>
+                <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-blue-500 mb-3">{p.label}</p>
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-[1.3]">{p.title}</h3>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">{p.description}</p>
                 {p.visual}
@@ -908,7 +908,7 @@ export default function Home() {
                     ].map((r) => (
                       <div key={r.q} className="flex items-center justify-between gap-3">
                         <span className="text-[11px] font-semibold text-slate-500 truncate">{r.q}</span>
-                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.ok ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}`}>
+                        <span className={`flex-shrink-0 text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${r.ok ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}`}>
                           {r.ok ? 'Mentioned' : 'Missing'}
                         </span>
                       </div>
@@ -973,7 +973,7 @@ export default function Home() {
                     ].map((r) => (
                       <div key={r.action} className="flex items-center justify-between gap-3">
                         <span className="text-[11px] font-semibold text-slate-500 truncate">{r.action}</span>
-                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
+                        <span className={`flex-shrink-0 text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
                       </div>
                     ))}
                   </>
@@ -992,7 +992,7 @@ export default function Home() {
                     ].map((r) => (
                       <div key={r.item} className="flex items-center justify-between gap-3">
                         <span className="text-[11px] font-semibold text-slate-500 truncate">{r.item}</span>
-                        <span className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
+                        <span className={`flex-shrink-0 text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${r.tone}`}>{r.tag}</span>
                       </div>
                     ))}
                   </>

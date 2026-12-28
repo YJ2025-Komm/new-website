@@ -45,7 +45,7 @@ export default function ChangelogAnnouncementBar({ className = "" }: { className
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium hover:underline underline-offset-2"
           data-testid="link-changelog-announcement"
         >
-          <span className="flex-shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
+          <span className="flex-shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-[11px] sm:text-[11px] font-semibold uppercase tracking-wider">
             New
           </span>
           <span>{latest.cardHeadline ?? latest.title}</span>

@@ -95,7 +95,7 @@ export default function Team() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <section id="main-content" className="pt-28 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Text — left */}
           <div className="flex-1 lg:max-w-xl">

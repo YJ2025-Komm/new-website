@@ -163,7 +163,7 @@ export default function Footer() {
               design, so the row reads as one consistent shelf rather than mismatched
               chips. */}
           <div className="flex flex-wrap items-center justify-center gap-2 order-1 lg:order-2">
-            <span className="text-[10px] font-semibold text-white/40 uppercase tracking-wider mr-1">Recognized by</span>
+            <span className="text-[11px] sm:text-[10px] font-semibold text-white/40 uppercase tracking-wider mr-1">Recognized by</span>
             <a
               href="https://www.startupindia.gov.in/content/sih/en/profile.Startup.69d7a72de4b086835f217c4b.html"
               target="_blank"

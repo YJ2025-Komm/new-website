@@ -122,7 +122,7 @@ credit card required. Cancel anytime. Extra AI credit packs are available in Bil
 - [Country-Specific AI Tracking (Visibility By Market)](https://georankers.ai/features/country-specific-ai-tracking)
 - [Pricing](https://georankers.ai/pricing)
 - [The Generative Engine Optimization (GEO) Playbook for B2B SaaS](https://georankers.ai/geo-guide)
-- [AI Content Guide (How to Write Content That AI Actually Cites)](https://georankers.ai/ai-content-guide)
+- [AI Content Guide (How to Write AI-Citable Content: examples, brief template and checklist)](https://georankers.ai/ai-content-guide)
 - [AI Search & GEO Glossary (Key Terms Explained)](https://georankers.ai/geo-glossary)
 - [Free Tools – Brand Visibility](https://georankers.ai/free-geo-tools/brand-visibility)
 - [Free Tools – GEO Audit](https://georankers.ai/free-geo-tools/geo-audit)
@@ -145,4 +145,4 @@ credit card required. Cancel anytime. Extra AI credit packs are available in Bil
 - [Robots](https://georankers.ai/robots.txt)
 - [Changelog Feed (JSON)](https://georankers.ai/changelog.json)
 
-Last updated: December 5, 2026
+Last updated: December 28, 2026

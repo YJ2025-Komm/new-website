@@ -193,7 +193,7 @@ export default function CountrySpecificAiTracking() {
                         <div key={stage.label}>
                           <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
                             <div className="flex items-center justify-center gap-2 mb-1">
-                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-indigo-500 to-blue-500 text-white text-[9px] font-black flex items-center justify-center flex-shrink-0">
+                              <span className="w-4 h-4 rounded-full bg-gradient-to-r from-indigo-500 to-blue-500 text-white text-[11px] sm:text-[9px] font-black flex items-center justify-center flex-shrink-0">
                                 {i + 1}
                               </span>
                               <p className="text-slate-900 font-black text-[11px] sm:text-xs uppercase tracking-wide">
@@ -259,7 +259,7 @@ export default function CountrySpecificAiTracking() {
                   </div>
 
                   <div className="glass-strong rounded-2xl p-6">
-                    <h4 className="font-bold mb-4 text-slate-900">AI Visibility by Country</h4>
+                    <h3 className="font-bold mb-4 text-slate-900">AI Visibility by Country</h3>
                     <div className="space-y-3">
                       {COUNTRY_SCORES.map((country) => (
                         <div key={country.name}>
@@ -402,21 +402,21 @@ export default function CountrySpecificAiTracking() {
                           <img src="/flags/us.png" srcSet="/flags/us@2x.png 2x" width={18} height={13} alt="" className="rounded-sm" loading="lazy" />
                           United States
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Improving</span>
+                        <span className="text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Improving</span>
                       </div>
                       <div className="flex items-center justify-between p-2.5 bg-white/70 rounded-lg border border-slate-200/50">
                         <span className="text-[11px] text-slate-700 flex items-center gap-1.5">
                           <img src="/flags/gb.png" srcSet="/flags/gb@2x.png 2x" width={18} height={13} alt="" className="rounded-sm" loading="lazy" />
                           United Kingdom
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Steady</span>
+                        <span className="text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Steady</span>
                       </div>
                       <div className="flex items-center justify-between p-2.5 bg-white/70 rounded-lg border border-slate-200/50">
                         <span className="text-[11px] text-slate-700 flex items-center gap-1.5">
                           <img src="/flags/de.png" srcSet="/flags/de@2x.png 2x" width={18} height={13} alt="" className="rounded-sm" loading="lazy" />
                           Germany
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">Declining</span>
+                        <span className="text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">Declining</span>
                       </div>
                     </div>
                   </div>

@@ -202,7 +202,7 @@ export default function AiCompetitorBenchmarking() {
         <section className="py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8 bg-slate-50/60 overflow-hidden">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-5">
+              <div className="min-w-0 lg:col-span-5">
                 <p className="text-xs font-black uppercase tracking-widest text-blue-500 mb-3">How It Works</p>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-slate-900 mb-4">
                   Compare Your Brand and Competitors in the Same AI Answers
@@ -215,7 +215,7 @@ export default function AiCompetitorBenchmarking() {
                 </p>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <Card className="glass rounded-[2rem] border-0">
                   <CardContent className="p-4 sm:p-6">
                     {/* Captured on every model. Shown as chips rather than parallel columns,
@@ -239,13 +239,13 @@ export default function AiCompetitorBenchmarking() {
 
                     {/* The tracked prompt */}
                     <div className="rounded-xl border border-slate-200 bg-white/70 px-4 py-2.5 mb-3">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Tracked prompt</p>
+                      <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-slate-400 mb-0.5">Tracked prompt</p>
                       <p className="text-sm font-medium text-slate-800">"Best AI visibility tool for B2B SaaS"</p>
                     </div>
 
                     {/* One captured answer, with every brand named inside it marked */}
                     <div className="rounded-xl border border-violet-300 bg-white px-4 py-3.5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-violet-500 mb-2">One captured answer</p>
+                      <p className="text-[11px] sm:text-[10px] font-black uppercase tracking-widest text-violet-500 mb-2">One captured answer</p>
                       <p className="text-sm text-slate-600 leading-relaxed">
                         "For B2B SaaS teams, the strongest option is{" "}
                         <span className="font-bold text-slate-900 bg-amber-100 border-b-2 border-amber-400 px-1 rounded-sm">Competitor A</span>
@@ -275,7 +275,7 @@ export default function AiCompetitorBenchmarking() {
                             {row.brand}
                           </span>
                           <span className="text-[11px] text-slate-500 ml-auto whitespace-nowrap">{row.position}</span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
+                          <span className="text-[11px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 whitespace-nowrap">
                             {row.recorded}
                           </span>
                         </div>
@@ -343,16 +343,16 @@ export default function AiCompetitorBenchmarking() {
 
                   {/* Visual: modeled on the dashboard's Competitive Landscape widget */}
                   <div className="glass-strong rounded-2xl p-6">
-                    <div className="flex items-start justify-between gap-3 mb-1">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
                       <div className="flex items-center gap-2">
                         <BarChart3 className="w-4 h-4 text-violet-600" />
                         <h3 className="font-bold text-slate-900">Competitive Landscape</h3>
                       </div>
                       <div className="flex items-center gap-1 bg-slate-100 rounded-full p-0.5 flex-shrink-0">
-                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-600 text-white">
+                        <span className="text-[11px] sm:text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-600 text-white">
                           AI Visibility Score
                         </span>
-                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-500">
+                        <span className="text-[11px] sm:text-[10px] font-bold px-2.5 py-1 rounded-full text-slate-500">
                           Mentions
                         </span>
                       </div>
@@ -397,7 +397,7 @@ export default function AiCompetitorBenchmarking() {
                             <div className="flex items-center gap-2 mb-2">
                               {row.icon}
                               <span className="text-xs font-bold text-slate-900">{row.model}</span>
-                              <span className={`text-[10px] px-2 py-0.5 rounded-full ml-auto ${row.leader === "You" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
+                              <span className={`text-[11px] sm:text-[10px] px-2 py-0.5 rounded-full ml-auto ${row.leader === "You" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
                                 {row.leader === "You" ? "You lead" : "Competitor leads"}
                               </span>
                             </div>
@@ -520,7 +520,7 @@ export default function AiCompetitorBenchmarking() {
                         <div key={row.topic} className="p-3 bg-white/70 rounded-lg border border-slate-200/50">
                           <div className="flex items-start justify-between gap-2 mb-2">
                             <p className="text-sm font-medium text-slate-800">{row.topic}</p>
-                            <span className={`text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 ${row.status === "Leading" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                            <span className={`text-[11px] sm:text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 ${row.status === "Leading" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
                               {row.status}
                             </span>
                           </div>
